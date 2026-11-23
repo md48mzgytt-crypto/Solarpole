@@ -1,6 +1,6 @@
 {% load sp %}<div class="{{ col }} mb-3">
 {% if kind == "check" %}
-  <div class="form-check mt-4">
+  <div class="form-check form-switch mt-4">
     {% widget_with_class f "form-check-input" %}
     <label class="form-check-label" for="{{ f.id_for_label }}">{{ f.label }}</label>
   </div>
