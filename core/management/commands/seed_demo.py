@@ -12,7 +12,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 
-from catalogue.models import BOMVersion, Category, Item, PoleModel
+from catalogue.models import BOMVersion, Category, Item, PaintCoat, PoleModel, PoleSection
 from core.models import CompanySettings, DocumentSequence, UserProfile
 from purchasing.models import PurchaseOrder, Supplier
 from purchasing.services import create_receipt_from_order, validate_receipt
@@ -21,8 +21,11 @@ from stock.services import post_in, post_out
 
 # code, FR, EN, category, unit, min, reorder, opening qty, opening unit cost (FCFA)
 ITEMS = [
-    ("TUB-8M", "Tube acier conique 8 m", "Tapered steel tube 8 m", "ACIER", "pc", 10, 20, 24, 185000),
-    ("TUB-10M", "Tube acier conique 10 m", "Tapered steel tube 10 m", "ACIER", "pc", 10, 20, 15, 238000),
+    ("TUB-8M", "Fût conique importé 8 m", "Imported tapered shaft 8 m", "ACIER", "pc", 10, 20, 24, 185000),
+    ("TUB-10M", "Fût conique importé 10 m", "Imported tapered shaft 10 m", "ACIER", "pc", 10, 20, 15, 238000),
+    ("TUB-114", "Tube acier Ø114,3×4 — barre 6 m", "Steel tube Ø114.3×4 — 6 m bar", "ACIER", "pc", 10, 20, 30, 96000),
+    ("TUB-89", "Tube acier Ø88,9×3,5 — barre 6 m", "Steel tube Ø88.9×3.5 — 6 m bar", "ACIER", "pc", 10, 20, 26, 64000),
+    ("TUB-76", "Tube acier Ø76,1×3 — barre 6 m", "Steel tube Ø76.1×3 — 6 m bar", "ACIER", "pc", 10, 20, 22, 47000),
     ("PLT-400", "Platine de base 400x400", "Base plate 400x400", "ACIER", "pc", 20, 40, 60, 18500),
     ("CRS-SIMP", "Crosse simple 1,5 m", "Single bracket 1.5 m", "ACIER", "pc", 15, 30, 42, 22000),
     ("PAN-150", "Panneau mono 150 Wc", "Mono panel 150 Wp", "PAN", "pc", 15, 40, 30, 52000),
@@ -110,6 +113,14 @@ class Command(BaseCommand):
                     user=admin, date=start, reference="OUVERTURE", note="Stock initial (démo)")
             items[code] = item
 
+        tube_specs = {  # length, bottom Ø, top Ø, wall
+            "TUB-8M": (8000, 150, 60, 3), "TUB-10M": (10000, 165, 65, 4),
+            "TUB-114": (6000, 114.3, None, 4), "TUB-89": (6000, 88.9, None, 3.5), "TUB-76": (6000, 76.1, None, 3),
+        }
+        for code, (ln, d, dt, t) in tube_specs.items():
+            Item.objects.filter(pk=items[code].pk).update(tube_length_mm=ln, tube_diameter_mm=d,
+                                                          tube_top_diameter_mm=dt, tube_thickness_mm=t)
+
         # A received import order with landed costs (USD).
         po = PurchaseOrder.objects.create(
             number=DocumentSequence.next_number("BC", start), supplier=solar, date=start + timedelta(days=2),
@@ -167,6 +178,30 @@ class Command(BaseCommand):
                                             hours_testing=hours[4])
             for icode, q in lines:
                 bom.lines.create(item=items[icode], quantity=q)
+
+        # Designs: an imported conical pole (one colour) and a locally built two-colour pole.
+        pm8 = PoleModel.objects.get(code="PL-8M-30W")
+        PoleModel.objects.filter(pk=pm8.pk).update(construction=PoleModel.IMPORTED, bracket_length_mm=1500)
+        PoleSection.objects.create(pole_model=pm8, position=1, shape=PoleSection.CONICAL, item=items["TUB-8M"],
+                                   length_mm=8000, bottom_diameter_mm=150, top_diameter_mm=60, thickness_mm=3)
+        PaintCoat.objects.create(pole_model=pm8, position=1, color_hex="#293133", ral_code="7016",
+                                 color_name="Gris anthracite", finish="satin", item=items["PEINT-ZINC"])
+
+        pm10 = PoleModel.objects.get(code="PL-10M-60W")
+        PoleModel.objects.filter(pk=pm10.pk).update(construction=PoleModel.LOCAL, bracket_count=2, bracket_length_mm=1200)
+        for pos, (code, ln, d, t, joint, coat) in enumerate([
+            ("TUB-114", 6000, D("114.3"), 4, "welded", 1), ("TUB-89", 2500, D("88.9"), D("3.5"), "sleeve", 2),
+            ("TUB-76", 1500, D("76.1"), 3, "sleeve", 2)], start=1):
+            PoleSection.objects.create(pole_model=pm10, position=pos, shape=PoleSection.STRAIGHT, item=items[code],
+                                       length_mm=ln, bottom_diameter_mm=d, top_diameter_mm=d, thickness_mm=t,
+                                       joint=joint, visible_coat=coat)
+        PaintCoat.objects.create(pole_model=pm10, position=1, color_hex="#20603D", ral_code="6029",
+                                 color_name="Vert menthe", finish="gloss")
+        PaintCoat.objects.create(pole_model=pm10, position=2, color_hex="#F6F6F6", ral_code="9016",
+                                 color_name="Blanc signalisation", finish="gloss")
+        for pm in (pm8, pm10):
+            pm.refresh_from_db()
+            PoleModel.objects.filter(pk=pm.pk).update(height_m=D(pm.design_height_mm) / 1000)
 
         self.stdout.write(self.style.SUCCESS(
             "Demo data loaded. Log in with admin / admin123 (administrator) or magasin / magasin123 (operator)."))

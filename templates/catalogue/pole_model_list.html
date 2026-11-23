@@ -1,20 +1,41 @@
-{% extends "base.html" %}{% load i18n sp %}
+{% extends "base.html" %}{% load i18n sp static %}
 {% block title %}{% translate "Pole models" %}{% endblock %}
 {% block heading %}{% translate "Pole models" %}{% endblock %}
-{% block actions %}{% if user_is_admin %}<a href="{% url 'admin:catalogue_polemodel_add' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> {% translate "New model" %}</a>{% endif %}{% endblock %}
+{% block actions %}{% if user_is_admin %}<a href="{% url 'pole_model_new' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> {% translate "New model" %}</a>{% endif %}{% endblock %}
 {% block content %}
-<div class="alert alert-info small"><i class="bi bi-info-circle"></i> {% translate "Phase 1 shows models and their bill of materials at current CMUP. The full BOM editor, labour and overhead costing arrive with the Production module (phase 2). Until then, models and BOMs are entered in the administration screens." %}</div>
-{% for m in models %}
-<div class="card mb-3"><div class="card-header bg-white d-flex justify-content-between">
-  <span><span class="fw-semibold">{{ m.code }}</span> — {{ m.name }}</span>
-  <span class="small text-muted">{% if m.height_m %}{{ m.height_m|qty }} m · {% endif %}{% if m.led_w %}LED {{ m.led_w }} W · {% endif %}{% if m.panel_wp %}{{ m.panel_wp }} Wc · {% endif %}{% if m.battery_wh %}{{ m.battery_wh }} Wh{% endif %}</span>
+{{ labels|json_script:"designer-labels" }}
+<div class="row g-3">
+{% for c in cards %}{% with m=c.m %}
+<div class="col-sm-6 col-lg-4 col-xxl-3">
+  <a href="{% url 'pole_model_edit' m.pk %}" class="card h-100 text-decoration-none text-reset">
+    <div class="card-body p-2">
+      <svg id="thumb-{{ m.pk }}" class="pole-thumb" data-design="design-{{ m.pk }}" xmlns="http://www.w3.org/2000/svg"></svg>
+      {{ c.design|json_script }}
+    </div>
+    <div class="card-body pt-0">
+      <div class="fw-semibold">{{ m.code }}{% if not m.is_active %} <span class="badge text-bg-light border">{% translate "inactive" %}</span>{% endif %}</div>
+      <div class="small text-muted mb-1">{{ m.name }}</div>
+      <div class="small">{{ m.get_construction_display }}</div>
+      <div class="small text-muted">
+        {% if m.sections.all %}{{ m.height_m|qty }} m · {% blocktranslate count n=m.sections.all|length %}{{ n }} section{% plural %}{{ n }} sections{% endblocktranslate %} · {{ m.steel_weight_kg|qty }} kg{% else %}{% translate "Not drawn yet" %}{% endif %}
+      </div>
+      <div class="small mt-1">{% for p in m.paint_coats.all %}<span class="swatch" style="background:{{ p.color_hex }}"></span> {{ p.ral_code|default:p.color_name|default:p.color_hex }} {% empty %}<span class="text-muted">{% translate "Galvanised" %}</span>{% endfor %}</div>
+    </div>
+  </a>
 </div>
-{% with bom=m.current_bom %}{% if bom %}
-<table class="table table-sm mb-0"><thead><tr><th>{% translate "Component" %}</th><th class="num">{% translate "Quantity" %}</th><th class="num">{% translate "CMUP" %}</th><th class="num">{% translate "Cost" %}</th></tr></thead><tbody>
-{% for l in bom.lines.all %}<tr><td>{{ l.item.code }} — {{ l.item.name }}</td><td class="num">{{ l.quantity|qty }} {{ l.item.unit }}</td><td class="num">{{ l.item.avg_cost|fcfa }}</td><td class="num">{% widthratio l.quantity 1 l.item.avg_cost as c %}{{ c|fcfa }}</td></tr>{% endfor %}
-<tr class="table-light fw-semibold"><td colspan="3">{% blocktranslate with v=bom.version_no %}Material cost (BOM v{{ v }}){% endblocktranslate %}</td><td class="num">{{ bom.material_cost|fcfa }} {{ currency }}</td></tr>
-</tbody></table>
-{% else %}<div class="card-body text-muted small">{% translate "No bill of materials yet." %}</div>{% endif %}{% endwith %}
+{% endwith %}{% empty %}
+<div class="col-12"><div class="card card-body text-muted">{% translate "No pole models yet." %}</div></div>
+{% endfor %}
 </div>
-{% empty %}<div class="card card-body text-muted">{% translate "No pole models yet." %}</div>{% endfor %}
 {% endblock %}
+{% block scripts %}<script src="{% static 'js/pole_designer.js' %}"></script>
+<script>
+(function(){
+  const labels = JSON.parse(document.getElementById('designer-labels').textContent);
+  const lang = document.documentElement.lang || 'fr';
+  document.querySelectorAll('svg.pole-thumb').forEach(function(svg){
+    const data = JSON.parse(svg.nextElementSibling.textContent);
+    window.SolarPoleDesigner.render(svg, data, {W: 220, H: 300, compact: true, lang: lang, labels: labels});
+  });
+})();
+</script>{% endblock %}

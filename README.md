@@ -13,6 +13,7 @@ Built with Python / Django and SQLite; runs on one Windows PC and opens in the b
 | Catalogue | Items (FR/EN names, units, minimum stock, CMUP), categories, pole models with bill of materials (read-only view) |
 | Stock | Stock by location, stock card per item with running balance, movements journal, opening stock, adjustments, scrap, transfers, inventory counts with printable count sheet |
 | Purchasing | Suppliers, purchase orders (FCFA or foreign currency), goods receipts with landed-cost allocation, supplier invoices and payments, printable purchase order |
+| Pole designer | Draw each pole model section by section (straight or conical tubes, lengths, diameters, wall thickness, joints: welded, sleeve, slip-fit with overlap, flange), brackets, LED heads and solar panel; up to two paints in any colour or RAL, same or different, two-colour poles; live height, steel weight, paint surface and litres; copy a model to make a variant; printable drawing |
 | Administration | Company details and logo, users and roles (Administrator / Operator) |
 
 Spec requirements covered: CAT-01/02 (data model), MAT-01/02/03, STK-01 → STK-06, ACH-01 → ACH-06, NF-01, NF-02, NF-04, NF-05.

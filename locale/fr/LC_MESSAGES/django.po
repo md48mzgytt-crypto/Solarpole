@@ -132,19 +132,19 @@ msgstr "Montant (FCFA)"
 msgid "Analytics"
 msgstr "Analyses"
 
-#: catalogue/models.py:135
+#: catalogue/models.py:188
 msgid "BOM line"
 msgstr "ligne de nomenclature"
 
-#: catalogue/models.py:136
+#: catalogue/models.py:189
 msgid "BOM lines"
 msgstr "lignes de nomenclature"
 
-#: catalogue/models.py:111
+#: catalogue/models.py:164
 msgid "BOM version"
 msgstr "version de nomenclature"
 
-#: catalogue/models.py:112
+#: catalogue/models.py:165
 msgid "BOM versions"
 msgstr "versions de nomenclature"
 
@@ -168,9 +168,7 @@ msgid "By location"
 msgstr "Par emplacement"
 
 #: templates/catalogue/item_detail.html:13
-#: templates/catalogue/item_list.html:18
-#: templates/catalogue/pole_model_list.html:13
-#: templates/stock/by_location.html:11
+#: templates/catalogue/item_list.html:18 templates/stock/by_location.html:11
 msgid "CMUP"
 msgstr "CMUP"
 
@@ -178,7 +176,7 @@ msgstr "CMUP"
 msgid "CMUP after"
 msgstr "CMUP après"
 
-#: templates/catalogue/item_form.html:16
+#: templates/catalogue/item_form.html:19
 #: templates/purchasing/order_form.html:27 templates/simple_form.html:11
 msgid "Cancel"
 msgstr "Annuler"
@@ -208,12 +206,12 @@ msgstr "Catalogue"
 msgid "Categories"
 msgstr "Catégories"
 
-#: catalogue/views.py:76 templates/catalogue/item_list.html:18
+#: catalogue/views.py:82 templates/catalogue/item_list.html:18
 #: templates/stock/by_location.html:11
 msgid "Category"
 msgstr "Catégorie"
 
-#: catalogue/views.py:73
+#: catalogue/views.py:79
 msgid "Category saved."
 msgstr "Catégorie enregistrée."
 
@@ -263,18 +261,10 @@ msgstr "Prochainement"
 msgid "Company settings"
 msgstr "Paramètres société"
 
-#: templates/catalogue/pole_model_list.html:13
-msgid "Component"
-msgstr "Composant"
-
 #: templates/purchasing/supplier_detail.html:10
 #: templates/purchasing/supplier_list.html:7
 msgid "Contact"
 msgstr "Contact"
-
-#: templates/catalogue/pole_model_list.html:13
-msgid "Cost"
-msgstr "Coût"
 
 #: templates/stock/inventory_detail.html:5
 msgid "Count sheet"
@@ -535,7 +525,7 @@ msgstr "Émis par"
 msgid "Item"
 msgstr "Article"
 
-#: catalogue/views.py:41
+#: catalogue/views.py:47
 #, python-format
 msgid "Item %(code)s saved."
 msgstr "Article %(code)s enregistré."
@@ -553,7 +543,7 @@ msgstr "Articles"
 msgid "Items under minimum"
 msgstr "Articles sous le minimum"
 
-#: catalogue/models.py:78
+#: catalogue/models.py:103
 msgid "LED power (W)"
 msgstr "puissance LED (W)"
 
@@ -632,11 +622,6 @@ msgstr "Lot / note"
 #: templates/purchasing/order_detail.html:9
 msgid "Mark as sent"
 msgstr "Marquer comme envoyée"
-
-#: templates/catalogue/pole_model_list.html:15
-#, python-format
-msgid "Material cost (BOM v%(v)s)"
-msgstr "Coût matières (nomenclature v%(v)s)"
 
 #: templates/catalogue/item_list.html:18
 msgid "Min."
@@ -728,10 +713,6 @@ msgstr "Nouveau mouvement de stock"
 msgid "New supplier"
 msgstr "Nouveau fournisseur"
 
-#: templates/catalogue/pole_model_list.html:17
-msgid "No bill of materials yet."
-msgstr "Pas encore de nomenclature."
-
 #: templates/catalogue/category_list.html:9
 msgid "No categories yet."
 msgstr "Aucune catégorie."
@@ -780,7 +761,7 @@ msgstr "Aucune commande."
 msgid "No payments yet."
 msgstr "Aucun règlement."
 
-#: templates/catalogue/pole_model_list.html:19
+#: templates/catalogue/pole_model_list.html:27
 msgid "No pole models yet."
 msgstr "Aucun modèle de poteau."
 
@@ -813,7 +794,7 @@ msgstr ""
 "Stock insuffisant de %(item)s dans %(loc)s : %(avail)s disponible(s), "
 "%(qty)s demandé(s)."
 
-#: templates/stock/movement_list.html:12
+#: catalogue/views.py:97 templates/stock/movement_list.html:12
 msgid "Note"
 msgstr "Note"
 
@@ -939,18 +920,6 @@ msgstr "Règlement enregistré."
 msgid "Payments"
 msgstr "Règlements"
 
-#: templates/catalogue/pole_model_list.html:6
-msgid ""
-"Phase 1 shows models and their bill of materials at current CMUP. The full "
-"BOM editor, labour and overhead costing arrive with the Production module "
-"(phase 2). Until then, models and BOMs are entered in the administration "
-"screens."
-msgstr ""
-"La phase 1 affiche les modèles et leur nomenclature au CMUP actuel. "
-"L'éditeur de nomenclature complet et le calcul de la main-d'œuvre et des "
-"frais généraux arrivent avec le module Production (phase 2). En attendant, "
-"les modèles et nomenclatures se saisissent dans les écrans d'administration."
-
 #: templates/purchasing/supplier_detail.html:11
 #: templates/purchasing/supplier_list.html:7
 msgid "Phone"
@@ -1040,9 +1009,8 @@ msgstr "Qté"
 msgid "Quantities cannot be negative."
 msgstr "Les quantités ne peuvent pas être négatives."
 
-#: stock/forms.py:36 templates/catalogue/pole_model_list.html:13
-#: templates/purchasing/order_form.html:14 templates/stock/by_location.html:11
-#: templates/stock/movement_list.html:12
+#: stock/forms.py:36 templates/purchasing/order_form.html:14
+#: templates/stock/by_location.html:11 templates/stock/movement_list.html:12
 msgid "Quantity"
 msgstr "Quantité"
 
@@ -1130,7 +1098,8 @@ msgstr "Retour fournisseur"
 msgid "Sales"
 msgstr "Ventes"
 
-#: templates/catalogue/item_form.html:15 templates/core/settings.html:10
+#: templates/catalogue/item_form.html:18
+#: templates/catalogue/pole_designer.html:10 templates/core/settings.html:10
 #: templates/registration/password_change_form.html:8
 #: templates/simple_form.html:10
 msgid "Save"
@@ -1280,7 +1249,7 @@ msgstr ""
 "La fiche liste chaque article actif avec sa quantité système actuelle dans "
 "l'emplacement choisi."
 
-#: templates/catalogue/item_form.html:14
+#: templates/catalogue/item_form.html:17
 msgid ""
 "The weighted average cost (CMUP) is not typed: it is calculated from "
 "receipts and opening stock."
@@ -1296,7 +1265,8 @@ msgstr ""
 "Ces informations figurent sur les bons de commande imprimés et, plus tard, "
 "sur les devis et factures."
 
-#: core/permissions.py:16 core/permissions.py:26 purchasing/views.py:110
+#: catalogue/views.py:118 core/permissions.py:16 core/permissions.py:26
+#: purchasing/views.py:110
 msgid "This action is reserved for administrators."
 msgstr "Cette action est réservée aux administrateurs."
 
@@ -1451,7 +1421,7 @@ msgstr "Validé"
 msgid "Value"
 msgstr "Valeur"
 
-#: catalogue/models.py:49 catalogue/models.py:85 purchasing/models.py:33
+#: catalogue/models.py:110 catalogue/models.py:57 purchasing/models.py:33
 #: stock/models.py:20
 msgid "active"
 msgstr "actif"
@@ -1468,11 +1438,11 @@ msgstr "autoriser le stock négatif"
 msgid "amount (FCFA)"
 msgstr "montant (FCFA)"
 
-#: catalogue/models.py:81
+#: catalogue/models.py:106
 msgid "autonomy (nights)"
 msgstr "autonomie (nuits)"
 
-#: catalogue/models.py:80
+#: catalogue/models.py:105
 msgid "battery energy (Wh)"
 msgstr "énergie batterie (Wh)"
 
@@ -1484,7 +1454,7 @@ msgstr "catégories"
 msgid "category"
 msgstr "catégorie"
 
-#: catalogue/models.py:18 catalogue/models.py:30 catalogue/models.py:76
+#: catalogue/models.py:18 catalogue/models.py:30 catalogue/models.py:97
 #: stock/models.py:17
 msgid "code"
 msgstr "code"
@@ -1561,31 +1531,32 @@ msgstr "bon de réception"
 msgid "goods receipts"
 msgstr "bons de réception"
 
-#: catalogue/models.py:77
+#: catalogue/models.py:102
 msgid "height (m)"
 msgstr "hauteur (m)"
 
-#: catalogue/models.py:107
+#: catalogue/models.py:160
 msgid "hours: assembly"
 msgstr "heures : assemblage"
 
-#: catalogue/models.py:104
+#: catalogue/models.py:157
 msgid "hours: cutting"
 msgstr "heures : découpe"
 
-#: catalogue/models.py:106
+#: catalogue/models.py:159
 msgid "hours: galvanising / painting"
 msgstr "heures : galvanisation / peinture"
 
-#: catalogue/models.py:108
+#: catalogue/models.py:161
 msgid "hours: testing"
 msgstr "heures : essais"
 
-#: catalogue/models.py:105
+#: catalogue/models.py:158
 msgid "hours: welding"
 msgstr "heures : soudure"
 
 #: templates/catalogue/item_detail.html:4
+#: templates/catalogue/pole_model_list.html:16
 msgid "inactive"
 msgstr "inactif"
 
@@ -1605,12 +1576,12 @@ msgstr "facture"
 msgid "invoice date"
 msgstr "date de facture"
 
-#: catalogue/models.py:131 catalogue/models.py:53 purchasing/models.py:114
+#: catalogue/models.py:184 catalogue/models.py:61 purchasing/models.py:114
 #: purchasing/models.py:186 stock/models.py:103 stock/models.py:54
 msgid "item"
 msgstr "article"
 
-#: catalogue/models.py:54
+#: catalogue/models.py:62
 msgid "items"
 msgstr "articles"
 
@@ -1651,7 +1622,7 @@ msgstr "logo"
 msgid "lot"
 msgstr "lot"
 
-#: catalogue/models.py:48
+#: catalogue/models.py:56
 msgid "lots tracked"
 msgstr "suivi par lot"
 
@@ -1679,11 +1650,11 @@ msgstr "nom (anglais)"
 msgid "name (French)"
 msgstr "nom (français)"
 
-#: stock/models.py:62 stock/models.py:89
+#: catalogue/models.py:229 stock/models.py:62 stock/models.py:89
 msgid "note"
 msgstr "note"
 
-#: catalogue/models.py:50 catalogue/models.py:86 purchasing/models.py:154
+#: catalogue/models.py:111 catalogue/models.py:58 purchasing/models.py:154
 #: purchasing/models.py:204 purchasing/models.py:71
 msgid "notes"
 msgstr "notes"
@@ -1712,7 +1683,7 @@ msgstr "lignes de commande"
 msgid "other costs (FCFA)"
 msgstr "autres frais (FCFA)"
 
-#: catalogue/models.py:79
+#: catalogue/models.py:104
 msgid "panel power (Wp)"
 msgstr "puissance panneau (Wc)"
 
@@ -1732,11 +1703,11 @@ msgstr "téléphone"
 msgid "piece"
 msgstr "pièce"
 
-#: catalogue/models.py:101 catalogue/models.py:89
+#: catalogue/models.py:114 catalogue/models.py:154
 msgid "pole model"
 msgstr "modèle de poteau"
 
-#: catalogue/models.py:90
+#: catalogue/models.py:115
 msgid "pole models"
 msgstr "modèles de poteaux"
 
@@ -1748,7 +1719,7 @@ msgstr "bon de commande"
 msgid "purchase orders"
 msgstr "bons de commande"
 
-#: catalogue/models.py:132 purchasing/models.py:115 stock/models.py:56
+#: catalogue/models.py:185 purchasing/models.py:115 stock/models.py:56
 msgid "quantity"
 msgstr "quantité"
 
@@ -1796,7 +1767,7 @@ msgstr "rôle"
 msgid "serial number"
 msgstr "numéro de série"
 
-#: catalogue/models.py:47
+#: catalogue/models.py:55
 msgid "serial numbers tracked"
 msgstr "suivi par numéro de série"
 
@@ -1852,7 +1823,7 @@ msgstr "fournisseurs"
 msgid "system quantity"
 msgstr "quantité système"
 
-#: catalogue/models.py:83
+#: catalogue/models.py:108
 msgid "target margin (%)"
 msgstr "marge cible (%)"
 
@@ -1900,11 +1871,11 @@ msgstr "profil utilisateur"
 msgid "user profiles"
 msgstr "profils utilisateurs"
 
-#: catalogue/models.py:103
+#: catalogue/models.py:156
 msgid "valid from"
 msgstr "valable à partir du"
 
-#: catalogue/models.py:102
+#: catalogue/models.py:155
 msgid "version"
 msgstr "version"
 
@@ -1915,3 +1886,557 @@ msgstr "coût moyen unitaire pondéré (CMUP)"
 #: purchasing/models.py:59
 msgid "Fully received"
 msgstr "Reçue en totalité"
+
+#: catalogue/design.py:26
+#, python-format
+msgid "%(field)s must be between %(lo)s and %(hi)s."
+msgstr "%(field)s doit être compris entre %(lo)s et %(hi)s."
+
+#: catalogue/design.py:24
+#, python-format
+msgid "%(field)s: invalid number."
+msgstr "%(field)s : nombre invalide."
+
+#: templates/catalogue/pole_model_list.html:20
+#, python-format
+msgid "%(n)s section"
+msgid_plural "%(n)s sections"
+msgstr[0] "%(n)s section"
+msgstr[1] "%(n)s sections"
+
+#: catalogue/forms.py:35
+msgid "0, 1 or 2 brackets."
+msgstr "0, 1 ou 2 crosses."
+
+#: templates/catalogue/pole_designer.html:52
+msgid "1 paint"
+msgstr "1 peinture"
+
+#: templates/catalogue/pole_designer.html:53
+msgid "2 paints"
+msgstr "2 peintures"
+
+#: catalogue/design.py:39
+msgid "A pole cannot have more than 20 sections."
+msgstr "Un poteau ne peut pas avoir plus de 20 sections."
+
+#: catalogue/design.py:41
+msgid "A pole has at most two paint coats."
+msgstr "Un poteau a au plus deux peintures."
+
+#: catalogue/views.py:94
+msgid "Add a tube section to start the drawing"
+msgstr "Ajoutez un tube pour commencer le dessin"
+
+#: catalogue/design.py:37
+msgid "Add at least one tube section."
+msgstr "Ajoutez au moins un tube."
+
+#: templates/catalogue/pole_designer.html:7
+msgid "All models"
+msgstr "Tous les modèles"
+
+#: catalogue/views.py:103
+msgid "Any colour"
+msgstr "N'importe quelle couleur"
+
+#: templates/catalogue/pole_designer.html:59
+msgid ""
+"Any colour can be chosen with the colour picker. RAL swatches are "
+"approximate on screen: always check against the paint supplier's chart."
+msgstr ""
+"Toutes les couleurs sont possibles avec le sélecteur de couleur. Les "
+"pastilles RAL sont approximatives à l'écran : vérifiez toujours avec le "
+"nuancier du fournisseur de peinture."
+
+#: catalogue/models.py:212
+msgid "Bolted flange"
+msgstr "Bride boulonnée"
+
+#: templates/catalogue/pole_designer.html:44
+msgid ""
+"Choose a tube from stock to fill its dimensions automatically (tubes need "
+"their dimensions in the item sheet). For an imported pole modified locally, "
+"add straight tubes above or below the conical part. With a slip-fit joint, "
+"the overlap is deducted from the height."
+msgstr ""
+"Choisissez un tube du stock pour remplir ses dimensions automatiquement (les"
+" dimensions doivent être saisies dans la fiche article ; une longueur plus "
+"courte correspond à un tube recoupé). Pour un poteau importé modifié "
+"localement, ajoutez des tubes droits au-dessus ou en dessous de la partie "
+"conique. Avec un emboîtement, le recouvrement est déduit de la hauteur."
+
+#: catalogue/views.py:103
+msgid "Colour name"
+msgstr "Nom de la couleur"
+
+#: catalogue/views.py:96
+msgid "Conical"
+msgstr "Conique"
+
+#: catalogue/models.py:204 templates/catalogue/pole_designer.html:30
+msgid "Conical tube"
+msgstr "Tube conique"
+
+#: catalogue/views.py:181
+#, python-format
+msgid "Copy %(code)s created: change its sections and save."
+msgstr "Copie %(code)s créée : modifiez ses sections puis enregistrez."
+
+#: templates/catalogue/pole_designer.html:9
+msgid "Copy as new model"
+msgstr "Copier en nouveau modèle"
+
+#: catalogue/views.py:95
+msgid "Diameters exaggerated"
+msgstr "Diamètres exagérés"
+
+#: catalogue/views.py:98
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+#: templates/catalogue/item_form.html:14
+msgid ""
+"Filled in, they let the pole designer place this tube with its exact "
+"dimensions."
+msgstr ""
+"Renseignées, elles permettent au dessin de poteau de placer ce tube avec ses"
+" dimensions exactes."
+
+#: catalogue/views.py:104
+msgid "Finish"
+msgstr "Aspect"
+
+#: templates/catalogue/pole_designer.html:51
+#: templates/catalogue/pole_model_list.html:22
+msgid "Galvanised"
+msgstr "Galvanisé"
+
+#: catalogue/views.py:102
+msgid "Galvanised, no paint"
+msgstr "Galvanisé, sans peinture"
+
+#: templates/catalogue/pole_designer.html:18
+msgid "General"
+msgstr "Général"
+
+#: catalogue/views.py:106
+msgid "Gloss"
+msgstr "Brillant"
+
+#: catalogue/models.py:93
+msgid "Imported conical pole"
+msgstr "Poteau conique importé"
+
+#: templates/catalogue/pole_designer.html:34
+msgid "Imported conical pole, one piece (8 m)"
+msgstr "Poteau conique importé, une pièce (8 m)"
+
+#: templates/catalogue/pole_designer.html:35
+msgid "Imported conical pole, two slip-fit pieces (10 m)"
+msgstr "Poteau conique importé, deux pièces emboîtées (10 m)"
+
+#: catalogue/models.py:94
+msgid "Imported pole with local modifications"
+msgstr "Poteau importé modifié localement"
+
+#: templates/catalogue/pole_designer.html:40
+msgid "Joint with section below"
+msgstr "Liaison avec la section du dessous"
+
+#: templates/catalogue/pole_designer.html:40
+msgid "Length (mm)"
+msgstr "Longueur (mm)"
+
+#: templates/catalogue/pole_designer.html:33
+msgid "Local pole: 3 welded tubes (10 m)"
+msgstr "Poteau local : 3 tubes assemblés (10 m)"
+
+#: catalogue/models.py:92
+msgid "Made locally from assembled tubes"
+msgstr "Fabriqué localement en tubes assemblés"
+
+#: catalogue/views.py:106
+msgid "Matt"
+msgstr "Mat"
+
+#: catalogue/views.py:98
+msgid "Move down"
+msgstr "Descendre"
+
+#: catalogue/views.py:98
+msgid "Move up"
+msgstr "Monter"
+
+#: templates/catalogue/pole_designer.html:2
+#: templates/catalogue/pole_designer.html:4
+msgid "New pole model"
+msgstr "Nouveau modèle de poteau"
+
+#: templates/catalogue/pole_designer.html:43
+msgid ""
+"No section yet: add a straight or conical tube, or start from an example."
+msgstr ""
+"Aucune section : ajoutez un tube droit ou conique, ou partez d'un exemple."
+
+#: templates/catalogue/pole_model_list.html:20
+msgid "Not drawn yet"
+msgstr "Pas encore dessiné"
+
+#: catalogue/views.py:97
+msgid "On base plate"
+msgstr "Sur platine"
+
+#: catalogue/models.py:52
+msgid "Only for conical tubes. Leave empty for a straight tube."
+msgstr "Uniquement pour les tubes coniques. Laisser vide pour un tube droit."
+
+#: catalogue/views.py:101 templates/catalogue/pole_designer.html:49
+msgid "Paint"
+msgstr "Peinture"
+
+#: catalogue/design.py:74
+#, python-format
+msgid "Paint %(n)s — coverage"
+msgstr "Peinture %(n)s — rendement"
+
+#: catalogue/design.py:69
+#, python-format
+msgid "Paint %(n)s: choose a colour."
+msgstr "Peinture %(n)s : choisissez une couleur."
+
+#: templates/catalogue/pole_designer.html:40
+msgid "Paint / note"
+msgstr "Peinture / note"
+
+#: catalogue/views.py:101
+msgid "Paint 1 + paint 2"
+msgstr "Peinture 1 + peinture 2"
+
+#: catalogue/views.py:104
+msgid "Paint product from stock (optional)"
+msgstr "Produit de peinture du stock (facultatif)"
+
+#: templates/catalogue/pole_designer.html:5
+msgid ""
+"Pole designer: sections are listed from top to bottom, like the drawing. "
+"Section 1 stands on the base plate."
+msgstr ""
+"Dessin du poteau : les sections sont listées de haut en bas, comme sur le "
+"dessin. La section 1 repose sur la platine."
+
+#: catalogue/views.py:133
+#, python-format
+msgid "Pole model %(code)s saved."
+msgstr "Modèle de poteau %(code)s enregistré."
+
+#: templates/catalogue/pole_designer.html:8
+msgid "Print drawing"
+msgstr "Imprimer le dessin"
+
+#: catalogue/models.py:266 catalogue/views.py:103
+msgid "RAL code"
+msgstr "Code RAL"
+
+#: catalogue/views.py:95
+msgid "Real proportions"
+msgstr "Proportions réelles"
+
+#: templates/catalogue/pole_designer.html:68
+msgid "Real proportions (diameters not exaggerated)"
+msgstr "Proportions réelles (diamètres non exagérés)"
+
+#: catalogue/views.py:98
+msgid "Remove"
+msgstr "Supprimer"
+
+#: catalogue/views.py:99
+msgid "Remove this section?"
+msgstr "Supprimer cette section ?"
+
+#: catalogue/views.py:100
+msgid "Replace the current sections with this example?"
+msgstr "Remplacer les sections actuelles par cet exemple ?"
+
+#: catalogue/views.py:102
+msgid "Same as paint 1"
+msgstr "Identique à la peinture 1"
+
+#: catalogue/views.py:106
+msgid "Satin"
+msgstr "Satiné"
+
+#: catalogue/design.py:47
+#, python-format
+msgid "Section %(n)s — %(f)s"
+msgstr "Section %(n)s — %(f)s"
+
+#: templates/catalogue/pole_designer.html:72
+msgid "Sections"
+msgstr "Sections"
+
+#: catalogue/models.py:211
+msgid "Sleeve / reducer"
+msgstr "Manchon / réduction"
+
+#: catalogue/models.py:212
+msgid "Slip-fit (overlap)"
+msgstr "Emboîtement (recouvrement)"
+
+#: templates/catalogue/pole_designer.html:31
+msgid "Start from an example"
+msgstr "Partir d'un exemple"
+
+#: templates/catalogue/pole_designer.html:73
+msgid "Steel weight (estimate)"
+msgstr "Poids acier (estimation)"
+
+#: catalogue/views.py:96
+msgid "Straight"
+msgstr "Droit"
+
+#: catalogue/models.py:204 templates/catalogue/pole_designer.html:29
+msgid "Straight tube"
+msgstr "Tube droit"
+
+#: templates/catalogue/pole_designer.html:74
+msgid "Surface to paint"
+msgstr "Surface à peindre"
+
+#: catalogue/views.py:106
+msgid "Textured"
+msgstr "Texturé"
+
+#: catalogue/design.py:34
+msgid "The drawing data could not be read. Reload the page and try again."
+msgstr ""
+"Les données du dessin sont illisibles. Rechargez la page et réessayez."
+
+#: templates/catalogue/pole_designer.html:71
+msgid "Total height"
+msgstr "Hauteur totale"
+
+#: templates/catalogue/pole_designer.html:40
+msgid "Tube"
+msgstr "Tube"
+
+#: templates/catalogue/item_form.html:13
+msgid "Tube dimensions (only for tubes used in pole models)"
+msgstr "Dimensions du tube (uniquement pour les tubes des modèles de poteaux)"
+
+#: catalogue/views.py:96
+msgid "Tube not from stock"
+msgstr "Tube hors stock"
+
+#: templates/catalogue/pole_designer.html:27
+msgid "Tube sections"
+msgstr "Sections de tube"
+
+#: templates/catalogue/pole_designer.html:58
+msgid ""
+"Two paints can be the same colour (two coats) or different. For each "
+"section, choose in the table: “Paint 1 + paint 2” (paint 2 applied over "
+"paint 1, paint 2 visible), “Paint 1 only” or “Paint 2 only” for a two-colour"
+" pole."
+msgstr ""
+"Les deux peintures peuvent être de la même couleur (deux couches) ou "
+"différentes. Pour chaque section, choisissez dans le tableau : « Peinture 1 "
+"+ peinture 2 » (peinture 2 appliquée sur la peinture 1, peinture 2 visible),"
+" « Peinture 1 seulement » ou « Peinture 2 seulement » pour un poteau "
+"bicolore."
+
+#: templates/catalogue/pole_designer.html:40
+msgid "Wall (mm)"
+msgstr "Épaisseur (mm)"
+
+#: templates/catalogue/pole_designer.html:76
+msgid ""
+"Weight: steel 7.85 kg/dm³, tubes only. Paint: outer surface ÷ coverage, per "
+"coat, without loss."
+msgstr ""
+"Poids : acier 7,85 kg/dm³, tubes seuls. Peinture : surface extérieure ÷ "
+"rendement, par couche, sans perte."
+
+#: catalogue/models.py:211
+msgid "Welded"
+msgstr "Soudé"
+
+#: catalogue/models.py:101
+msgid "base plate side (mm)"
+msgstr "côté de la platine (mm)"
+
+#: catalogue/design.py:50
+msgid "bottom diameter"
+msgstr "diamètre bas"
+
+#: catalogue/models.py:221
+msgid "bottom diameter (mm)"
+msgstr "diamètre bas (mm)"
+
+#: catalogue/views.py:94
+msgid "bracket"
+msgstr "crosse"
+
+#: catalogue/models.py:100
+msgid "bracket length (mm)"
+msgstr "longueur de crosse (mm)"
+
+#: catalogue/models.py:263
+msgid "coat"
+msgstr "couche"
+
+#: catalogue/models.py:264
+msgid "colour"
+msgstr "couleur"
+
+#: catalogue/models.py:265
+msgid "colour name"
+msgstr "nom de la couleur"
+
+#: catalogue/models.py:98
+msgid "construction"
+msgstr "fabrication"
+
+#: catalogue/models.py:270
+msgid "coverage (m² per litre)"
+msgstr "rendement (m² par litre)"
+
+#: catalogue/models.py:267
+msgid "finish"
+msgstr "aspect"
+
+#: catalogue/models.py:224
+msgid "joint with the section below"
+msgstr "liaison avec la section du dessous"
+
+#: catalogue/design.py:49
+msgid "length"
+msgstr "longueur"
+
+#: catalogue/models.py:220
+msgid "length (mm)"
+msgstr "longueur (mm)"
+
+#: catalogue/models.py:99
+msgid "number of brackets"
+msgstr "nombre de crosses"
+
+#: catalogue/views.py:101
+msgid "only"
+msgstr "seulement"
+
+#: catalogue/design.py:56 catalogue/views.py:97
+msgid "overlap"
+msgstr "recouvrement"
+
+#: catalogue/models.py:225
+msgid "overlap with the section below (mm)"
+msgstr "recouvrement avec la section du dessous (mm)"
+
+#: catalogue/models.py:273
+msgid "paint coat"
+msgstr "couche de peinture"
+
+#: catalogue/models.py:274
+msgid "paint coats"
+msgstr "couches de peinture"
+
+#: catalogue/models.py:268
+msgid "paint from stock"
+msgstr "peinture du stock"
+
+#: catalogue/models.py:232
+msgid "pole section"
+msgstr "section de poteau"
+
+#: catalogue/models.py:233
+msgid "pole sections"
+msgstr "sections de poteau"
+
+#: catalogue/models.py:216
+msgid "position"
+msgstr "position"
+
+#: catalogue/models.py:217
+msgid "shape"
+msgstr "forme"
+
+#: catalogue/design.py:54
+msgid "the wall is too thick for this diameter."
+msgstr "l'épaisseur est trop grande pour ce diamètre."
+
+#: catalogue/design.py:52
+msgid "thickness"
+msgstr "épaisseur"
+
+#: catalogue/design.py:51
+msgid "top diameter"
+msgstr "diamètre haut"
+
+#: catalogue/models.py:222
+msgid "top diameter (mm)"
+msgstr "diamètre haut (mm)"
+
+#: catalogue/models.py:49
+msgid "tube diameter, bottom (mm)"
+msgstr "diamètre du tube, bas (mm)"
+
+#: catalogue/models.py:51
+msgid "tube diameter, top (mm)"
+msgstr "diamètre du tube, haut (mm)"
+
+#: catalogue/models.py:218
+msgid "tube from stock"
+msgstr "tube du stock"
+
+#: catalogue/models.py:48
+msgid "tube length (mm)"
+msgstr "longueur du tube (mm)"
+
+#: catalogue/models.py:227
+msgid "visible paint"
+msgstr "peinture visible"
+
+#: catalogue/models.py:223 catalogue/models.py:54
+msgid "wall thickness (mm)"
+msgstr "épaisseur de paroi (mm)"
+
+#: templates/catalogue/pole_designer.html:40
+msgid "Ø bottom (mm)"
+msgstr "Ø bas (mm)"
+
+#: templates/catalogue/pole_designer.html:40
+msgid "Ø top (mm)"
+msgstr "Ø haut (mm)"
+
+#: catalogue/models.py:227
+msgid "0 = paint 1 + paint 2, 1 = paint 1 only, 2 = paint 2 only"
+msgstr ""
+"0 = peinture 1 + peinture 2, 1 = peinture 1 seule, 2 = peinture 2 seule"
+
+#~ msgid "0 = last coat applied, 1 = paint 1, 2 = paint 2"
+#~ msgstr ""
+
+#~ msgid "Component"
+#~ msgstr "Composant"
+
+#~ msgid "Cost"
+#~ msgstr "Coût"
+
+#, python-format
+#~ msgid "Material cost (BOM v%(v)s)"
+#~ msgstr "Coût matières (nomenclature v%(v)s)"
+
+#~ msgid "No bill of materials yet."
+#~ msgstr "Pas encore de nomenclature."
+
+#~ msgid ""
+#~ "Phase 1 shows models and their bill of materials at current CMUP. The full "
+#~ "BOM editor, labour and overhead costing arrive with the Production module "
+#~ "(phase 2). Until then, models and BOMs are entered in the administration "
+#~ "screens."
+#~ msgstr ""
+#~ "La phase 1 affiche les modèles et leur nomenclature au CMUP actuel. "
+#~ "L'éditeur de nomenclature complet et le calcul de la main-d'œuvre et des "
+#~ "frais généraux arrivent avec le module Production (phase 2). En attendant, "
+#~ "les modèles et nomenclatures se saisissent dans les écrans d'administration."

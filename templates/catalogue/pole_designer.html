@@ -1,0 +1,83 @@
+{% extends "base.html" %}{% load i18n sp static %}
+{% block title %}{% if pole %}{{ pole.code }}{% else %}{% translate "New pole model" %}{% endif %}{% endblock %}
+{% block body_attrs %}data-readonly="{% if read_only %}1{% else %}0{% endif %}"{% endblock %}
+{% block heading %}{% if pole %}{{ pole.code }} — {{ pole.name }}{% else %}{% translate "New pole model" %}{% endif %}{% endblock %}
+{% block subheading %}<div class="text-muted small">{% translate "Pole designer: sections are listed from top to bottom, like the drawing. Section 1 stands on the base plate." %}</div>{% endblock %}
+{% block actions %}
+<a href="{% url 'pole_model_list' %}" class="btn btn-sm btn-link">{% translate "All models" %}</a>
+<button type="button" onclick="window.print()" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer"></i> {% translate "Print drawing" %}</button>
+{% if pole and not read_only %}<form method="post" action="{% url 'pole_model_copy' pole.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary"><i class="bi bi-copy"></i> {% translate "Copy as new model" %}</button></form>{% endif %}
+{% if not read_only %}<button form="designer-form" class="btn btn-sm btn-primary"><i class="bi bi-check-lg"></i> {% translate "Save" %}</button>{% endif %}
+{% endblock %}
+{% block content %}
+{{ design|json_script:"design-data" }}{{ tubes|json_script:"tube-items" }}{{ paints|json_script:"paint-items" }}{{ labels|json_script:"designer-labels" }}
+<form method="post" id="designer-form">{% csrf_token %}{{ form.design_json }}
+{% include "partials/form_errors.html" %}
+<div class="row g-3">
+  <div class="col-xxl-8 col-xl-7 designer-editor">
+    <div class="card mb-3"><div class="card-header bg-white fw-semibold">{% translate "General" %}</div><div class="card-body"><fieldset {% if read_only %}disabled{% endif %}><div class="row">
+      {% field form.code "col-md-3" %}{% field form.name_fr "col-md-5" %}{% field form.name_en "col-md-4" %}
+      {% field form.construction "col-md-5" %}{% field form.led_w "col-md-2" %}{% field form.panel_wp "col-md-2" %}{% field form.battery_wh "col-md-3" %}
+      {% field form.bracket_count "col-md-2" %}{% field form.bracket_length_mm "col-md-3" %}{% field form.base_plate_mm "col-md-3" %}{% field form.autonomy_nights "col-md-2" %}{% field form.target_margin "col-md-2" %}
+      {% field form.notes "col-md-10" %}{% field form.is_active "col-md-2" %}
+    </div></fieldset></div></div>
+
+    <div class="card mb-3">
+      <div class="card-header bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center">
+        <span class="fw-semibold">{% translate "Tube sections" %}</span>
+        {% if not read_only %}<div class="d-flex flex-wrap gap-1">
+          <button type="button" class="btn btn-sm btn-outline-primary" data-add="straight"><i class="bi bi-plus"></i> {% translate "Straight tube" %}</button>
+          <button type="button" class="btn btn-sm btn-outline-primary" data-add="conical"><i class="bi bi-plus"></i> {% translate "Conical tube" %}</button>
+          <div class="dropdown"><button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">{% translate "Start from an example" %}</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><button type="button" class="dropdown-item" data-preset="local">{% translate "Local pole: 3 welded tubes (10 m)" %}</button></li>
+              <li><button type="button" class="dropdown-item" data-preset="imported">{% translate "Imported conical pole, one piece (8 m)" %}</button></li>
+              <li><button type="button" class="dropdown-item" data-preset="imported2">{% translate "Imported conical pole, two slip-fit pieces (10 m)" %}</button></li>
+            </ul></div>
+        </div>{% endif %}
+      </div>
+      <div class="table-responsive"><table class="table table-sm mb-0" id="sections-table">
+        <thead><tr><th>#</th><th style="min-width:165px">{% translate "Tube" %}</th><th>{% translate "Length (mm)" %}</th><th>{% translate "Ø bottom (mm)" %}</th><th>{% translate "Ø top (mm)" %}</th><th>{% translate "Wall (mm)" %}</th><th style="min-width:140px">{% translate "Joint with section below" %}</th><th style="min-width:135px">{% translate "Paint / note" %}</th><th></th></tr></thead>
+        <tbody id="sections-body"></tbody>
+      </table></div>
+      <div id="sections-empty" class="p-3 text-muted d-none">{% translate "No section yet: add a straight or conical tube, or start from an example." %}</div>
+      <div class="card-footer bg-white small text-muted">{% translate "Choose a tube from stock to fill its dimensions automatically (tubes need their dimensions in the item sheet). For an imported pole modified locally, add straight tubes above or below the conical part. With a slip-fit joint, the overlap is deducted from the height." %}</div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">{% translate "Paint" %}</span>
+        <div class="btn-group btn-group-sm">
+          <button type="button" class="btn btn-outline-secondary" data-ncoats="0">{% translate "Galvanised" %}</button>
+          <button type="button" class="btn btn-outline-secondary" data-ncoats="1">{% translate "1 paint" %}</button>
+          <button type="button" class="btn btn-outline-secondary" data-ncoats="2">{% translate "2 paints" %}</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row g-3" id="coats-box"></div>
+        <div id="coats-help" class="small text-muted mt-2 d-none">{% translate "Two paints can be the same colour (two coats) or different. For each section, choose in the table: “Paint 1 + paint 2” (paint 2 applied over paint 1, paint 2 visible), “Paint 1 only” or “Paint 2 only” for a two-colour pole." %}</div>
+        <div class="small text-muted mt-1">{% translate "Any colour can be chosen with the colour picker. RAL swatches are approximate on screen: always check against the paint supplier's chart." %}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xxl-4 col-xl-5">
+    <div class="designer-sticky">
+      <div class="card mb-3"><div class="card-body p-2">
+        <svg id="pole-svg" class="designer-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="form-check form-switch small mt-1 no-print"><input class="form-check-input" type="checkbox" id="real-scale"><label class="form-check-label" for="real-scale">{% translate "Real proportions (diameters not exaggerated)" %}</label></div>
+      </div></div>
+      <div class="card"><div class="card-body small">
+        <div class="d-flex justify-content-between"><span>{% translate "Total height" %}</span><strong id="sum-height">—</strong></div>
+        <div class="d-flex justify-content-between"><span>{% translate "Sections" %}</span><span id="sum-sections">—</span></div>
+        <div class="d-flex justify-content-between"><span>{% translate "Steel weight (estimate)" %}</span><span id="sum-weight">—</span></div>
+        <div class="d-flex justify-content-between"><span>{% translate "Surface to paint" %}</span><span id="sum-area">—</span></div>
+        <hr class="my-2"><div id="sum-paint"></div>
+        <div class="text-muted mt-2" style="font-size:.75rem">{% translate "Weight: steel 7.85 kg/dm³, tubes only. Paint: outer surface ÷ coverage, per coat, without loss." %}</div>
+      </div></div>
+    </div>
+  </div>
+</div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/pole_designer.js' %}"></script><script src="{% static 'js/pole_editor.js' %}"></script>{% endblock %}

@@ -23,3 +23,19 @@ body { background: #f4f6f8; font-size: .925rem; }
   body { background: #fff; }
   .card { box-shadow: none; }
 }
+
+/* Pole designer */
+.swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,.25); vertical-align: -2px; }
+.sec-num { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; align-items: center; justify-content: center;
+  font-weight: 700; font-size: .8rem; color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000; border: 1px solid rgba(0,0,0,.3); }
+.ral-grid { display: grid; grid-template-columns: repeat(18, 1fr); gap: 3px; }
+.ral-chip { aspect-ratio: 1; border: 1px solid rgba(0,0,0,.2); border-radius: 3px; padding: 0; }
+.ral-chip.sel { outline: 2px solid #0d6efd; outline-offset: 1px; }
+.designer-sticky { position: sticky; top: 1rem; }
+.designer-svg { width: 100%; height: auto; max-height: 82vh; background: linear-gradient(#eef6ff, #fff 70%); border-radius: .5rem; }
+#sections-table td { vertical-align: top; }
+#sections-table input[type=number] { min-width: 62px; padding-left: .35rem; padding-right: .35rem; }
+#sections-table { font-size: .85rem; }
+#sections-table td, #sections-table th { padding-left: .2rem; padding-right: .2rem; }
+.pole-thumb { width: 100%; height: 260px; background: linear-gradient(#eef6ff, #fff 75%); border-radius: .5rem; }
+@media print { .designer-sticky { position: static; } .designer-editor { display: none; } .designer-svg { max-height: none; } }

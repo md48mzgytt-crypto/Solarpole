@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="{% static 'vendor/icons/bootstrap-icons.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
-<body>
+<body {% block body_attrs %}{% endblock %}>
 {% with url=request.resolver_match.url_name %}
 <nav class="sp-sidebar">
   <div class="brand"><i class="bi bi-sun-fill"></i> SolarPole

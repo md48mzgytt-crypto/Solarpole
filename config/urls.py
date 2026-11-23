@@ -29,6 +29,9 @@ urlpatterns = [
     path("categories/new/", cat.category_edit, name="category_new"),
     path("categories/<int:pk>/edit/", cat.category_edit, name="category_edit"),
     path("pole-models/", cat.pole_model_list, name="pole_model_list"),
+    path("pole-models/new/", cat.pole_model_edit, name="pole_model_new"),
+    path("pole-models/<int:pk>/", cat.pole_model_edit, name="pole_model_edit"),
+    path("pole-models/<int:pk>/copy/", cat.pole_model_copy, name="pole_model_copy"),
 
     # Stock
     path("stock/", stk.stock_by_location_view, name="stock_by_location"),

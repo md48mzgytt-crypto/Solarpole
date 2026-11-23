@@ -10,6 +10,9 @@
   {% field form.default_supplier "col-md-4" %}{% field form.default_location "col-md-4" %}<div class="col-md-4"></div>
   {% field form.is_serialised "col-md-3" %}{% field form.track_lots "col-md-3" %}{% field form.is_active "col-md-3" %}<div class="col-md-3"></div>
   {% field form.notes "col-12" %}
+  <div class="col-12"><hr><div class="fw-semibold">{% translate "Tube dimensions (only for tubes used in pole models)" %}</div>
+  <div class="helptext mb-2">{% translate "Filled in, they let the pole designer place this tube with its exact dimensions." %}</div></div>
+  {% field form.tube_length_mm "col-md-3" %}{% field form.tube_diameter_mm "col-md-3" %}{% field form.tube_top_diameter_mm "col-md-3" %}{% field form.tube_thickness_mm "col-md-3" %}
 </div>
 <p class="helptext">{% translate "The weighted average cost (CMUP) is not typed: it is calculated from receipts and opening stock." %}</p>
 <button class="btn btn-primary">{% translate "Save" %}</button>
