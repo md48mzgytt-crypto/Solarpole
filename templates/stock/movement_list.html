@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{% translate "Stock movements" %}{% endblock %}
+{% block heading %}{% translate "Stock movements" %}{% endblock %}
+{% block actions %}<a href="{% url 'movement_new' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> {% translate "New movement" %}</a>{% endblock %}
+{% block content %}
+<form class="row g-2 mb-3 no-print">
+  <div class="col-md-5"><input name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="{% translate 'Item, reference, lot, serial number' %}"></div>
+  <div class="col-md-4"><select name="kind" class="form-select form-select-sm"><option value="">{% translate "All types" %}</option>
+  {% for v, l in kinds %}<option value="{{ v }}" {% if kind == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><button class="btn btn-sm btn-outline-secondary w-100">{% translate "Filter" %}</button></div>
+</form>
+<div class="card"><table class="table table-sm mb-0"><thead><tr><th>{% translate "Date" %}</th><th>{% translate "Type" %}</th><th>{% translate "Item" %}</th><th>{% translate "Location" %}</th><th class="num">{% translate "Quantity" %}</th><th class="num">{% translate "Unit cost" %}</th><th class="num">{% translate "Value" %}</th><th>{% translate "Reference" %}</th><th>{% translate "Note" %}</th><th>{% translate "User" %}</th></tr></thead><tbody>
+{% for m in page %}<tr><td>{{ m.date|date:"d/m/Y" }}</td><td>{{ m.get_kind_display }}</td><td><a href="{% url 'item_detail' m.item_id %}">{{ m.item.code }}</a></td><td>{{ m.location.code }}</td>
+<td class="num {% if m.quantity < 0 %}text-danger{% else %}text-success{% endif %}">{{ m.quantity|qty }}</td><td class="num">{{ m.unit_cost|fcfa }}</td><td class="num">{{ m.value|fcfa }}</td><td>{{ m.reference }}</td><td class="small">{{ m.note }}</td><td class="small">{{ m.user }}</td></tr>
+{% empty %}<tr><td colspan="10" class="text-muted p-3">{% translate "No movements found." %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "partials/pagination.html" %}
+{% endblock %}

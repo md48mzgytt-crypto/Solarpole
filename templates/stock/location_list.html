@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Locations" %}{% endblock %}
+{% block heading %}{% translate "Locations" %}{% endblock %}
+{% block actions %}{% if user_is_admin %}<a href="{% url 'location_new' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> {% translate "New location" %}</a>{% endif %}{% endblock %}
+{% block content %}
+<div class="card"><table class="table table-sm mb-0"><thead><tr><th>{% translate "Code" %}</th><th>{% translate "Name" %}</th><th>{% translate "Type" %}</th><th>{% translate "Active" %}</th><th></th></tr></thead><tbody>
+{% for l in locations %}<tr><td><a href="{% url 'stock_by_location' %}?location={{ l.pk }}">{{ l.code }}</a></td><td>{{ l.name }}</td><td>{{ l.get_kind_display }}</td><td>{% if l.is_active %}<i class="bi bi-check-lg text-success"></i>{% endif %}</td>
+<td class="text-end">{% if user_is_admin %}<a href="{% url 'location_edit' l.pk %}" class="btn btn-sm btn-link">{% translate "Edit" %}</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="text-muted p-3">{% translate "No locations yet." %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

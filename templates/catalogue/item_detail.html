@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{{ item.code }}{% endblock %}
+{% block heading %}{{ item.code }} — {{ item.name }}{% endblock %}
+{% block subheading %}<div class="text-muted small">{{ item.category.name }} · {{ item.unit }}{% if not item.is_active %} · <span class="text-danger">{% translate "inactive" %}</span>{% endif %}</div>{% endblock %}
+{% block actions %}
+<a href="{% url 'movement_new' %}?item={{ item.pk }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-plus-circle"></i> {% translate "Movement" %}</a>
+{% if user_is_admin %}<a href="{% url 'item_edit' item.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> {% translate "Edit" %}</a>{% endif %}
+<button onclick="window.print()" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer"></i></button>
+{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="card kpi"><div class="card-body"><div class="label">{% translate "Total stock" %}</div><div class="value {% if item.below_min %}text-danger{% endif %}">{{ total_qty|qty }}</div><div class="small text-muted">{% translate "Minimum" %}: {{ item.min_stock|qty }}</div></div></div></div>
+  <div class="col-md-3"><div class="card kpi"><div class="card-body"><div class="label">{% translate "CMUP" %}</div><div class="value">{{ item.avg_cost|fcfa }}</div><div class="small text-muted">{{ currency }} / {{ item.unit }}</div></div></div></div>
+  <div class="col-md-3"><div class="card kpi"><div class="card-body"><div class="label">{% translate "Stock value" %}</div><div class="value">{{ item.stock_value|fcfa }}</div><div class="small text-muted">{{ currency }}</div></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body small">
+    <div class="fw-semibold mb-1">{% translate "By location" %}</div>
+    {% for loc, q in by_location %}<div class="d-flex justify-content-between"><span>{{ loc.code }}</span><span>{{ q|qty }}</span></div>{% empty %}<span class="text-muted">—</span>{% endfor %}
+    <hr class="my-2"><div class="text-muted">{% translate "Default supplier" %}: {{ item.default_supplier|default:"—" }}</div>
+  </div></div></div>
+</div>
+
+<div class="card"><div class="card-header bg-white">
+  <div class="d-flex justify-content-between align-items-center">
+    <span class="fw-semibold">{% translate "Stock card" %}</span>
+    <form class="d-flex gap-2 no-print">
+      <select name="location" class="form-select form-select-sm" style="width:auto"><option value="">{% translate "All locations" %}</option>
+        {% for l in locations %}<option value="{{ l.pk }}" {% if location == l %}selected{% endif %}>{{ l.code }}</option>{% endfor %}</select>
+      {{ range_form.date_from|add_class:"form-control form-control-sm" }}{{ range_form.date_to|add_class:"form-control form-control-sm" }}
+      <button class="btn btn-sm btn-outline-secondary">{% translate "Filter" %}</button>
+    </form>
+  </div></div>
+<table class="table table-sm mb-0"><thead><tr><th>{% translate "Date" %}</th><th>{% translate "Type" %}</th><th>{% translate "Reference" %}</th><th>{% translate "Location" %}</th><th class="num">{% translate "In" %}</th><th class="num">{% translate "Out" %}</th><th class="num">{% translate "Balance" %}</th><th class="num">{% translate "Unit cost" %}</th><th class="num">{% translate "CMUP after" %}</th><th>{% translate "Lot / note" %}</th><th>{% translate "User" %}</th></tr></thead><tbody>
+{% for m, bal in rows %}
+<tr><td>{{ m.date|date:"d/m/Y" }}</td><td>{{ m.get_kind_display }}</td><td>{{ m.reference }}</td><td>{{ m.location.code }}</td>
+<td class="num text-success">{% if m.quantity > 0 %}{{ m.quantity|qty }}{% endif %}</td>
+<td class="num text-danger">{% if m.quantity < 0 %}{{ m.quantity|qty|cut:"-" }}{% endif %}</td>
+<td class="num fw-semibold">{{ bal|qty }}</td><td class="num">{{ m.unit_cost|fcfa }}</td><td class="num">{{ m.avg_cost_after|fcfa }}</td>
+<td class="small">{{ m.lot }}{% if m.lot and m.note %} · {% endif %}{{ m.note }}</td><td class="small">{{ m.user }}</td></tr>
+{% empty %}<tr><td colspan="11" class="text-muted p-3">{% translate "No movements for this item yet." %}</td></tr>{% endfor %}
+{% if rows %}<tr class="table-light"><td colspan="6">{% translate "Opening balance" %}</td><td class="num">{{ opening|qty }}</td><td colspan="4"></td></tr>{% endif %}
+</tbody></table></div>
+{% endblock %}

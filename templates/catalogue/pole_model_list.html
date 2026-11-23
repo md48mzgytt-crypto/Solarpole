@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{% translate "Pole models" %}{% endblock %}
+{% block heading %}{% translate "Pole models" %}{% endblock %}
+{% block actions %}{% if user_is_admin %}<a href="{% url 'admin:catalogue_polemodel_add' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> {% translate "New model" %}</a>{% endif %}{% endblock %}
+{% block content %}
+<div class="alert alert-info small"><i class="bi bi-info-circle"></i> {% translate "Phase 1 shows models and their bill of materials at current CMUP. The full BOM editor, labour and overhead costing arrive with the Production module (phase 2). Until then, models and BOMs are entered in the administration screens." %}</div>
+{% for m in models %}
+<div class="card mb-3"><div class="card-header bg-white d-flex justify-content-between">
+  <span><span class="fw-semibold">{{ m.code }}</span> — {{ m.name }}</span>
+  <span class="small text-muted">{% if m.height_m %}{{ m.height_m|qty }} m · {% endif %}{% if m.led_w %}LED {{ m.led_w }} W · {% endif %}{% if m.panel_wp %}{{ m.panel_wp }} Wc · {% endif %}{% if m.battery_wh %}{{ m.battery_wh }} Wh{% endif %}</span>
+</div>
+{% with bom=m.current_bom %}{% if bom %}
+<table class="table table-sm mb-0"><thead><tr><th>{% translate "Component" %}</th><th class="num">{% translate "Quantity" %}</th><th class="num">{% translate "CMUP" %}</th><th class="num">{% translate "Cost" %}</th></tr></thead><tbody>
+{% for l in bom.lines.all %}<tr><td>{{ l.item.code }} — {{ l.item.name }}</td><td class="num">{{ l.quantity|qty }} {{ l.item.unit }}</td><td class="num">{{ l.item.avg_cost|fcfa }}</td><td class="num">{% widthratio l.quantity 1 l.item.avg_cost as c %}{{ c|fcfa }}</td></tr>{% endfor %}
+<tr class="table-light fw-semibold"><td colspan="3">{% blocktranslate with v=bom.version_no %}Material cost (BOM v{{ v }}){% endblocktranslate %}</td><td class="num">{{ bom.material_cost|fcfa }} {{ currency }}</td></tr>
+</tbody></table>
+{% else %}<div class="card-body text-muted small">{% translate "No bill of materials yet." %}</div>{% endif %}{% endwith %}
+</div>
+{% empty %}<div class="card card-body text-muted">{% translate "No pole models yet." %}</div>{% endfor %}
+{% endblock %}

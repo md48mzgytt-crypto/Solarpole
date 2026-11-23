@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{{ supplier }}{% endblock %}
+{% block heading %}{{ supplier.name }}{% endblock %}
+{% block subheading %}<div class="text-muted small">{{ supplier.country }} · {{ supplier.currency }} · {% blocktranslate with d=supplier.payment_terms_days %}{{ d }} days payment terms{% endblocktranslate %}</div>{% endblock %}
+{% block actions %}<a href="{% url 'supplier_edit' supplier.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> {% translate "Edit" %}</a>
+<a href="{% url 'order_new' %}?supplier={{ supplier.pk }}" class="btn btn-sm btn-primary"><i class="bi bi-cart-plus"></i> {% translate "New order" %}</a>{% endblock %}
+{% block content %}
+<div class="row g-3">
+<div class="col-md-4"><div class="card"><div class="card-body small">
+  <div><strong>{% translate "Contact" %}:</strong> {{ supplier.contact_name|default:"—" }}</div>
+  <div><strong>{% translate "Phone" %}:</strong> {{ supplier.phone|default:"—" }}</div>
+  <div><strong>{% translate "Email" %}:</strong> {{ supplier.email|default:"—" }}</div>
+  <div><strong>NIU:</strong> {{ supplier.niu|default:"—" }}</div>
+  <div><strong>{% translate "Lead time (days)" %}:</strong> {{ supplier.lead_time_days }}</div>
+  <div class="mt-2">{{ supplier.address|linebreaksbr }}</div>
+  <hr><div class="kpi"><div class="label">{% translate "Balance due" %}</div><div class="value">{{ supplier.balance_due|fcfa }} <small class="fs-6 text-muted">{{ currency }}</small></div></div>
+</div></div></div>
+<div class="col-md-8">
+<div class="card mb-3"><div class="card-header bg-white fw-semibold">{% translate "Purchase orders" %}</div>
+<table class="table table-sm mb-0"><tbody>{% for o in orders %}<tr><td><a href="{% url 'order_detail' o.pk %}">{{ o.number }}</a></td><td>{{ o.date|date:"d/m/Y" }}</td><td class="num">{{ o.total_xaf|fcfa }}</td><td>{% include "partials/status.html" with status=o.status label=o.get_status_display %}</td></tr>
+{% empty %}<tr><td class="text-muted">{% translate "No orders yet." %}</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><div class="card-header bg-white fw-semibold">{% translate "Supplier invoices" %}</div>
+<table class="table table-sm mb-0"><tbody>{% for i in invoices %}<tr><td><a href="{% url 'invoice_detail' i.pk %}">{{ i.number }}</a></td><td>{{ i.date|date:"d/m/Y" }}</td><td class="num">{{ i.amount|fcfa }}</td><td class="num {% if i.is_overdue %}text-danger{% endif %}">{{ i.balance|fcfa }}</td></tr>
+{% empty %}<tr><td class="text-muted">{% translate "No invoices yet." %}</td></tr>{% endfor %}</tbody></table></div>
+</div></div>
+{% endblock %}

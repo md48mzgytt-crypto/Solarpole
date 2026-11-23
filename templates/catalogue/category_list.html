@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Categories" %}{% endblock %}
+{% block heading %}{% translate "Categories" %}{% endblock %}
+{% block actions %}{% if user_is_admin %}<a href="{% url 'category_new' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> {% translate "New category" %}</a>{% endif %}{% endblock %}
+{% block content %}
+<div class="card"><table class="table table-sm mb-0"><thead><tr><th>{% translate "Code" %}</th><th>{% translate "Name (French)" %}</th><th>{% translate "Name (English)" %}</th><th class="num">{% translate "Items" %}</th><th></th></tr></thead><tbody>
+{% for c in categories %}<tr><td>{{ c.code }}</td><td>{{ c.name_fr }}</td><td>{{ c.name_en }}</td><td class="num"><a href="{% url 'item_list' %}?category={{ c.pk }}">{{ c.items.count }}</a></td>
+<td class="text-end">{% if user_is_admin %}<a href="{% url 'category_edit' c.pk %}" class="btn btn-sm btn-link">{% translate "Edit" %}</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="text-muted p-3">{% translate "No categories yet." %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

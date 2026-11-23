@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{% translate "Company settings" %}{% endblock %}
+{% block heading %}{% translate "Company settings" %}{% endblock %}
+{% block content %}
+<div class="card"><div class="card-body">
+<p class="text-muted">{% translate "These details appear on printed purchase orders and, later, on quotes and invoices." %}</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "partials/form_errors.html" %}
+<div class="row">{% for f in form %}{% field f %}{% endfor %}</div>
+{% if company.logo %}<p><img src="{{ company.logo.url }}" alt="logo" style="max-height:60px"></p>{% endif %}
+<button class="btn btn-primary">{% translate "Save" %}</button></form>
+</div></div>
+{% endblock %}

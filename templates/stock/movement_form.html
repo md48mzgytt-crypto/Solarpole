@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{% translate "New stock movement" %}{% endblock %}
+{% block heading %}{% translate "New stock movement" %}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:900px"><div class="card-body">
+<p class="text-muted small">{% translate "Purchase receipts are recorded from the purchase order. Use this screen for opening stock, corrections, scrap and transfers. A recorded movement cannot be edited: correct it with an opposite movement." %}</p>
+<form method="post">{% csrf_token %}{% include "partials/form_errors.html" %}
+<div class="row">
+  {% field form.action "col-md-6" %}{% field form.date "col-md-3" %}<div class="col-md-3"></div>
+  {% field form.item "col-md-6" %}{% field form.quantity "col-md-3" %}{% field form.lot "col-md-3" %}
+  {% field form.location "col-md-6" %}
+  <div id="f-to" class="col-md-6 p-0">{% field form.to_location "col-12" %}</div>
+  <div id="f-cost" class="col-md-6 p-0">{% field form.unit_cost "col-12" %}</div>
+  {% field form.note "col-12" %}
+</div>
+<button class="btn btn-primary">{% translate "Record" %}</button>
+<button class="btn btn-outline-primary" name="again" value="1">{% translate "Record and enter another" %}</button>
+</form></div></div>
+{% endblock %}
+{% block scripts %}<script>
+(function(){
+  const a=document.getElementById('id_action'), to=document.getElementById('f-to'), cost=document.getElementById('f-cost');
+  function sync(){ to.style.display = a.value==='transfer' ? '' : 'none'; cost.style.display = a.value==='opening' ? '' : 'none'; }
+  a.addEventListener('change', sync); sync();
+})();
+</script>{% endblock %}

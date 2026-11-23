@@ -1,0 +1,6 @@
+{% if status == "draft" %}<span class="badge text-bg-secondary badge-status">{{ label }}</span>
+{% elif status == "sent" %}<span class="badge text-bg-primary badge-status">{{ label }}</span>
+{% elif status == "partial" %}<span class="badge text-bg-warning badge-status">{{ label }}</span>
+{% elif status == "received" or status == "validated" %}<span class="badge text-bg-success badge-status">{{ label }}</span>
+{% elif status == "cancelled" %}<span class="badge text-bg-danger badge-status">{{ label }}</span>
+{% else %}<span class="badge text-bg-light border badge-status">{{ label }}</span>{% endif %}

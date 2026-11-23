@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{{ inv.number }}{% endblock %}
+{% block heading %}{% translate "Supplier invoice" %} {{ inv.number }}{% endblock %}
+{% block subheading %}<div class="small text-muted"><a href="{% url 'supplier_detail' inv.supplier_id %}">{{ inv.supplier }}</a>{% if inv.order %} · <a href="{% url 'order_detail' inv.order_id %}">{{ inv.order.number }}</a>{% endif %}</div>{% endblock %}
+{% block actions %}<a href="{% url 'invoice_edit' inv.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> {% translate "Edit" %}</a>{% endblock %}
+{% block content %}
+<div class="row g-3">
+<div class="col-md-5"><div class="card"><div class="card-body">
+  <div class="d-flex justify-content-between"><span>{% translate "Invoice date" %}</span><span>{{ inv.date|date:"d/m/Y" }}</span></div>
+  <div class="d-flex justify-content-between {% if inv.is_overdue %}text-danger{% endif %}"><span>{% translate "Due date" %}</span><span>{{ inv.due_date|date:"d/m/Y"|default:"—" }}</span></div>
+  <hr><div class="d-flex justify-content-between"><span>{% translate "Amount" %}</span><span>{{ inv.amount|fcfa }}</span></div>
+  <div class="d-flex justify-content-between"><span>{% translate "Paid" %}</span><span>{{ inv.paid|fcfa }}</span></div>
+  <div class="d-flex justify-content-between fw-semibold fs-5"><span>{% translate "Balance" %}</span><span>{{ inv.balance|fcfa }} {{ currency }}</span></div>
+  {% if inv.notes %}<p class="small mt-2 mb-0">{{ inv.notes }}</p>{% endif %}
+</div></div></div>
+<div class="col-md-7">
+<div class="card mb-3"><div class="card-header bg-white fw-semibold">{% translate "Payments" %}</div>
+<table class="table table-sm mb-0"><tbody>{% for p in payments %}<tr><td>{{ p.date|date:"d/m/Y" }}</td><td>{{ p.get_method_display }}</td><td>{{ p.reference }}</td><td class="num">{{ p.amount|fcfa }}</td></tr>
+{% empty %}<tr><td class="text-muted">{% translate "No payments yet." %}</td></tr>{% endfor %}</tbody></table></div>
+{% if inv.balance > 0 %}<div class="card"><div class="card-header bg-white fw-semibold">{% translate "Record a payment" %}</div><div class="card-body">
+<form method="post">{% csrf_token %}<div class="row">{% for f in form %}{% field f "col-md-3" %}{% endfor %}</div><button class="btn btn-primary btn-sm">{% translate "Record payment" %}</button></form>
+</div></div>{% endif %}
+</div></div>
+{% endblock %}

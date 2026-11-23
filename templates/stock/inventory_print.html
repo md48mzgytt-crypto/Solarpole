@@ -1,0 +1,10 @@
+{% load i18n sp static %}<!DOCTYPE html><html><head><meta charset="utf-8"><title>{{ count.number }}</title>
+<link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}"></head>
+<body class="p-4" onload="window.print()">
+<div class="d-flex justify-content-between"><div><h1 class="h5 mb-0">{% translate "Inventory count sheet" %}</h1><div>{{ company.company_name }}</div></div>
+<div class="text-end">{{ count.number }}<br>{{ count.location }}<br>{{ count.date|date:"d/m/Y" }}</div></div>
+<table class="table table-bordered table-sm mt-3"><thead><tr><th>{% translate "Code" %}</th><th>{% translate "Item" %}</th><th>{% translate "Unit" %}</th><th style="width:120px">{% translate "Counted" %}</th><th style="width:220px">{% translate "Remarks" %}</th></tr></thead><tbody>
+{% for l in lines %}<tr><td>{{ l.item.code }}</td><td>{{ l.item.name }}</td><td>{{ l.item.unit }}</td><td></td><td></td></tr>{% endfor %}
+</tbody></table>
+<div class="row mt-4"><div class="col">{% translate "Counted by" %}: ____________________</div><div class="col">{% translate "Checked by" %}: ____________________</div></div>
+</body></html>

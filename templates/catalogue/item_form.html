@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{% if item %}{{ item.code }}{% else %}{% translate "New item" %}{% endif %}{% endblock %}
+{% block heading %}{% if item %}{% translate "Edit item" %} {{ item.code }}{% else %}{% translate "New item" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="card"><div class="card-body">
+<form method="post">{% csrf_token %}{% include "partials/form_errors.html" %}
+<div class="row">
+  {% field form.code "col-md-3" %}{% field form.name_fr "col-md-5" %}{% field form.name_en "col-md-4" %}
+  {% field form.category "col-md-4" %}{% field form.unit "col-md-2" %}{% field form.min_stock "col-md-3" %}{% field form.reorder_qty "col-md-3" %}
+  {% field form.default_supplier "col-md-4" %}{% field form.default_location "col-md-4" %}<div class="col-md-4"></div>
+  {% field form.is_serialised "col-md-3" %}{% field form.track_lots "col-md-3" %}{% field form.is_active "col-md-3" %}<div class="col-md-3"></div>
+  {% field form.notes "col-12" %}
+</div>
+<p class="helptext">{% translate "The weighted average cost (CMUP) is not typed: it is calculated from receipts and opening stock." %}</p>
+<button class="btn btn-primary">{% translate "Save" %}</button>
+<a href="{% if item %}{% url 'item_detail' item.pk %}{% else %}{% url 'item_list' %}{% endif %}" class="btn btn-link">{% translate "Cancel" %}</a>
+</form></div></div>
+{% endblock %}

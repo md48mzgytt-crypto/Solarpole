@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+data-demo/
+backups/
+config/local_settings.py

@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{{ receipt.number }}{% endblock %}
+{% block heading %}{% translate "Goods receipt" %} {{ receipt.number }}{% endblock %}
+{% block subheading %}<div class="small text-muted">{% translate "Order" %} <a href="{% url 'order_detail' receipt.order_id %}">{{ receipt.order.number }}</a> · {{ receipt.order.supplier }} · {% include "partials/status.html" with status=receipt.status label=receipt.get_status_display %}</div>{% endblock %}
+{% block actions %}<button onclick="window.print()" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer"></i> {% translate "Print" %}</button>{% endblock %}
+{% block content %}
+<form method="post">{% csrf_token %}
+{% if editable %}<div class="alert alert-info small">{% translate "1. Adjust the quantities actually received and enter lots. 2. Enter freight, customs and transit costs in FCFA. 3. Save to see the landed unit cost of each line. 4. Validate: stock and weighted average costs are updated. A validated receipt cannot be changed." %}</div>{% endif %}
+{% include "partials/form_errors.html" %}
+<div class="card mb-3"><div class="card-body"><div class="row">
+{% if editable %}
+  {% field form.date "col-md-3" %}{% field form.location "col-md-3" %}{% field form.exchange_rate "col-md-3" %}{% field form.supplier_delivery_ref "col-md-3" %}
+  {% field form.freight "col-md-3" %}{% field form.customs "col-md-3" %}{% field form.transit "col-md-3" %}{% field form.other_costs "col-md-3" %}
+  {% field form.notes "col-12" %}
+{% else %}
+  <div class="col-md-3"><div class="text-muted small">{% translate "Receipt date" %}</div>{{ receipt.date|date:"d/m/Y" }}</div>
+  <div class="col-md-3"><div class="text-muted small">{% translate "Location" %}</div>{{ receipt.location }}</div>
+  <div class="col-md-3"><div class="text-muted small">{% translate "Exchange rate" %}</div>{{ receipt.exchange_rate|floatformat:2 }}</div>
+  <div class="col-md-3"><div class="text-muted small">{% translate "Supplier delivery note" %}</div>{{ receipt.supplier_delivery_ref|default:"—" }}</div>
+  <div class="col-md-3 mt-2"><div class="text-muted small">{% translate "Freight" %}</div>{{ receipt.freight|fcfa }}</div>
+  <div class="col-md-3 mt-2"><div class="text-muted small">{% translate "Customs" %}</div>{{ receipt.customs|fcfa }}</div>
+  <div class="col-md-3 mt-2"><div class="text-muted small">{% translate "Transit / handling" %}</div>{{ receipt.transit|fcfa }}</div>
+  <div class="col-md-3 mt-2"><div class="text-muted small">{% translate "Other costs" %}</div>{{ receipt.other_costs|fcfa }}</div>
+{% endif %}
+</div></div></div>
+
+{{ formset.management_form }}
+<div class="card"><table class="table table-sm mb-0 align-middle"><thead><tr><th>{% translate "Item" %}</th><th class="num">{% translate "Still expected" %}</th><th style="width:130px">{% translate "Received" %}</th><th style="width:150px">{% translate "Lot" %}</th><th class="num">{% translate "Unit price" %} ({{ receipt.order.currency }})</th><th class="num">{% translate "Landed unit cost (FCFA)" %}</th><th class="num">{% translate "Line value (FCFA)" %}</th></tr></thead><tbody>
+{% for r in rows %}<tr>{{ r.form.id }}
+<td>{{ r.line.item.code }} <span class="text-muted">{{ r.line.item.name }}</span></td>
+<td class="num">{% if editable %}{{ r.remaining|qty }}{% else %}—{% endif %}</td>
+<td>{% if editable %}{% widget_with_class r.form.quantity "form-control form-control-sm text-end" %}{% else %}<div class="text-end">{{ r.line.quantity|qty }}</div>{% endif %}</td>
+<td>{% if editable %}{% widget_with_class r.form.lot "form-control form-control-sm" %}{% else %}{{ r.line.lot }}{% endif %}</td>
+<td class="num">{{ r.line.unit_price|floatformat:2 }}</td>
+<td class="num fw-semibold">{% if r.landed %}{{ r.landed|fcfa }}{% else %}—{% endif %}</td>
+<td class="num">{% if r.landed %}{% widthratio r.line.quantity 1 r.landed as v %}{{ v|fcfa }}{% else %}—{% endif %}</td></tr>
+{% endfor %}
+<tr class="table-light"><td colspan="6">{% translate "Goods value in FCFA" %}</td><td class="num">{{ receipt.goods_value_xaf|fcfa }}</td></tr>
+<tr class="table-light"><td colspan="6">{% translate "Landed costs (freight, customs, transit, other)" %}</td><td class="num">{{ receipt.landed_costs_total|fcfa }}</td></tr>
+<tr class="table-light fw-semibold"><td colspan="6">{% translate "Total value (FCFA)" %}</td><td class="num">{{ receipt.grand_total_xaf|fcfa }}</td></tr>
+</tbody></table></div>
+{% if editable %}<div class="mt-3">
+  <button class="btn btn-outline-primary" name="save" value="1">{% translate "Save and calculate costs" %}</button>
+  <button class="btn btn-success" name="validate" value="1" data-confirm="{% translate "Validate this receipt? Stock will be updated and the receipt locked." %}" onclick="return confirm(this.dataset.confirm)"><i class="bi bi-check2-circle"></i> {% translate "Validate receipt" %}</button>
+  <button class="btn btn-link text-danger" name="delete" value="1" data-confirm="{% translate "Delete this draft receipt?" %}" onclick="return confirm(this.dataset.confirm)">{% translate "Delete draft" %}</button>
+</div>{% endif %}
+</form>
+{% endblock %}

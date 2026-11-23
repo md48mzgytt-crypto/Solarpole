@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{% translate "Supplier invoices" %}{% endblock %}
+{% block heading %}{% translate "Supplier invoices" %}{% endblock %}
+{% block actions %}<a href="{% url 'invoice_new' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> {% translate "New invoice" %}</a>{% endblock %}
+{% block content %}
+<ul class="nav nav-pills mb-3 no-print">
+  <li class="nav-item"><a class="nav-link {% if show == 'open' %}active{% endif %}" href="?show=open">{% translate "Unpaid" %}</a></li>
+  <li class="nav-item"><a class="nav-link {% if show == 'overdue' %}active{% endif %}" href="?show=overdue">{% translate "Overdue" %}</a></li>
+  <li class="nav-item"><a class="nav-link {% if show == 'all' %}active{% endif %}" href="?show=all">{% translate "All" %}</a></li>
+</ul>
+<div class="card"><table class="table table-sm table-hover mb-0"><thead><tr><th>{% translate "Supplier" %}</th><th>{% translate "Invoice" %}</th><th>{% translate "Order" %}</th><th>{% translate "Date" %}</th><th>{% translate "Due" %}</th><th class="num">{% translate "Amount" %}</th><th class="num">{% translate "Paid" %}</th><th class="num">{% translate "Balance" %}</th></tr></thead><tbody>
+{% for i in invoices %}<tr><td>{{ i.supplier }}</td><td><a href="{% url 'invoice_detail' i.pk %}">{{ i.number }}</a></td><td>{% if i.order %}<a href="{% url 'order_detail' i.order_id %}">{{ i.order.number }}</a>{% endif %}</td><td>{{ i.date|date:"d/m/Y" }}</td>
+<td class="{% if i.is_overdue %}text-danger fw-semibold{% endif %}">{{ i.due_date|date:"d/m/Y"|default:"—" }}</td><td class="num">{{ i.amount|fcfa }}</td><td class="num">{{ i.paid|fcfa }}</td><td class="num fw-semibold">{{ i.balance|fcfa }}</td></tr>
+{% empty %}<tr><td colspan="8" class="text-muted p-3">{% translate "No invoices to show." %}</td></tr>{% endfor %}
+{% if invoices %}<tr class="table-light fw-semibold"><td colspan="7">{% translate "Total balance" %}</td><td class="num">{{ total|fcfa }} {{ currency }}</td></tr>{% endif %}
+</tbody></table></div>
+{% endblock %}

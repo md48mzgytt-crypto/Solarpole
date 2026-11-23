@@ -1,0 +1,76 @@
+from django.conf import settings
+from django.contrib import admin
+from django.contrib.auth import views as auth_views
+from django.contrib.auth.decorators import login_not_required
+from django.contrib.staticfiles.views import serve as static_serve
+from django.urls import path, re_path
+from django.views.static import serve
+
+from catalogue import views as cat
+from core import views as core
+from purchasing import views as pur
+from stock import views as stk
+
+urlpatterns = [
+    path("", core.dashboard, name="dashboard"),
+    path("login/", auth_views.LoginView.as_view(), name="login"),
+    path("logout/", auth_views.LogoutView.as_view(), name="logout"),
+    path("password/", auth_views.PasswordChangeView.as_view(success_url="/"), name="password_change"),
+    path("language/", core.set_language, name="set_language"),
+    path("settings/", core.company_settings, name="company_settings"),
+    path("admin/", admin.site.urls),
+
+    # Catalogue
+    path("items/", cat.item_list, name="item_list"),
+    path("items/new/", cat.item_edit, name="item_new"),
+    path("items/<int:pk>/", cat.item_detail, name="item_detail"),
+    path("items/<int:pk>/edit/", cat.item_edit, name="item_edit"),
+    path("categories/", cat.category_list, name="category_list"),
+    path("categories/new/", cat.category_edit, name="category_new"),
+    path("categories/<int:pk>/edit/", cat.category_edit, name="category_edit"),
+    path("pole-models/", cat.pole_model_list, name="pole_model_list"),
+
+    # Stock
+    path("stock/", stk.stock_by_location_view, name="stock_by_location"),
+    path("stock/movements/", stk.movement_list, name="movement_list"),
+    path("stock/movements/new/", stk.movement_new, name="movement_new"),
+    path("stock/locations/", stk.location_list, name="location_list"),
+    path("stock/locations/new/", stk.location_edit, name="location_new"),
+    path("stock/locations/<int:pk>/edit/", stk.location_edit, name="location_edit"),
+    path("stock/inventory/", stk.inventory_list, name="inventory_list"),
+    path("stock/inventory/new/", stk.inventory_new, name="inventory_new"),
+    path("stock/inventory/<int:pk>/", stk.inventory_detail, name="inventory_detail"),
+    path("stock/inventory/<int:pk>/print/", stk.inventory_print, name="inventory_print"),
+
+    # Purchasing
+    path("purchasing/suppliers/", pur.supplier_list, name="supplier_list"),
+    path("purchasing/suppliers/new/", pur.supplier_edit, name="supplier_new"),
+    path("purchasing/suppliers/<int:pk>/", pur.supplier_detail, name="supplier_detail"),
+    path("purchasing/suppliers/<int:pk>/edit/", pur.supplier_edit, name="supplier_edit"),
+    path("purchasing/orders/", pur.order_list, name="order_list"),
+    path("purchasing/orders/new/", pur.order_edit, name="order_new"),
+    path("purchasing/orders/<int:pk>/", pur.order_detail, name="order_detail"),
+    path("purchasing/orders/<int:pk>/edit/", pur.order_edit, name="order_edit"),
+    path("purchasing/orders/<int:pk>/print/", pur.order_print, name="order_print"),
+    path("purchasing/orders/<int:pk>/<str:action>/", pur.order_action, name="order_action"),
+    path("purchasing/receipts/", pur.receipt_list, name="receipt_list"),
+    path("purchasing/receipts/<int:pk>/", pur.receipt_detail, name="receipt_detail"),
+    path("purchasing/invoices/", pur.invoice_list, name="invoice_list"),
+    path("purchasing/invoices/new/", pur.invoice_edit, name="invoice_new"),
+    path("purchasing/invoices/<int:pk>/", pur.invoice_detail, name="invoice_detail"),
+    path("purchasing/invoices/<int:pk>/edit/", pur.invoice_edit, name="invoice_edit"),
+
+    # Logo and other uploads (local only)
+    path("media/<path:path>", serve, {"document_root": settings.MEDIA_ROOT}),
+]
+
+
+
+
+# Static files are served by the application itself: single PC, no separate web server.
+@login_not_required
+def _static(request, path):
+    return static_serve(request, path, insecure=True)
+
+
+urlpatterns += [re_path(r"^static/(?P<path>.*)$", _static)]

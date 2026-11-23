@@ -1,0 +1,1917 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SolarPole\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: templates/purchasing/supplier_detail.html:4
+#, python-format
+msgid "%(d)s days payment terms"
+msgstr "paiement à %(d)s jours"
+
+#: purchasing/services.py:76
+#, python-format
+msgid ""
+"%(item)s: received quantity %(qty)s is more than the %(rem)s still expected "
+"on the order."
+msgstr ""
+"%(item)s : la quantité reçue (%(qty)s) dépasse les %(rem)s encore attendus "
+"sur la commande."
+
+#: templates/dashboard.html:12
+#, python-format
+msgid "%(n)s active item"
+msgid_plural "%(n)s active items"
+msgstr[0] "%(n)s article actif"
+msgstr[1] "%(n)s articles actifs"
+
+#: templates/dashboard.html:24
+#, python-format
+msgid "%(n)s overdue invoice"
+msgid_plural "%(n)s overdue invoices"
+msgstr[0] "%(n)s facture en retard"
+msgstr[1] "%(n)s factures en retard"
+
+#: templates/purchasing/receipt_detail.html:8
+msgid ""
+"1. Adjust the quantities actually received and enter lots. 2. Enter freight,"
+" customs and transit costs in FCFA. 3. Save to see the landed unit cost of "
+"each line. 4. Validate: stock and weighted average costs are updated. A "
+"validated receipt cannot be changed."
+msgstr ""
+"1. Ajustez les quantités réellement reçues et saisissez les lots. 2. "
+"Saisissez le fret, la douane et le transit en FCFA. 3. Enregistrez pour voir"
+" le coût de revient unitaire de chaque ligne. 4. Validez : le stock et les "
+"CMUP sont mis à jour. Une réception validée ne peut plus être modifiée."
+
+#: templates/purchasing/receipt_list.html:5
+msgid ""
+"A receipt is created from a sent purchase order (button “Create goods "
+"receipt”)."
+msgstr ""
+"Une réception se crée depuis un bon de commande envoyé (bouton « Créer la "
+"réception »)."
+
+#: stock/services.py:57
+msgid "A unit cost is required for this movement."
+msgstr "Un coût unitaire est obligatoire pour ce mouvement."
+
+#: templates/stock/location_list.html:6
+msgid "Active"
+msgstr "Actif"
+
+#: templates/catalogue/item_list.html:12
+msgid "Active items"
+msgstr "Articles actifs"
+
+#: templates/purchasing/order_form.html:24
+msgid "Add a line"
+msgstr "Ajouter une ligne"
+
+#: purchasing/views.py:103
+msgid "Add at least one line before sending."
+msgstr "Ajoutez au moins une ligne avant l'envoi."
+
+#: stock/forms.py:24
+msgid "Adjustment: add quantity"
+msgstr "Ajustement : ajouter une quantité"
+
+#: stock/forms.py:25
+msgid "Adjustment: remove quantity"
+msgstr "Ajustement : retirer une quantité"
+
+#: templates/base.html:44
+msgid "Administration"
+msgstr "Administration"
+
+#: core/models.py:58
+msgid "Administrator"
+msgstr "Administrateur"
+
+#: templates/purchasing/invoice_list.html:9
+msgid "All"
+msgstr "Toutes"
+
+#: templates/catalogue/item_list.html:9
+msgid "All categories"
+msgstr "Toutes les catégories"
+
+#: templates/catalogue/item_list.html:14
+msgid "All items"
+msgstr "Tous les articles"
+
+#: templates/catalogue/item_detail.html:26
+msgid "All locations"
+msgstr "Tous les emplacements"
+
+#: templates/purchasing/order_list.html:8
+msgid "All statuses"
+msgstr "Tous les statuts"
+
+#: templates/stock/movement_list.html:8
+msgid "All types"
+msgstr "Tous les types"
+
+#: templates/purchasing/invoice_detail.html:11
+#: templates/purchasing/invoice_list.html:11
+#: templates/purchasing/order_detail.html:24
+#: templates/purchasing/order_list.html:12
+#: templates/purchasing/order_print.html:12
+msgid "Amount"
+msgstr "Montant"
+
+#: templates/purchasing/order_list.html:12
+msgid "Amount (FCFA)"
+msgstr "Montant (FCFA)"
+
+#: templates/base.html:41
+msgid "Analytics"
+msgstr "Analyses"
+
+#: catalogue/models.py:135
+msgid "BOM line"
+msgstr "ligne de nomenclature"
+
+#: catalogue/models.py:136
+msgid "BOM lines"
+msgstr "lignes de nomenclature"
+
+#: catalogue/models.py:111
+msgid "BOM version"
+msgstr "version de nomenclature"
+
+#: catalogue/models.py:112
+msgid "BOM versions"
+msgstr "versions de nomenclature"
+
+#: templates/catalogue/item_detail.html:32
+#: templates/purchasing/invoice_detail.html:13
+#: templates/purchasing/invoice_list.html:11
+msgid "Balance"
+msgstr "Solde"
+
+#: templates/purchasing/supplier_detail.html:16
+#: templates/purchasing/supplier_list.html:7
+msgid "Balance due"
+msgstr "Solde dû"
+
+#: purchasing/models.py:231
+msgid "Bank transfer"
+msgstr "Virement bancaire"
+
+#: templates/catalogue/item_detail.html:16
+msgid "By location"
+msgstr "Par emplacement"
+
+#: templates/catalogue/item_detail.html:13
+#: templates/catalogue/item_list.html:18
+#: templates/catalogue/pole_model_list.html:13
+#: templates/stock/by_location.html:11
+msgid "CMUP"
+msgstr "CMUP"
+
+#: stock/models.py:58 templates/catalogue/item_detail.html:32
+msgid "CMUP after"
+msgstr "CMUP après"
+
+#: templates/catalogue/item_form.html:16
+#: templates/purchasing/order_form.html:27 templates/simple_form.html:11
+msgid "Cancel"
+msgstr "Annuler"
+
+#: templates/purchasing/order_detail.html:12
+msgid "Cancel order"
+msgstr "Annuler la commande"
+
+#: templates/purchasing/order_detail.html:12
+msgid "Cancel this order?"
+msgstr "Annuler cette commande ?"
+
+#: purchasing/models.py:59
+msgid "Cancelled"
+msgstr "Annulée"
+
+#: purchasing/models.py:231
+msgid "Cash"
+msgstr "Espèces"
+
+#: templates/base.html:20
+msgid "Catalogue"
+msgstr "Catalogue"
+
+#: templates/base.html:22 templates/catalogue/category_list.html:2
+#: templates/catalogue/category_list.html:3
+msgid "Categories"
+msgstr "Catégories"
+
+#: catalogue/views.py:76 templates/catalogue/item_list.html:18
+#: templates/stock/by_location.html:11
+msgid "Category"
+msgstr "Catégorie"
+
+#: catalogue/views.py:73
+msgid "Category saved."
+msgstr "Catégorie enregistrée."
+
+#: templates/base.html:69 templates/registration/password_change_form.html:2
+#: templates/registration/password_change_form.html:3
+msgid "Change password"
+msgstr "Changer le mot de passe"
+
+#: templates/stock/inventory_print.html:9
+msgid "Checked by"
+msgstr "Contrôlé par"
+
+#: purchasing/models.py:231
+msgid "Cheque"
+msgstr "Chèque"
+
+#: stock/forms.py:46
+msgid "Choose the destination location."
+msgstr "Choisissez l'emplacement de destination."
+
+#: templates/purchasing/order_detail.html:11
+msgid "Close order"
+msgstr "Solder la commande"
+
+#: templates/purchasing/order_detail.html:11
+msgid "Close this order? Remaining quantities will not be received."
+msgstr "Solder cette commande ? Les quantités restantes ne seront pas reçues."
+
+#: purchasing/models.py:59
+msgid "Closed"
+msgstr "Soldée"
+
+#: templates/catalogue/category_list.html:6
+#: templates/catalogue/item_list.html:18
+#: templates/purchasing/order_print.html:12
+#: templates/stock/by_location.html:11 templates/stock/inventory_print.html:6
+#: templates/stock/location_list.html:6
+msgid "Code"
+msgstr "Code"
+
+#: templates/base.html:38
+msgid "Coming next"
+msgstr "Prochainement"
+
+#: core/models.py:47 templates/base.html:45 templates/core/settings.html:2
+#: templates/core/settings.html:3
+msgid "Company settings"
+msgstr "Paramètres société"
+
+#: templates/catalogue/pole_model_list.html:13
+msgid "Component"
+msgstr "Composant"
+
+#: templates/purchasing/supplier_detail.html:10
+#: templates/purchasing/supplier_list.html:7
+msgid "Contact"
+msgstr "Contact"
+
+#: templates/catalogue/pole_model_list.html:13
+msgid "Cost"
+msgstr "Coût"
+
+#: templates/stock/inventory_detail.html:5
+msgid "Count sheet"
+msgstr "Fiche de comptage"
+
+#: stock/views.py:119
+#, python-format
+msgid "Count sheet %(n)s prepared."
+msgstr "Fiche de comptage %(n)s préparée."
+
+#: templates/stock/inventory_detail.html:9
+#: templates/stock/inventory_print.html:6
+msgid "Counted"
+msgstr "Compté"
+
+#: templates/stock/inventory_print.html:9
+msgid "Counted by"
+msgstr "Compté par"
+
+#: stock/views.py:147
+msgid "Counted quantities saved."
+msgstr "Quantités comptées enregistrées."
+
+#: templates/purchasing/supplier_list.html:7
+msgid "Country"
+msgstr "Pays"
+
+#: templates/purchasing/order_detail.html:21
+msgid "Create goods receipt"
+msgstr "Créer la réception"
+
+#: templates/stock/inventory_list.html:6
+msgid "Created by"
+msgstr "Créé par"
+
+#: templates/purchasing/supplier_list.html:7
+msgid "Currency"
+msgstr "Devise"
+
+#: stock/models.py:36
+msgid "Customer delivery"
+msgstr "Livraison client"
+
+#: stock/models.py:37
+msgid "Customer return"
+msgstr "Retour client"
+
+#: templates/purchasing/receipt_detail.html:21
+msgid "Customs"
+msgstr "Douane"
+
+#: templates/base.html:18 templates/dashboard.html:2
+#: templates/dashboard.html:3
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: stock/forms.py:31 templates/catalogue/item_detail.html:32
+#: templates/purchasing/invoice_list.html:11
+#: templates/purchasing/order_list.html:12
+#: templates/purchasing/order_print.html:8
+#: templates/purchasing/receipt_list.html:6
+#: templates/stock/inventory_list.html:6 templates/stock/movement_list.html:12
+msgid "Date"
+msgstr "Date"
+
+#: templates/catalogue/item_detail.html:18
+msgid "Default supplier"
+msgstr "Fournisseur par défaut"
+
+#: templates/purchasing/order_form.html:14
+msgid "Delete"
+msgstr "Supprimer"
+
+#: templates/purchasing/receipt_detail.html:45
+msgid "Delete draft"
+msgstr "Supprimer le brouillon"
+
+#: templates/purchasing/receipt_detail.html:45
+msgid "Delete this draft receipt?"
+msgstr "Supprimer ce brouillon de réception ?"
+
+#: templates/purchasing/order_print.html:12
+msgid "Description"
+msgstr "Désignation"
+
+#: stock/forms.py:34
+msgid "Destination (transfer)"
+msgstr "Destination (transfert)"
+
+#: templates/stock/inventory_detail.html:9
+msgid "Difference"
+msgstr "Écart"
+
+#: purchasing/models.py:141 purchasing/models.py:58 stock/models.py:83
+msgid "Draft"
+msgstr "Brouillon"
+
+#: purchasing/views.py:153
+msgid "Draft receipt deleted."
+msgstr "Brouillon de réception supprimé."
+
+#: templates/purchasing/invoice_list.html:11
+msgid "Due"
+msgstr "Échéance"
+
+#: templates/purchasing/invoice_detail.html:10
+msgid "Due date"
+msgstr "Date d'échéance"
+
+#: templates/catalogue/category_list.html:8
+#: templates/catalogue/item_detail.html:7
+#: templates/purchasing/invoice_detail.html:5
+#: templates/purchasing/order_detail.html:8
+#: templates/purchasing/supplier_detail.html:5
+#: templates/stock/location_list.html:8
+msgid "Edit"
+msgstr "Modifier"
+
+#: templates/catalogue/item_form.html:3
+msgid "Edit item"
+msgstr "Modifier l'article"
+
+#: templates/purchasing/order_form.html:3
+msgid "Edit order"
+msgstr "Modifier la commande"
+
+#: templates/purchasing/supplier_detail.html:12
+msgid "Email"
+msgstr "E-mail"
+
+#: config/settings.py:87
+msgid "English"
+msgstr "Anglais"
+
+#: purchasing/services.py:70
+msgid "Enter at least one received quantity."
+msgstr "Saisissez au moins une quantité reçue."
+
+#: purchasing/forms.py:31
+msgid "Enter the exchange rate for this currency."
+msgstr "Saisissez le taux de change de cette devise."
+
+#: templates/purchasing/receipt_detail.html:18
+msgid "Exchange rate"
+msgstr "Taux de change"
+
+#: templates/dashboard.html:38 templates/purchasing/order_list.html:12
+#: templates/purchasing/order_print.html:9
+msgid "Expected"
+msgstr "Attendu"
+
+#: templates/catalogue/item_detail.html:29
+#: templates/catalogue/item_list.html:15
+#: templates/purchasing/order_list.html:10
+#: templates/purchasing/supplier_list.html:6
+#: templates/stock/movement_list.html:10
+msgid "Filter"
+msgstr "Filtrer"
+
+#: stock/models.py:15
+msgid "Finished goods"
+msgstr "Produits finis"
+
+#: templates/purchasing/order_form.html:9
+msgid ""
+"For FCFA orders the exchange rate is 1. For USD, EUR or CNY, enter the FCFA "
+"value of one unit; it can be corrected at receipt."
+msgstr ""
+"Pour une commande en FCFA, le taux est 1. Pour l'USD, l'EUR ou le CNY, "
+"saisissez la valeur d'une unité en FCFA ; elle peut être corrigée à la "
+"réception."
+
+#: templates/purchasing/receipt_detail.html:20
+msgid "Freight"
+msgstr "Fret"
+
+#: config/settings.py:87
+msgid "French"
+msgstr "Français"
+
+#: core/forms.py:23
+msgid "From"
+msgstr "Du"
+
+#: stock/forms.py:50
+msgid "Give a reason for this movement."
+msgstr "Indiquez le motif de ce mouvement."
+
+#: templates/purchasing/order_detail.html:19
+msgid "Goods arrived?"
+msgstr "Marchandise arrivée ?"
+
+#: templates/purchasing/receipt_detail.html:3
+msgid "Goods receipt"
+msgstr "Bon de réception"
+
+#: templates/purchasing/receipt_list.html:2
+#: templates/purchasing/receipt_list.html:3
+msgid "Goods receipts"
+msgstr "Réceptions"
+
+#: templates/purchasing/receipt_detail.html:38
+msgid "Goods value in FCFA"
+msgstr "Valeur marchandise en FCFA"
+
+#: templates/catalogue/item_detail.html:32
+msgid "In"
+msgstr "Entrée"
+
+#: templates/registration/login.html:12
+msgid "Incorrect username or password."
+msgstr "Identifiant ou mot de passe incorrect."
+
+#: stock/models.py:39
+msgid "Inventory adjustment"
+msgstr "Ajustement d'inventaire"
+
+#: templates/stock/inventory_detail.html:3
+msgid "Inventory count"
+msgstr "Inventaire"
+
+#: templates/stock/inventory_print.html:4
+msgid "Inventory count sheet"
+msgstr "Fiche de comptage d'inventaire"
+
+#: templates/base.html:29 templates/stock/inventory_list.html:2
+#: templates/stock/inventory_list.html:3
+msgid "Inventory counts"
+msgstr "Inventaires"
+
+#: stock/services.py:145
+msgid "Inventory difference"
+msgstr "Écart d'inventaire"
+
+#: stock/views.py:145
+msgid "Inventory validated; differences posted as adjustments."
+msgstr "Inventaire validé ; les écarts ont été passés en ajustements."
+
+#: templates/purchasing/invoice_list.html:11
+msgid "Invoice"
+msgstr "Facture"
+
+#: templates/purchasing/invoice_detail.html:9
+msgid "Invoice date"
+msgstr "Date de facture"
+
+#: templates/purchasing/order_print.html:17
+msgid "Issued by"
+msgstr "Émis par"
+
+#: purchasing/forms.py:36 stock/forms.py:32 templates/dashboard.html:31
+#: templates/purchasing/order_detail.html:24
+#: templates/purchasing/order_form.html:14
+#: templates/purchasing/receipt_detail.html:28
+#: templates/stock/by_location.html:11 templates/stock/inventory_detail.html:9
+#: templates/stock/inventory_print.html:6
+#: templates/stock/movement_list.html:12
+msgid "Item"
+msgstr "Article"
+
+#: catalogue/views.py:41
+#, python-format
+msgid "Item %(code)s saved."
+msgstr "Article %(code)s enregistré."
+
+#: templates/stock/movement_list.html:7
+msgid "Item, reference, lot, serial number"
+msgstr "Article, référence, lot, n° de série"
+
+#: templates/base.html:21 templates/catalogue/category_list.html:6
+#: templates/catalogue/item_list.html:2 templates/catalogue/item_list.html:3
+msgid "Items"
+msgstr "Articles"
+
+#: templates/dashboard.html:15
+msgid "Items under minimum"
+msgstr "Articles sous le minimum"
+
+#: catalogue/models.py:78
+msgid "LED power (W)"
+msgstr "puissance LED (W)"
+
+#: templates/purchasing/receipt_list.html:6
+msgid "Landed costs"
+msgstr "Frais d'approche"
+
+#: templates/purchasing/receipt_detail.html:39
+msgid "Landed costs (freight, customs, transit, other)"
+msgstr "Frais d'approche (fret, douane, transit, autres)"
+
+#: templates/purchasing/receipt_detail.html:28
+msgid "Landed unit cost (FCFA)"
+msgstr "Coût de revient unitaire (FCFA)"
+
+#: templates/dashboard.html:54
+msgid "Latest movements"
+msgstr "Derniers mouvements"
+
+#: templates/purchasing/supplier_detail.html:14
+msgid "Lead time (days)"
+msgstr "Délai (jours)"
+
+#: core/models.py:39
+msgid "Leave off: an issue larger than the stock available is refused."
+msgstr ""
+"Laisser désactivé : une sortie supérieure au stock disponible est refusée."
+
+#: purchasing/views.py:216
+msgid "Leave the due date empty to use the supplier's payment terms."
+msgstr ""
+"Laissez l'échéance vide pour appliquer les conditions de paiement du "
+"fournisseur."
+
+#: templates/purchasing/receipt_detail.html:28
+msgid "Line value (FCFA)"
+msgstr "Valeur ligne (FCFA)"
+
+#: templates/purchasing/order_form.html:11
+msgid "Lines"
+msgstr "Lignes"
+
+#: stock/forms.py:33 stock/views.py:100
+#: templates/catalogue/item_detail.html:32
+#: templates/purchasing/receipt_detail.html:17
+#: templates/purchasing/receipt_list.html:6
+#: templates/stock/inventory_list.html:6 templates/stock/movement_list.html:12
+msgid "Location"
+msgstr "Emplacement"
+
+#: stock/views.py:98
+msgid "Location saved."
+msgstr "Emplacement enregistré."
+
+#: templates/base.html:30 templates/stock/location_list.html:2
+#: templates/stock/location_list.html:3
+msgid "Locations"
+msgstr "Emplacements"
+
+#: templates/registration/login.html:16
+msgid "Log in"
+msgstr "Se connecter"
+
+#: templates/base.html:70
+msgid "Log out"
+msgstr "Se déconnecter"
+
+#: stock/forms.py:39 templates/purchasing/receipt_detail.html:28
+msgid "Lot"
+msgstr "Lot"
+
+#: templates/catalogue/item_detail.html:32
+msgid "Lot / note"
+msgstr "Lot / note"
+
+#: templates/purchasing/order_detail.html:9
+msgid "Mark as sent"
+msgstr "Marquer comme envoyée"
+
+#: templates/catalogue/pole_model_list.html:15
+#, python-format
+msgid "Material cost (BOM v%(v)s)"
+msgstr "Coût matières (nomenclature v%(v)s)"
+
+#: templates/catalogue/item_list.html:18
+msgid "Min."
+msgstr "Min."
+
+#: templates/catalogue/item_detail.html:12 templates/dashboard.html:31
+msgid "Minimum"
+msgstr "Minimum"
+
+#: purchasing/models.py:232
+msgid "Mobile money"
+msgstr "Mobile money"
+
+#: stock/forms.py:30 templates/catalogue/item_detail.html:6
+#: templates/dashboard.html:5
+msgid "Movement"
+msgstr "Mouvement"
+
+#: stock/views.py:81
+msgid "Movement recorded."
+msgstr "Mouvement enregistré."
+
+#: templates/base.html:27
+msgid "Movements"
+msgstr "Mouvements"
+
+#: templates/catalogue/item_list.html:18
+#: templates/purchasing/supplier_list.html:7
+#: templates/stock/location_list.html:6
+msgid "Name"
+msgstr "Nom"
+
+#: templates/catalogue/category_list.html:6
+msgid "Name (English)"
+msgstr "Nom (anglais)"
+
+#: templates/catalogue/category_list.html:6
+msgid "Name (French)"
+msgstr "Nom (français)"
+
+#: templates/catalogue/category_list.html:4
+msgid "New category"
+msgstr "Nouvelle catégorie"
+
+#: templates/stock/inventory_list.html:4
+msgid "New count"
+msgstr "Nouvel inventaire"
+
+#: stock/views.py:122
+msgid "New inventory count"
+msgstr "Nouvel inventaire"
+
+#: templates/purchasing/invoice_list.html:4
+msgid "New invoice"
+msgstr "Nouvelle facture"
+
+#: templates/catalogue/item_form.html:2 templates/catalogue/item_form.html:3
+#: templates/catalogue/item_list.html:5
+msgid "New item"
+msgstr "Nouvel article"
+
+#: templates/stock/location_list.html:4
+msgid "New location"
+msgstr "Nouvel emplacement"
+
+#: templates/catalogue/pole_model_list.html:4
+msgid "New model"
+msgstr "Nouveau modèle"
+
+#: templates/base.html:28 templates/stock/movement_list.html:4
+msgid "New movement"
+msgstr "Nouveau mouvement"
+
+#: templates/purchasing/order_list.html:4
+#: templates/purchasing/supplier_detail.html:6
+msgid "New order"
+msgstr "Nouvelle commande"
+
+#: templates/purchasing/order_form.html:2
+#: templates/purchasing/order_form.html:3
+msgid "New purchase order"
+msgstr "Nouveau bon de commande"
+
+#: templates/stock/movement_form.html:2 templates/stock/movement_form.html:3
+msgid "New stock movement"
+msgstr "Nouveau mouvement de stock"
+
+#: templates/purchasing/supplier_list.html:4
+msgid "New supplier"
+msgstr "Nouveau fournisseur"
+
+#: templates/catalogue/pole_model_list.html:17
+msgid "No bill of materials yet."
+msgstr "Pas encore de nomenclature."
+
+#: templates/catalogue/category_list.html:9
+msgid "No categories yet."
+msgstr "Aucune catégorie."
+
+#: templates/stock/inventory_list.html:8
+msgid "No inventory counts yet."
+msgstr "Aucun inventaire."
+
+#: templates/purchasing/invoice_list.html:14
+msgid "No invoices to show."
+msgstr "Aucune facture à afficher."
+
+#: templates/purchasing/supplier_detail.html:24
+msgid "No invoices yet."
+msgstr "Aucune facture."
+
+#: templates/catalogue/item_list.html:26
+msgid "No items found."
+msgstr "Aucun article trouvé."
+
+#: templates/stock/location_list.html:9
+msgid "No locations yet."
+msgstr "Aucun emplacement."
+
+#: templates/catalogue/item_detail.html:39
+msgid "No movements for this item yet."
+msgstr "Aucun mouvement pour cet article."
+
+#: templates/stock/movement_list.html:15
+msgid "No movements found."
+msgstr "Aucun mouvement trouvé."
+
+#: templates/dashboard.html:57
+msgid "No movements yet."
+msgstr "Aucun mouvement."
+
+#: templates/dashboard.html:40
+msgid "No open orders."
+msgstr "Aucune commande en cours."
+
+#: templates/purchasing/supplier_detail.html:21
+msgid "No orders yet."
+msgstr "Aucune commande."
+
+#: templates/purchasing/invoice_detail.html:19
+msgid "No payments yet."
+msgstr "Aucun règlement."
+
+#: templates/catalogue/pole_model_list.html:19
+msgid "No pole models yet."
+msgstr "Aucun modèle de poteau."
+
+#: templates/purchasing/order_list.html:15
+msgid "No purchase orders yet."
+msgstr "Aucun bon de commande."
+
+#: templates/purchasing/receipt_list.html:8
+msgid "No receipts yet."
+msgstr "Aucune réception."
+
+#: templates/stock/by_location.html:13
+msgid "No stock in this location."
+msgstr "Aucun stock dans cet emplacement."
+
+#: templates/dashboard.html:50
+msgid "No stock yet."
+msgstr "Pas encore de stock."
+
+#: templates/purchasing/supplier_list.html:9
+msgid "No suppliers yet."
+msgstr "Aucun fournisseur."
+
+#: stock/services.py:87
+#, python-format
+msgid ""
+"Not enough stock of %(item)s in %(loc)s: %(avail)s available, %(qty)s "
+"requested."
+msgstr ""
+"Stock insuffisant de %(item)s dans %(loc)s : %(avail)s disponible(s), "
+"%(qty)s demandé(s)."
+
+#: templates/stock/movement_list.html:12
+msgid "Note"
+msgstr "Note"
+
+#: templates/purchasing/order_detail.html:32
+msgid "Nothing received yet."
+msgstr "Rien de reçu pour le moment."
+
+#: templates/dashboard.html:33
+msgid "Nothing under its minimum stock."
+msgstr "Aucun article sous son stock minimum."
+
+#: templates/purchasing/order_list.html:12
+#: templates/purchasing/receipt_list.html:6
+#: templates/stock/inventory_list.html:6
+msgid "Number"
+msgstr "Numéro"
+
+#: templates/purchasing/order_list.html:7
+msgid "Number or supplier"
+msgstr "Numéro ou fournisseur"
+
+#: purchasing/views.py:68
+msgid "Only a draft order can be changed."
+msgstr "Seule une commande en brouillon peut être modifiée."
+
+#: stock/views.py:138
+msgid "Only an administrator can validate an inventory."
+msgstr "Seul un administrateur peut valider un inventaire."
+
+#: templates/dashboard.html:19
+msgid "Open purchase orders"
+msgstr "Commandes en cours"
+
+#: templates/catalogue/item_detail.html:40
+msgid "Opening balance"
+msgstr "Solde initial"
+
+#: stock/models.py:42
+msgid "Opening stock"
+msgstr "Stock initial"
+
+#: stock/forms.py:23
+msgid "Opening stock (with unit cost)"
+msgstr "Stock initial (avec coût unitaire)"
+
+#: stock/forms.py:48
+msgid "Opening stock needs a unit cost."
+msgstr "Le stock initial nécessite un coût unitaire."
+
+#: core/models.py:58
+msgid "Operator"
+msgstr "Opérateur"
+
+#: templates/dashboard.html:38 templates/purchasing/invoice_list.html:11
+#: templates/purchasing/receipt_detail.html:4
+#: templates/purchasing/receipt_list.html:6
+msgid "Order"
+msgstr "Commande"
+
+#: purchasing/views.py:114
+msgid "Order cancelled."
+msgstr "Commande annulée."
+
+#: purchasing/views.py:118
+msgid "Order closed; remaining quantities will not be received."
+msgstr "Commande soldée ; les quantités restantes ne seront pas reçues."
+
+#: purchasing/views.py:107
+msgid "Order marked as sent to the supplier."
+msgstr "Commande marquée comme envoyée au fournisseur."
+
+#: templates/purchasing/order_detail.html:24
+msgid "Ordered"
+msgstr "Commandé"
+
+#: templates/dashboard.html:37
+msgid "Orders awaiting delivery"
+msgstr "Commandes en attente de livraison"
+
+#: templates/purchasing/receipt_detail.html:23
+msgid "Other costs"
+msgstr "Autres frais"
+
+#: templates/catalogue/item_detail.html:32
+msgid "Out"
+msgstr "Sortie"
+
+#: templates/purchasing/invoice_list.html:8
+msgid "Overdue"
+msgstr "En retard"
+
+#: templates/dashboard.html:23
+msgid "Owed to suppliers"
+msgstr "Dû aux fournisseurs"
+
+#: templates/purchasing/order_print.html:8
+msgid "PURCHASE ORDER"
+msgstr "BON DE COMMANDE"
+
+#: templates/partials/pagination.html:4
+#, python-format
+msgid "Page %(n)s of %(total)s"
+msgstr "Page %(n)s sur %(total)s"
+
+#: templates/purchasing/invoice_detail.html:12
+#: templates/purchasing/invoice_list.html:11
+msgid "Paid"
+msgstr "Payé"
+
+#: purchasing/models.py:58
+msgid "Partly received"
+msgstr "Reçue partiellement"
+
+#: templates/registration/login.html:14
+msgid "Password"
+msgstr "Mot de passe"
+
+#: purchasing/views.py:232
+msgid "Payment recorded."
+msgstr "Règlement enregistré."
+
+#: templates/purchasing/invoice_detail.html:17
+msgid "Payments"
+msgstr "Règlements"
+
+#: templates/catalogue/pole_model_list.html:6
+msgid ""
+"Phase 1 shows models and their bill of materials at current CMUP. The full "
+"BOM editor, labour and overhead costing arrive with the Production module "
+"(phase 2). Until then, models and BOMs are entered in the administration "
+"screens."
+msgstr ""
+"La phase 1 affiche les modèles et leur nomenclature au CMUP actuel. "
+"L'éditeur de nomenclature complet et le calcul de la main-d'œuvre et des "
+"frais généraux arrivent avec le module Production (phase 2). En attendant, "
+"les modèles et nomenclatures se saisissent dans les écrans d'administration."
+
+#: templates/purchasing/supplier_detail.html:11
+#: templates/purchasing/supplier_list.html:7
+msgid "Phone"
+msgstr "Téléphone"
+
+#: templates/base.html:23 templates/catalogue/pole_model_list.html:2
+#: templates/catalogue/pole_model_list.html:3
+msgid "Pole models"
+msgstr "Modèles de poteaux"
+
+#: templates/purchasing/order_detail.html:6
+#: templates/purchasing/receipt_detail.html:5
+#: templates/stock/by_location.html:4
+msgid "Print"
+msgstr "Imprimer"
+
+#: templates/stock/inventory_detail.html:7
+msgid ""
+"Print the count sheet, count the items physically, then enter the counted "
+"quantities. Leave a line empty if the item was not counted. When an "
+"administrator validates, differences are posted as inventory adjustments."
+msgstr ""
+"Imprimez la fiche de comptage, comptez physiquement les articles, puis "
+"saisissez les quantités comptées. Laissez une ligne vide si l'article n'a "
+"pas été compté. À la validation par un administrateur, les écarts sont "
+"passés en ajustements d'inventaire."
+
+#: templates/base.html:39
+msgid "Production"
+msgstr "Production"
+
+#: templates/registration/login.html:10
+msgid "Production and stock management"
+msgstr "Gestion de production et de stock"
+
+#: stock/models.py:34
+msgid "Production issue"
+msgstr "Sortie production"
+
+#: stock/models.py:35
+msgid "Production output"
+msgstr "Entrée production"
+
+#: templates/dashboard.html:6 templates/purchasing/order_detail.html:3
+msgid "Purchase order"
+msgstr "Bon de commande"
+
+#: purchasing/views.py:85
+#, python-format
+msgid "Purchase order %(n)s saved."
+msgstr "Bon de commande %(n)s enregistré."
+
+#: templates/base.html:33 templates/purchasing/order_list.html:2
+#: templates/purchasing/order_list.html:3
+#: templates/purchasing/supplier_detail.html:19
+msgid "Purchase orders"
+msgstr "Bons de commande"
+
+#: stock/models.py:32
+msgid "Purchase receipt"
+msgstr "Réception achat"
+
+#: templates/stock/movement_form.html:6
+msgid ""
+"Purchase receipts are recorded from the purchase order. Use this screen for "
+"opening stock, corrections, scrap and transfers. A recorded movement cannot "
+"be edited: correct it with an opposite movement."
+msgstr ""
+"Les réceptions d'achat se saisissent depuis le bon de commande. Utilisez cet"
+" écran pour le stock initial, les corrections, les rebuts et les transferts."
+" Un mouvement enregistré ne se modifie pas : corrigez-le par un mouvement "
+"inverse."
+
+#: templates/dashboard.html:20
+msgid "Purchases this month"
+msgstr "Achats du mois"
+
+#: templates/base.html:32
+msgid "Purchasing"
+msgstr "Achats"
+
+#: templates/purchasing/order_print.html:12
+msgid "Qty"
+msgstr "Qté"
+
+#: purchasing/services.py:73
+msgid "Quantities cannot be negative."
+msgstr "Les quantités ne peuvent pas être négatives."
+
+#: stock/forms.py:36 templates/catalogue/pole_model_list.html:13
+#: templates/purchasing/order_form.html:14 templates/stock/by_location.html:11
+#: templates/stock/movement_list.html:12
+msgid "Quantity"
+msgstr "Quantité"
+
+#: stock/services.py:51 stock/services.py:82
+msgid "Quantity must be greater than zero."
+msgstr "La quantité doit être supérieure à zéro."
+
+#: stock/models.py:15
+msgid "Raw materials"
+msgstr "Matières premières"
+
+#: templates/catalogue/item_list.html:4
+msgid "Raw materials, components and consumables"
+msgstr "Matières premières, composants et consommables"
+
+#: templates/stock/inventory_detail.html:9
+msgid "Reason"
+msgstr "Motif"
+
+#: stock/forms.py:40
+msgid "Reason / note"
+msgstr "Motif / note"
+
+#: templates/purchasing/receipt_detail.html:16
+msgid "Receipt date"
+msgstr "Date de réception"
+
+#: purchasing/views.py:166
+msgid "Receipt saved. Check the landed unit costs, then validate."
+msgstr ""
+"Réception enregistrée. Vérifiez les coûts de revient unitaires, puis "
+"validez."
+
+#: purchasing/views.py:164
+msgid "Receipt validated: stock and average costs updated."
+msgstr "Réception validée : stock et CMUP mis à jour."
+
+#: templates/base.html:34 templates/purchasing/order_detail.html:30
+msgid "Receipts"
+msgstr "Réceptions"
+
+#: purchasing/forms.py:50
+msgid "Receive into location"
+msgstr "Réceptionner dans"
+
+#: templates/purchasing/order_detail.html:24
+#: templates/purchasing/receipt_detail.html:28
+msgid "Received"
+msgstr "Reçu"
+
+#: templates/stock/movement_form.html:16
+msgid "Record"
+msgstr "Enregistrer"
+
+#: templates/purchasing/invoice_detail.html:20
+msgid "Record a payment"
+msgstr "Enregistrer un règlement"
+
+#: templates/stock/movement_form.html:17
+msgid "Record and enter another"
+msgstr "Enregistrer et saisir un autre"
+
+#: templates/purchasing/invoice_detail.html:21
+msgid "Record payment"
+msgstr "Enregistrer le règlement"
+
+#: templates/catalogue/item_detail.html:32
+#: templates/stock/movement_list.html:12
+msgid "Reference"
+msgstr "Référence"
+
+#: templates/purchasing/order_detail.html:24
+msgid "Remaining"
+msgstr "Reste"
+
+#: templates/stock/inventory_print.html:6
+msgid "Remarks"
+msgstr "Remarques"
+
+#: stock/models.py:33
+msgid "Return to supplier"
+msgstr "Retour fournisseur"
+
+#: templates/base.html:40
+msgid "Sales"
+msgstr "Ventes"
+
+#: templates/catalogue/item_form.html:15 templates/core/settings.html:10
+#: templates/registration/password_change_form.html:8
+#: templates/simple_form.html:10
+msgid "Save"
+msgstr "Enregistrer"
+
+#: templates/purchasing/receipt_detail.html:43
+msgid "Save and calculate costs"
+msgstr "Enregistrer et calculer les coûts"
+
+#: templates/stock/inventory_detail.html:19
+msgid "Save counts"
+msgstr "Enregistrer les comptages"
+
+#: templates/purchasing/order_form.html:26
+msgid "Save order"
+msgstr "Enregistrer la commande"
+
+#: stock/models.py:15
+msgid "Scrap"
+msgstr "Rebut"
+
+#: stock/forms.py:26 stock/models.py:38
+msgid "Scrap / loss"
+msgstr "Rebut / perte"
+
+#: templates/purchasing/supplier_list.html:6
+msgid "Search"
+msgstr "Rechercher"
+
+#: templates/catalogue/item_list.html:8
+msgid "Search code or name"
+msgstr "Rechercher un code ou un nom"
+
+#: templates/dashboard.html:16
+msgid "See list"
+msgstr "Voir la liste"
+
+#: purchasing/models.py:58
+msgid "Sent"
+msgstr "Envoyée"
+
+#: core/apps.py:8
+msgid "Settings"
+msgstr "Paramètres"
+
+#: core/views.py:87
+msgid "Settings saved."
+msgstr "Paramètres enregistrés."
+
+#: templates/purchasing/order_print.html:17
+msgid "Signature and stamp"
+msgstr "Signature et cachet"
+
+#: stock/services.py:100
+msgid "Source and destination locations must be different."
+msgstr "L'emplacement de départ et celui d'arrivée doivent être différents."
+
+#: templates/dashboard.html:38 templates/purchasing/order_list.html:12
+#: templates/purchasing/receipt_list.html:6
+#: templates/stock/inventory_list.html:6
+msgid "Status"
+msgstr "Statut"
+
+#: templates/purchasing/receipt_detail.html:28
+msgid "Still expected"
+msgstr "Encore attendu"
+
+#: templates/base.html:25 templates/catalogue/item_list.html:18
+#: templates/dashboard.html:31
+msgid "Stock"
+msgstr "Stock"
+
+#: templates/base.html:26 templates/stock/by_location.html:2
+#: templates/stock/by_location.html:3
+msgid "Stock by location"
+msgstr "Stock par emplacement"
+
+#: templates/catalogue/item_detail.html:24
+msgid "Stock card"
+msgstr "Fiche de stock"
+
+#: templates/stock/movement_list.html:2 templates/stock/movement_list.html:3
+msgid "Stock movements"
+msgstr "Mouvements de stock"
+
+#: templates/catalogue/item_detail.html:14 templates/dashboard.html:11
+msgid "Stock value"
+msgstr "Valeur du stock"
+
+#: templates/dashboard.html:45
+msgid "Stock value by category"
+msgstr "Valeur du stock par catégorie"
+
+#: templates/dashboard.html:31
+msgid "Suggested order"
+msgstr "Commande suggérée"
+
+#: purchasing/views.py:39 templates/dashboard.html:38
+#: templates/purchasing/invoice_list.html:11
+#: templates/purchasing/order_list.html:12
+#: templates/purchasing/order_print.html:11
+#: templates/purchasing/receipt_list.html:6
+msgid "Supplier"
+msgstr "Fournisseur"
+
+#: templates/purchasing/receipt_detail.html:19
+msgid "Supplier delivery note"
+msgstr "BL fournisseur"
+
+#: purchasing/views.py:215 templates/purchasing/invoice_detail.html:3
+#: templates/purchasing/order_detail.html:13
+msgid "Supplier invoice"
+msgstr "Facture fournisseur"
+
+#: purchasing/views.py:212
+msgid "Supplier invoice saved."
+msgstr "Facture fournisseur enregistrée."
+
+#: templates/base.html:35 templates/purchasing/invoice_list.html:2
+#: templates/purchasing/invoice_list.html:3
+#: templates/purchasing/supplier_detail.html:22
+msgid "Supplier invoices"
+msgstr "Factures fournisseurs"
+
+#: purchasing/views.py:37
+msgid "Supplier saved."
+msgstr "Fournisseur enregistré."
+
+#: templates/base.html:36 templates/purchasing/supplier_list.html:2
+#: templates/purchasing/supplier_list.html:3
+msgid "Suppliers"
+msgstr "Fournisseurs"
+
+#: templates/stock/inventory_detail.html:9
+msgid "System qty"
+msgstr "Qté système"
+
+#: purchasing/views.py:227
+msgid "The amount must be between 1 and the balance due."
+msgstr "Le montant doit être compris entre 1 et le solde dû."
+
+#: stock/views.py:123
+msgid ""
+"The sheet lists every active item with its current system quantity in the "
+"chosen location."
+msgstr ""
+"La fiche liste chaque article actif avec sa quantité système actuelle dans "
+"l'emplacement choisi."
+
+#: templates/catalogue/item_form.html:14
+msgid ""
+"The weighted average cost (CMUP) is not typed: it is calculated from "
+"receipts and opening stock."
+msgstr ""
+"Le CMUP ne se saisit pas : il est calculé à partir des réceptions et du "
+"stock initial."
+
+#: templates/core/settings.html:6
+msgid ""
+"These details appear on printed purchase orders and, later, on quotes and "
+"invoices."
+msgstr ""
+"Ces informations figurent sur les bons de commande imprimés et, plus tard, "
+"sur les devis et factures."
+
+#: core/permissions.py:16 core/permissions.py:26 purchasing/views.py:110
+msgid "This action is reserved for administrators."
+msgstr "Cette action est réservée aux administrateurs."
+
+#: stock/services.py:136
+msgid "This inventory count is already validated."
+msgstr "Cet inventaire est déjà validé."
+
+#: purchasing/services.py:50
+msgid "This order cannot be received in its current status."
+msgstr "Cette commande ne peut pas être réceptionnée dans son statut actuel."
+
+#: purchasing/services.py:67
+msgid "This receipt is already validated."
+msgstr "Cette réception est déjà validée."
+
+#: core/forms.py:24
+msgid "To"
+msgstr "Au"
+
+#: templates/dashboard.html:30
+msgid "To reorder"
+msgstr "À réapprovisionner"
+
+#: templates/purchasing/order_detail.html:26
+#: templates/purchasing/order_print.html:15
+msgid "Total"
+msgstr "Total"
+
+#: templates/purchasing/invoice_list.html:15
+msgid "Total balance"
+msgstr "Solde total"
+
+#: templates/purchasing/order_detail.html:27
+#, python-format
+msgid "Total in FCFA (rate %(r)s), before landed costs"
+msgstr "Total en FCFA (taux %(r)s), hors frais d'approche"
+
+#: templates/catalogue/item_detail.html:12
+msgid "Total stock"
+msgstr "Stock total"
+
+#: templates/stock/by_location.html:14
+msgid "Total value"
+msgstr "Valeur totale"
+
+#: templates/purchasing/receipt_detail.html:40
+#: templates/purchasing/receipt_list.html:6
+msgid "Total value (FCFA)"
+msgstr "Valeur totale (FCFA)"
+
+#: stock/forms.py:27
+msgid "Transfer between locations"
+msgstr "Transfert entre emplacements"
+
+#: stock/models.py:41
+msgid "Transfer in"
+msgstr "Transfert entrant"
+
+#: stock/models.py:40
+msgid "Transfer out"
+msgstr "Transfert sortant"
+
+#: templates/purchasing/receipt_detail.html:22
+msgid "Transit / handling"
+msgstr "Transit / manutention"
+
+#: templates/catalogue/item_detail.html:32
+#: templates/stock/location_list.html:6 templates/stock/movement_list.html:12
+msgid "Type"
+msgstr "Type"
+
+#: templates/catalogue/item_list.html:13
+msgid "Under minimum stock"
+msgstr "Sous le stock minimum"
+
+#: templates/catalogue/item_list.html:18
+#: templates/purchasing/order_print.html:12
+#: templates/stock/by_location.html:11 templates/stock/inventory_detail.html:9
+#: templates/stock/inventory_print.html:6
+msgid "Unit"
+msgstr "Unité"
+
+#: templates/catalogue/item_detail.html:32
+#: templates/stock/movement_list.html:12
+msgid "Unit cost"
+msgstr "Coût unitaire"
+
+#: stock/forms.py:37
+msgid "Unit cost FCFA (opening stock)"
+msgstr "Coût unitaire FCFA (stock initial)"
+
+#: templates/purchasing/order_detail.html:24
+#: templates/purchasing/order_print.html:12
+#: templates/purchasing/receipt_detail.html:28
+msgid "Unit price"
+msgstr "Prix unitaire"
+
+#: templates/purchasing/order_form.html:14
+msgid "Unit price (order currency)"
+msgstr "Prix unitaire (devise de la commande)"
+
+#: templates/purchasing/invoice_list.html:7
+msgid "Unpaid"
+msgstr "Non réglées"
+
+#: catalogue/models.py:37
+msgid "Updated automatically at each receipt."
+msgstr "Mis à jour automatiquement à chaque réception."
+
+#: templates/catalogue/item_detail.html:32
+#: templates/stock/movement_list.html:12
+msgid "User"
+msgstr "Utilisateur"
+
+#: templates/registration/login.html:13
+msgid "Username"
+msgstr "Identifiant"
+
+#: templates/base.html:46
+msgid "Users"
+msgstr "Utilisateurs"
+
+#: templates/stock/inventory_detail.html:20
+msgid "Validate inventory"
+msgstr "Valider l'inventaire"
+
+#: templates/purchasing/receipt_detail.html:44
+msgid "Validate receipt"
+msgstr "Valider la réception"
+
+#: templates/stock/inventory_detail.html:20
+msgid ""
+"Validate this inventory? Differences will be posted to stock and cannot be "
+"undone."
+msgstr ""
+"Valider cet inventaire ? Les écarts seront passés en stock et ne pourront "
+"pas être annulés."
+
+#: templates/purchasing/receipt_detail.html:44
+msgid "Validate this receipt? Stock will be updated and the receipt locked."
+msgstr ""
+"Valider cette réception ? Le stock sera mis à jour et la réception "
+"verrouillée."
+
+#: purchasing/models.py:141 stock/models.py:83
+msgid "Validated"
+msgstr "Validé"
+
+#: templates/catalogue/item_list.html:18 templates/stock/by_location.html:11
+#: templates/stock/inventory_detail.html:9
+#: templates/stock/movement_list.html:12
+msgid "Value"
+msgstr "Valeur"
+
+#: catalogue/models.py:49 catalogue/models.py:85 purchasing/models.py:33
+#: stock/models.py:20
+msgid "active"
+msgstr "actif"
+
+#: core/models.py:31 purchasing/models.py:32
+msgid "address"
+msgstr "adresse"
+
+#: core/models.py:38
+msgid "allow negative stock"
+msgstr "autoriser le stock négatif"
+
+#: purchasing/models.py:203 purchasing/models.py:236
+msgid "amount (FCFA)"
+msgstr "montant (FCFA)"
+
+#: catalogue/models.py:81
+msgid "autonomy (nights)"
+msgstr "autonomie (nuits)"
+
+#: catalogue/models.py:80
+msgid "battery energy (Wh)"
+msgstr "énergie batterie (Wh)"
+
+#: catalogue/models.py:23
+msgid "categories"
+msgstr "catégories"
+
+#: catalogue/models.py:22 catalogue/models.py:31
+msgid "category"
+msgstr "catégorie"
+
+#: catalogue/models.py:18 catalogue/models.py:30 catalogue/models.py:76
+#: stock/models.py:17
+msgid "code"
+msgstr "code"
+
+#: core/models.py:30
+msgid "company name"
+msgstr "raison sociale"
+
+#: core/models.py:43 core/models.py:44
+msgid "company settings"
+msgstr "paramètres société"
+
+#: purchasing/models.py:24
+msgid "contact person"
+msgstr "interlocuteur"
+
+#: stock/models.py:86
+msgid "count date"
+msgstr "date d'inventaire"
+
+#: stock/models.py:105
+msgid "counted quantity"
+msgstr "quantité comptée"
+
+#: purchasing/models.py:27
+msgid "country"
+msgstr "pays"
+
+#: purchasing/models.py:28 purchasing/models.py:66
+msgid "currency"
+msgstr "devise"
+
+#: purchasing/models.py:150
+msgid "customs duties (FCFA)"
+msgstr "droits de douane (FCFA)"
+
+#: stock/models.py:52
+msgid "date"
+msgstr "date"
+
+#: catalogue/models.py:44
+msgid "default location"
+msgstr "emplacement par défaut"
+
+#: catalogue/models.py:40
+msgid "default supplier"
+msgstr "fournisseur par défaut"
+
+#: purchasing/models.py:202
+msgid "due date"
+msgstr "date d'échéance"
+
+#: core/models.py:33 purchasing/models.py:26
+msgid "email"
+msgstr "e-mail"
+
+#: purchasing/models.py:147 purchasing/models.py:68
+msgid "exchange rate (FCFA per unit)"
+msgstr "taux de change (FCFA par unité)"
+
+#: purchasing/models.py:65
+msgid "expected date"
+msgstr "date prévue"
+
+#: purchasing/models.py:149
+msgid "freight (FCFA)"
+msgstr "fret (FCFA)"
+
+#: purchasing/models.py:159
+msgid "goods receipt"
+msgstr "bon de réception"
+
+#: purchasing/models.py:160
+msgid "goods receipts"
+msgstr "bons de réception"
+
+#: catalogue/models.py:77
+msgid "height (m)"
+msgstr "hauteur (m)"
+
+#: catalogue/models.py:107
+msgid "hours: assembly"
+msgstr "heures : assemblage"
+
+#: catalogue/models.py:104
+msgid "hours: cutting"
+msgstr "heures : découpe"
+
+#: catalogue/models.py:106
+msgid "hours: galvanising / painting"
+msgstr "heures : galvanisation / peinture"
+
+#: catalogue/models.py:108
+msgid "hours: testing"
+msgstr "heures : essais"
+
+#: catalogue/models.py:105
+msgid "hours: welding"
+msgstr "heures : soudure"
+
+#: templates/catalogue/item_detail.html:4
+msgid "inactive"
+msgstr "inactif"
+
+#: stock/models.py:93
+msgid "inventory count"
+msgstr "inventaire"
+
+#: stock/models.py:94
+msgid "inventory counts"
+msgstr "inventaires"
+
+#: purchasing/models.py:234
+msgid "invoice"
+msgstr "facture"
+
+#: purchasing/models.py:201
+msgid "invoice date"
+msgstr "date de facture"
+
+#: catalogue/models.py:131 catalogue/models.py:53 purchasing/models.py:114
+#: purchasing/models.py:186 stock/models.py:103 stock/models.py:54
+msgid "item"
+msgstr "article"
+
+#: catalogue/models.py:54
+msgid "items"
+msgstr "articles"
+
+#: catalogue/models.py:12
+msgid "kilogram"
+msgstr "kilogramme"
+
+#: purchasing/models.py:190
+msgid "landed unit cost (FCFA)"
+msgstr "coût de revient unitaire (FCFA)"
+
+#: core/models.py:62
+msgid "language"
+msgstr "langue"
+
+#: purchasing/models.py:30
+msgid "lead time (days)"
+msgstr "délai de livraison (jours)"
+
+#: catalogue/models.py:13
+msgid "litre"
+msgstr "litre"
+
+#: purchasing/models.py:146 stock/models.py:23 stock/models.py:55
+#: stock/models.py:87
+msgid "location"
+msgstr "emplacement"
+
+#: stock/models.py:24
+msgid "locations"
+msgstr "emplacements"
+
+#: core/models.py:36
+msgid "logo"
+msgstr "logo"
+
+#: purchasing/models.py:189 stock/models.py:60
+msgid "lot"
+msgstr "lot"
+
+#: catalogue/models.py:48
+msgid "lots tracked"
+msgstr "suivi par lot"
+
+#: purchasing/models.py:237
+msgid "method"
+msgstr "mode"
+
+#: catalogue/models.py:11
+msgid "metre"
+msgstr "mètre"
+
+#: catalogue/models.py:33
+msgid "minimum stock"
+msgstr "stock minimum"
+
+#: purchasing/models.py:23 stock/models.py:18
+msgid "name"
+msgstr "nom"
+
+#: core/models.py:11
+msgid "name (English)"
+msgstr "nom (anglais)"
+
+#: core/models.py:10
+msgid "name (French)"
+msgstr "nom (français)"
+
+#: stock/models.py:62 stock/models.py:89
+msgid "note"
+msgstr "note"
+
+#: catalogue/models.py:50 catalogue/models.py:86 purchasing/models.py:154
+#: purchasing/models.py:204 purchasing/models.py:71
+msgid "notes"
+msgstr "notes"
+
+#: purchasing/models.py:143 purchasing/models.py:62 stock/models.py:85
+msgid "number"
+msgstr "numéro"
+
+#: catalogue/models.py:19
+msgid "order"
+msgstr "ordre"
+
+#: purchasing/models.py:64
+msgid "order date"
+msgstr "date de commande"
+
+#: purchasing/models.py:119
+msgid "order line"
+msgstr "ligne de commande"
+
+#: purchasing/models.py:120
+msgid "order lines"
+msgstr "lignes de commande"
+
+#: purchasing/models.py:152
+msgid "other costs (FCFA)"
+msgstr "autres frais (FCFA)"
+
+#: catalogue/models.py:79
+msgid "panel power (Wp)"
+msgstr "puissance panneau (Wc)"
+
+#: purchasing/models.py:235
+msgid "payment date"
+msgstr "date de règlement"
+
+#: purchasing/models.py:29
+msgid "payment terms (days)"
+msgstr "délai de paiement (jours)"
+
+#: core/models.py:32 purchasing/models.py:25
+msgid "phone"
+msgstr "téléphone"
+
+#: catalogue/models.py:10
+msgid "piece"
+msgstr "pièce"
+
+#: catalogue/models.py:101 catalogue/models.py:89
+msgid "pole model"
+msgstr "modèle de poteau"
+
+#: catalogue/models.py:90
+msgid "pole models"
+msgstr "modèles de poteaux"
+
+#: purchasing/models.py:144 purchasing/models.py:200 purchasing/models.py:76
+msgid "purchase order"
+msgstr "bon de commande"
+
+#: purchasing/models.py:77
+msgid "purchase orders"
+msgstr "bons de commande"
+
+#: catalogue/models.py:132 purchasing/models.py:115 stock/models.py:56
+msgid "quantity"
+msgstr "quantité"
+
+#: purchasing/models.py:187
+msgid "quantity received"
+msgstr "quantité reçue"
+
+#: stock/models.py:106
+msgid "reason for difference"
+msgstr "motif de l'écart"
+
+#: purchasing/models.py:145
+msgid "receipt date"
+msgstr "date de réception"
+
+#: purchasing/models.py:193
+msgid "receipt line"
+msgstr "ligne de réception"
+
+#: purchasing/models.py:194
+msgid "receipt lines"
+msgstr "lignes de réception"
+
+#: templates/dashboard.html:41
+msgid "receipt not yet validated"
+msgstr "réception non validée"
+
+#: stock/models.py:64
+msgid "recorded at"
+msgstr "enregistré le"
+
+#: purchasing/models.py:238 stock/models.py:59
+msgid "reference"
+msgstr "référence"
+
+#: catalogue/models.py:34
+msgid "reorder quantity"
+msgstr "quantité de réapprovisionnement"
+
+#: core/models.py:61
+msgid "role"
+msgstr "rôle"
+
+#: stock/models.py:61
+msgid "serial number"
+msgstr "numéro de série"
+
+#: catalogue/models.py:47
+msgid "serial numbers tracked"
+msgstr "suivi par numéro de série"
+
+#: catalogue/models.py:14
+msgid "set"
+msgstr "lot / kit"
+
+#: purchasing/models.py:153 purchasing/models.py:70 stock/models.py:88
+msgid "status"
+msgstr "statut"
+
+#: stock/models.py:67
+msgid "stock movement"
+msgstr "mouvement de stock"
+
+#: stock/models.py:68
+msgid "stock movements"
+msgstr "mouvements de stock"
+
+#: purchasing/models.py:199 purchasing/models.py:36 purchasing/models.py:63
+msgid "supplier"
+msgstr "fournisseur"
+
+#: purchasing/models.py:148
+msgid "supplier delivery note"
+msgstr "BL fournisseur"
+
+#: purchasing/models.py:208
+msgid "supplier invoice"
+msgstr "facture fournisseur"
+
+#: purchasing/models.py:198
+msgid "supplier invoice number"
+msgstr "n° de facture fournisseur"
+
+#: purchasing/models.py:209
+msgid "supplier invoices"
+msgstr "factures fournisseurs"
+
+#: purchasing/models.py:242
+msgid "supplier payment"
+msgstr "règlement fournisseur"
+
+#: purchasing/models.py:243
+msgid "supplier payments"
+msgstr "règlements fournisseurs"
+
+#: purchasing/models.py:37
+msgid "suppliers"
+msgstr "fournisseurs"
+
+#: stock/models.py:104
+msgid "system quantity"
+msgstr "quantité système"
+
+#: catalogue/models.py:83
+msgid "target margin (%)"
+msgstr "marge cible (%)"
+
+#: core/models.py:34 purchasing/models.py:31
+msgid "tax ID (NIU)"
+msgstr "NIU"
+
+#: core/models.py:35
+msgid "trade register (RCCM)"
+msgstr "RCCM"
+
+#: purchasing/models.py:151
+msgid "transit / handling (FCFA)"
+msgstr "transit / manutention (FCFA)"
+
+#: stock/models.py:19 stock/models.py:53
+msgid "type"
+msgstr "type"
+
+#: catalogue/models.py:32
+msgid "unit"
+msgstr "unité"
+
+#: stock/models.py:57
+msgid "unit cost"
+msgstr "coût unitaire"
+
+#: purchasing/models.py:116
+msgid "unit price"
+msgstr "prix unitaire"
+
+#: purchasing/models.py:188
+msgid "unit price (order currency)"
+msgstr "prix unitaire (devise de la commande)"
+
+#: stock/models.py:63
+msgid "user"
+msgstr "utilisateur"
+
+#: core/models.py:65
+msgid "user profile"
+msgstr "profil utilisateur"
+
+#: core/models.py:66
+msgid "user profiles"
+msgstr "profils utilisateurs"
+
+#: catalogue/models.py:103
+msgid "valid from"
+msgstr "valable à partir du"
+
+#: catalogue/models.py:102
+msgid "version"
+msgstr "version"
+
+#: catalogue/models.py:36
+msgid "weighted average cost (CMUP)"
+msgstr "coût moyen unitaire pondéré (CMUP)"
+
+#: purchasing/models.py:59
+msgid "Fully received"
+msgstr "Reçue en totalité"

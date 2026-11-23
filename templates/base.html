@@ -1,0 +1,88 @@
+{% load i18n static %}<!DOCTYPE html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · SolarPole</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+{% with url=request.resolver_match.url_name %}
+<nav class="sp-sidebar">
+  <div class="brand"><i class="bi bi-sun-fill"></i> SolarPole
+    {% if company.company_name %}<div class="small fw-normal text-white-50">{{ company.company_name }}</div>{% endif %}
+  </div>
+  <a href="{% url 'dashboard' %}" class="{% if url == 'dashboard' %}active{% endif %}"><i class="bi bi-speedometer2"></i>{% translate "Dashboard" %}</a>
+
+  <div class="section">{% translate "Catalogue" %}</div>
+  <a href="{% url 'item_list' %}" class="{% if url == 'item_list' or url == 'item_detail' %}active{% endif %}"><i class="bi bi-box-seam"></i>{% translate "Items" %}</a>
+  <a href="{% url 'category_list' %}" class="{% if url == 'category_list' %}active{% endif %}"><i class="bi bi-tags"></i>{% translate "Categories" %}</a>
+  <a href="{% url 'pole_model_list' %}" class="{% if url == 'pole_model_list' %}active{% endif %}"><i class="bi bi-lightbulb"></i>{% translate "Pole models" %}</a>
+
+  <div class="section">{% translate "Stock" %}</div>
+  <a href="{% url 'stock_by_location' %}" class="{% if url == 'stock_by_location' %}active{% endif %}"><i class="bi bi-boxes"></i>{% translate "Stock by location" %}</a>
+  <a href="{% url 'movement_list' %}" class="{% if url == 'movement_list' %}active{% endif %}"><i class="bi bi-arrow-left-right"></i>{% translate "Movements" %}</a>
+  <a href="{% url 'movement_new' %}" class="{% if url == 'movement_new' %}active{% endif %}"><i class="bi bi-plus-circle"></i>{% translate "New movement" %}</a>
+  <a href="{% url 'inventory_list' %}" class="{% if 'inventory' in url %}active{% endif %}"><i class="bi bi-clipboard-check"></i>{% translate "Inventory counts" %}</a>
+  <a href="{% url 'location_list' %}" class="{% if url == 'location_list' %}active{% endif %}"><i class="bi bi-geo-alt"></i>{% translate "Locations" %}</a>
+
+  <div class="section">{% translate "Purchasing" %}</div>
+  <a href="{% url 'order_list' %}" class="{% if 'order' in url %}active{% endif %}"><i class="bi bi-cart3"></i>{% translate "Purchase orders" %}</a>
+  <a href="{% url 'receipt_list' %}" class="{% if 'receipt' in url %}active{% endif %}"><i class="bi bi-truck"></i>{% translate "Receipts" %}</a>
+  <a href="{% url 'invoice_list' %}" class="{% if 'invoice' in url %}active{% endif %}"><i class="bi bi-receipt"></i>{% translate "Supplier invoices" %}</a>
+  <a href="{% url 'supplier_list' %}" class="{% if 'supplier' in url %}active{% endif %}"><i class="bi bi-building"></i>{% translate "Suppliers" %}</a>
+
+  <div class="section">{% translate "Coming next" %}</div>
+  <a class="text-white-50" style="pointer-events:none"><i class="bi bi-gear-wide-connected"></i>{% translate "Production" %}</a>
+  <a class="text-white-50" style="pointer-events:none"><i class="bi bi-cash-coin"></i>{% translate "Sales" %}</a>
+  <a class="text-white-50" style="pointer-events:none"><i class="bi bi-graph-up"></i>{% translate "Analytics" %}</a>
+
+  {% if user_is_admin %}
+  <div class="section">{% translate "Administration" %}</div>
+  <a href="{% url 'company_settings' %}" class="{% if url == 'company_settings' %}active{% endif %}"><i class="bi bi-sliders"></i>{% translate "Company settings" %}</a>
+  <a href="{% url 'admin:auth_user_changelist' %}"><i class="bi bi-people"></i>{% translate "Users" %}</a>
+  {% endif %}
+</nav>
+{% endwith %}
+
+<main class="sp-main">
+  <div class="sp-topbar">
+    <div>
+      <h1 class="h4 mb-0">{% block heading %}{% endblock %}</h1>
+      {% block subheading %}{% endblock %}
+    </div>
+    <div class="d-flex align-items-center gap-2 no-print">
+      {% block actions %}{% endblock %}
+      <form method="post" action="{% url 'set_language' %}" class="ms-3">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <div class="btn-group btn-group-sm">
+          <button name="language" value="fr" class="btn {% if LANG == 'fr' %}btn-dark{% else %}btn-outline-secondary{% endif %}">FR</button>
+          <button name="language" value="en" class="btn {% if LANG == 'en' %}btn-dark{% else %}btn-outline-secondary{% endif %}">EN</button>
+        </div>
+      </form>
+      <div class="dropdown">
+        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i> {{ user.get_username }}</button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="{% url 'password_change' %}">{% translate "Change password" %}</a></li>
+          <li><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="dropdown-item">{% translate "Log out" %}</button></form></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show no-print" role="alert">
+      {{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+
+  {% block content %}{% endblock %}
+</main>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'vendor/htmx.min.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

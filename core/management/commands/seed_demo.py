@@ -1,0 +1,172 @@
+"""
+Loads fictitious demo data (items, suppliers, orders, receipts, pole models) so the
+application can be shown to the client. All names and prices are invented examples.
+Do NOT run on the client's real database.
+"""
+from datetime import timedelta
+from decimal import Decimal as D
+
+from django.contrib.auth import get_user_model
+from django.core.management import call_command
+from django.core.management.base import BaseCommand
+from django.db import transaction
+from django.utils import timezone
+
+from catalogue.models import BOMVersion, Category, Item, PoleModel
+from core.models import CompanySettings, DocumentSequence, UserProfile
+from purchasing.models import PurchaseOrder, Supplier
+from purchasing.services import create_receipt_from_order, validate_receipt
+from stock.models import Location, MovementKind
+from stock.services import post_in, post_out
+
+# code, FR, EN, category, unit, min, reorder, opening qty, opening unit cost (FCFA)
+ITEMS = [
+    ("TUB-8M", "Tube acier conique 8 m", "Tapered steel tube 8 m", "ACIER", "pc", 10, 20, 24, 185000),
+    ("TUB-10M", "Tube acier conique 10 m", "Tapered steel tube 10 m", "ACIER", "pc", 10, 20, 15, 238000),
+    ("PLT-400", "Platine de base 400x400", "Base plate 400x400", "ACIER", "pc", 20, 40, 60, 18500),
+    ("CRS-SIMP", "Crosse simple 1,5 m", "Single bracket 1.5 m", "ACIER", "pc", 15, 30, 42, 22000),
+    ("PAN-150", "Panneau mono 150 Wc", "Mono panel 150 Wp", "PAN", "pc", 15, 40, 30, 52000),
+    ("PAN-200", "Panneau mono 200 Wc", "Mono panel 200 Wp", "PAN", "pc", 15, 40, 8, 68000),
+    ("BAT-LFP-50", "Batterie LiFePO4 12,8 V 50 Ah", "LiFePO4 battery 12.8 V 50 Ah", "BAT", "pc", 15, 40, 22, 135000),
+    ("BAT-LFP-100", "Batterie LiFePO4 12,8 V 100 Ah", "LiFePO4 battery 12.8 V 100 Ah", "BAT", "pc", 10, 30, 6, 248000),
+    ("LED-30", "Tête LED 30 W", "LED head 30 W", "LED", "pc", 15, 40, 35, 38000),
+    ("LED-60", "Tête LED 60 W", "LED head 60 W", "LED", "pc", 10, 30, 12, 61000),
+    ("CTRL-MPPT-10", "Contrôleur MPPT 10 A", "MPPT controller 10 A", "CTRL", "pc", 20, 50, 40, 24000),
+    ("CTRL-MPPT-20", "Contrôleur MPPT 20 A", "MPPT controller 20 A", "CTRL", "pc", 10, 30, 18, 39000),
+    ("CAB-2X2.5", "Câble 2x2,5 mm²", "Cable 2x2.5 mm²", "CAB", "m", 200, 500, 850, 650),
+    ("CAB-2X4", "Câble 2x4 mm²", "Cable 2x4 mm²", "CAB", "m", 150, 400, 120, 980),
+    ("CON-MC4", "Connecteur MC4 (paire)", "MC4 connector (pair)", "CAB", "set", 50, 100, 140, 900),
+    ("BOUL-M20", "Tige d'ancrage M20 + écrous", "M20 anchor bolt + nuts", "QUIN", "set", 40, 100, 160, 4200),
+    ("BOUL-AV", "Boulonnerie antivol (kit)", "Anti-theft bolt kit", "QUIN", "set", 20, 50, 55, 3500),
+    ("SUP-PAN", "Support panneau orientable", "Adjustable panel mount", "QUIN", "pc", 15, 40, 38, 15500),
+    ("PEINT-ZINC", "Peinture riche en zinc", "Zinc-rich paint", "PEINT", "L", 20, 60, 45, 7800),
+    ("ELEC-E6013", "Électrodes E6013 (kg)", "E6013 welding rods (kg)", "PEINT", "kg", 15, 40, 30, 2600),
+]
+
+BOMS = {
+    "PL-8M-30W": ("Lampadaire solaire 8 m 30 W", "Solar street light 8 m 30 W", D("8"), 30, 150, 640, 2, [
+        ("TUB-8M", 1), ("PLT-400", 1), ("CRS-SIMP", 1), ("PAN-150", 1), ("BAT-LFP-50", 1), ("LED-30", 1),
+        ("CTRL-MPPT-10", 1), ("CAB-2X2.5", 12), ("CON-MC4", 1), ("BOUL-M20", 4), ("BOUL-AV", 1),
+        ("SUP-PAN", 1), ("PEINT-ZINC", D("1.5")), ("ELEC-E6013", D("0.8")),
+    ], (D("0.5"), D("1.5"), D("1"), D("1.5"), D("0.5"))),
+    "PL-10M-60W": ("Lampadaire solaire 10 m 60 W", "Solar street light 10 m 60 W", D("10"), 60, 200, 1280, 3, [
+        ("TUB-10M", 1), ("PLT-400", 1), ("CRS-SIMP", 1), ("PAN-200", 1), ("BAT-LFP-100", 1), ("LED-60", 1),
+        ("CTRL-MPPT-20", 1), ("CAB-2X4", 14), ("CON-MC4", 1), ("BOUL-M20", 4), ("BOUL-AV", 1),
+        ("SUP-PAN", 1), ("PEINT-ZINC", D("2")), ("ELEC-E6013", D("1")),
+    ], (D("0.6"), D("2"), D("1.2"), D("1.8"), D("0.5"))),
+}
+
+
+class Command(BaseCommand):
+    help = "Load fictitious demo data (empty database only)."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--force", action="store_true", help="Run even if items already exist.")
+
+    @transaction.atomic
+    def handle(self, *args, **opts):
+        if Item.objects.exists() and not opts["force"]:
+            self.stdout.write("Demo data already present: nothing to load.")
+            return
+        call_command("init_app")
+        User = get_user_model()
+        admin, created = User.objects.get_or_create(username="admin", defaults={"is_staff": True, "is_superuser": True})
+        if created:
+            admin.set_password("admin123")
+            admin.save()
+        UserProfile.objects.update_or_create(user=admin, defaults={"role": UserProfile.ADMIN})
+        op, created = User.objects.get_or_create(username="magasin", defaults={"first_name": "Magasinier"})
+        if created:
+            op.set_password("magasin123")
+            op.save()
+
+        cs = CompanySettings.get()
+        if not cs.company_name:
+            cs.company_name = "Société Démo Lampadaires Solaires"
+            cs.address = "Zone industrielle\nDouala, Cameroun"
+            cs.save()
+
+        today = timezone.localdate()
+        start = today - timedelta(days=45)
+        mag = Location.objects.get(code="MAG")
+        atl = Location.objects.get(code="ATL")
+        cats = {c.code: c for c in Category.objects.all()}
+
+        steel = Supplier.objects.create(name="Fournisseur Acier Démo", country="Cameroun", currency="XAF",
+                                        payment_terms_days=30, lead_time_days=10, phone="+237 6xx xx xx xx")
+        solar = Supplier.objects.create(name="Demo Solar Components Ltd", country="Chine", currency="USD",
+                                        payment_terms_days=0, lead_time_days=60, email="sales@example.com")
+        hardware = Supplier.objects.create(name="Quincaillerie Démo", country="Cameroun", currency="XAF",
+                                           payment_terms_days=15, lead_time_days=3)
+        supplier_for = {"ACIER": steel, "PAN": solar, "BAT": solar, "LED": solar, "CTRL": solar,
+                        "CAB": hardware, "QUIN": hardware, "PEINT": hardware}
+
+        items = {}
+        for code, fr, en, cat, unit, mn, ro, q, cost in ITEMS:
+            item = Item.objects.create(code=code, name_fr=fr, name_en=en, category=cats[cat], unit=unit,
+                                       min_stock=mn, reorder_qty=ro, default_supplier=supplier_for[cat],
+                                       default_location=mag, track_lots=cat in ("BAT", "PAN"))
+            post_in(item=item, location=mag, quantity=q, kind=MovementKind.OPENING, unit_cost=cost,
+                    user=admin, date=start, reference="OUVERTURE", note="Stock initial (démo)")
+            items[code] = item
+
+        # A received import order with landed costs (USD).
+        po = PurchaseOrder.objects.create(
+            number=DocumentSequence.next_number("BC", start), supplier=solar, date=start + timedelta(days=2),
+            currency="USD", exchange_rate=D("605"), status=PurchaseOrder.SENT, created_by=admin,
+            notes="Conteneur 20' — FOB Shenzhen",
+        )
+        po.lines.create(item=items["PAN-150"], quantity=40, unit_price=D("62"))
+        po.lines.create(item=items["BAT-LFP-50"], quantity=40, unit_price=D("165"))
+        po.lines.create(item=items["LED-30"], quantity=40, unit_price=D("48"))
+        rec = create_receipt_from_order(po, admin, mag)
+        rec.date = start + timedelta(days=30)
+        rec.freight, rec.customs, rec.transit = D("1450000"), D("2380000"), D("420000")
+        rec.supplier_delivery_ref = "BL-DEMO-001"
+        rec.save()
+        for line in rec.lines.all():
+            line.lot = "LOT-DEMO-24A"
+            line.save()
+        validate_receipt(rec, admin)
+        inv = solar.invoices.create(number="PI-DEMO-881", order=po, date=start + timedelta(days=2),
+                                    due_date=start + timedelta(days=2), amount=round(po.total_xaf), created_by=admin)
+        inv.payments.create(date=start + timedelta(days=3), amount=round(po.total_xaf), method="transfer",
+                            reference="Virement", created_by=admin)
+        steel.invoices.create(number="FA-2026-117", date=start + timedelta(days=5),
+                              due_date=today - timedelta(days=5), amount=D("2850000"), created_by=admin)
+
+        # A local order sent, waiting for delivery.
+        po2 = PurchaseOrder.objects.create(
+            number=DocumentSequence.next_number("BC", today), supplier=steel, date=today - timedelta(days=3),
+            expected_date=today + timedelta(days=7), status=PurchaseOrder.SENT, created_by=admin,
+        )
+        po2.lines.create(item=items["TUB-10M"], quantity=20, unit_price=D("236000"))
+        po2.lines.create(item=items["PLT-400"], quantity=40, unit_price=D("18000"))
+
+        # A draft order.
+        po3 = PurchaseOrder.objects.create(
+            number=DocumentSequence.next_number("BC", today), supplier=hardware, date=today, created_by=admin,
+        )
+        po3.lines.create(item=items["CAB-2X4"], quantity=400, unit_price=D("950"))
+
+        # Some workshop activity.
+        for code, q in (("TUB-8M", 6), ("CAB-2X2.5", 72), ("BOUL-M20", 24)):
+            post_out(item=items[code], location=mag, quantity=q, kind=MovementKind.TRANSFER_OUT, user=op,
+                     date=today - timedelta(days=4), reference="TRF-ATL", note="Vers atelier")
+            post_in(item=items[code], location=atl, quantity=q, kind=MovementKind.TRANSFER_IN, user=op,
+                    date=today - timedelta(days=4), reference="TRF-ATL", note="Depuis magasin")
+        post_out(item=items["PEINT-ZINC"], location=mag, quantity=2, kind=MovementKind.SCRAP, user=op,
+                 date=today - timedelta(days=2), note="Pots endommagés")
+
+        for code, (fr, en, h, led, wp, wh, nights, lines, hours) in BOMS.items():
+            pm = PoleModel.objects.create(code=code, name_fr=fr, name_en=en, height_m=h, led_w=led, panel_wp=wp,
+                                          battery_wh=wh, autonomy_nights=nights)
+            bom = BOMVersion.objects.create(pole_model=pm, version_no=1, valid_from=start,
+                                            hours_cutting=hours[0], hours_welding=hours[1],
+                                            hours_finishing=hours[2], hours_assembly=hours[3],
+                                            hours_testing=hours[4])
+            for icode, q in lines:
+                bom.lines.create(item=items[icode], quantity=q)
+
+        self.stdout.write(self.style.SUCCESS(
+            "Demo data loaded. Log in with admin / admin123 (administrator) or magasin / magasin123 (operator)."))

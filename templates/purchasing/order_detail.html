@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{{ order.number }}{% endblock %}
+{% block heading %}{% translate "Purchase order" %} {{ order.number }}{% endblock %}
+{% block subheading %}<div class="small text-muted"><a href="{% url 'supplier_detail' order.supplier_id %}">{{ order.supplier }}</a> · {{ order.date|date:"d/m/Y" }} · {% include "partials/status.html" with status=order.status label=order.get_status_display %}</div>{% endblock %}
+{% block actions %}
+<a href="{% url 'order_print' order.pk %}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer"></i> {% translate "Print" %}</a>
+{% if order.is_editable %}
+  <a href="{% url 'order_edit' order.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> {% translate "Edit" %}</a>
+  <form method="post" action="{% url 'order_action' order.pk 'send' %}">{% csrf_token %}<button class="btn btn-sm btn-primary"><i class="bi bi-send"></i> {% translate "Mark as sent" %}</button></form>
+{% endif %}
+{% if order.status == "partial" %}<form method="post" action="{% url 'order_action' order.pk 'close' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-warning" data-confirm="{% translate "Close this order? Remaining quantities will not be received." %}" onclick="return confirm(this.dataset.confirm)">{% translate "Close order" %}</button></form>{% endif %}
+{% if user_is_admin and order.status == "draft" or user_is_admin and order.status == "sent" %}<form method="post" action="{% url 'order_action' order.pk 'cancel' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" data-confirm="{% translate "Cancel this order?" %}" onclick="return confirm(this.dataset.confirm)">{% translate "Cancel order" %}</button></form>{% endif %}
+<a href="{% url 'invoice_new' %}?order={{ order.pk }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-receipt"></i> {% translate "Supplier invoice" %}</a>
+{% endblock %}
+{% block content %}
+{% if order.can_receive %}
+<div class="card mb-3 border-success"><div class="card-body py-2">
+<form method="post" action="{% url 'order_action' order.pk 'receive' %}" class="d-flex align-items-center gap-2">{% csrf_token %}
+  <i class="bi bi-truck text-success fs-5"></i><span>{% translate "Goods arrived?" %}</span>
+  {{ receive_form.location|add_class:"form-select form-select-sm w-auto" }}
+  <button class="btn btn-sm btn-success">{% translate "Create goods receipt" %}</button>
+</form></div></div>
+{% endif %}
+<div class="card mb-3"><table class="table table-sm mb-0"><thead><tr><th>{% translate "Item" %}</th><th class="num">{% translate "Ordered" %}</th><th class="num">{% translate "Received" %}</th><th class="num">{% translate "Remaining" %}</th><th class="num">{% translate "Unit price" %}</th><th class="num">{% translate "Amount" %}</th></tr></thead><tbody>
+{% for l in lines %}<tr><td>{{ l.item.code }} <span class="text-muted">{{ l.item.name }}</span></td><td class="num">{{ l.quantity|qty }}</td><td class="num">{{ l.received_qty|qty }}</td><td class="num">{{ l.remaining_qty|qty }}</td><td class="num">{% if order.currency == "XAF" %}{{ l.unit_price|fcfa }}{% else %}{{ l.unit_price|floatformat:2 }}{% endif %}</td><td class="num">{% if order.currency == "XAF" %}{{ l.amount|fcfa }}{% else %}{{ l.amount|floatformat:2 }}{% endif %}</td></tr>{% endfor %}
+<tr class="table-light fw-semibold"><td colspan="5">{% translate "Total" %} ({{ order.currency }})</td><td class="num">{% if order.currency == "XAF" %}{{ order.total|fcfa }}{% else %}{{ order.total|floatformat:2 }}{% endif %}</td></tr>
+{% if order.currency != "XAF" %}<tr class="table-light"><td colspan="5">{% blocktranslate with r=order.exchange_rate|floatformat:2 %}Total in FCFA (rate {{ r }}), before landed costs{% endblocktranslate %}</td><td class="num">{{ order.total_xaf|fcfa }}</td></tr>{% endif %}
+</tbody></table></div>
+{% if order.notes %}<div class="card card-body mb-3 small">{{ order.notes|linebreaksbr }}</div>{% endif %}
+<div class="card"><div class="card-header bg-white fw-semibold">{% translate "Receipts" %}</div>
+<table class="table table-sm mb-0"><tbody>{% for r in receipts %}<tr><td><a href="{% url 'receipt_detail' r.pk %}">{{ r.number }}</a></td><td>{{ r.date|date:"d/m/Y" }}</td><td>{{ r.location.code }}</td><td class="num">{{ r.total_value_xaf|fcfa }} {{ currency }}</td><td>{% include "partials/status.html" with status=r.status label=r.get_status_display %}</td></tr>
+{% empty %}<tr><td class="text-muted">{% translate "Nothing received yet." %}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

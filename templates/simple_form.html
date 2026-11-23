@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{{ title }}{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card"><div class="card-body">
+  {% if help %}<p class="text-muted">{{ help }}</p>{% endif %}
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    {% include "partials/form_errors.html" %}
+    <div class="row">{% for f in form %}{% field f %}{% endfor %}</div>
+    <button class="btn btn-primary"><i class="bi bi-check-lg"></i> {% translate "Save" %}</button>
+    <a href="{% url back %}" class="btn btn-link">{% translate "Cancel" %}</a>
+  </form>
+</div></div>
+{% endblock %}
