@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load i18n sp static %}
+{% block title %}{% translate "Analytics" %}{% endblock %}
+{% block heading %}{% translate "Analytics" %}{% endblock %}
+{% block subheading %}<div class="text-muted small">{{ d.start|date:"d/m/Y" }} — {{ d.end|date:"d/m/Y" }}</div>{% endblock %}
+{% block actions %}
+<div class="segmented">{% for v, l in periods %}<a href="?months={{ v }}" class="{% if v == n %}on{% endif %}">{{ l }}</a>{% endfor %}</div>
+<a href="{% url 'analytics_export' %}?months={{ n }}" class="btn btn-sm btn-outline-secondary no-prefetch"><i class="bi bi-file-earmark-excel-fill" style="color:#1d7044"></i> Excel</a>
+{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><div class="card kpi h-100"><div class="card-body"><div class="d-flex align-items-center gap-2 mb-2"><span class="ico ico-blue"><i class="bi bi-truck"></i></span><div class="label">{% translate "Purchases received" %}</div></div><div class="value">{{ d.kpis.purchases|fcfa }}</div><div class="small text-muted">{% translate "Paid to suppliers" %}: {{ d.kpis.payments|fcfa }}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card kpi h-100"><div class="card-body"><div class="d-flex align-items-center gap-2 mb-2"><span class="ico ico-orange"><i class="bi bi-gear-wide-connected"></i></span><div class="label">{% translate "Poles produced" %}</div></div><div class="value">{{ d.kpis.poles }}</div><div class="small text-muted">{% translate "Production cost" %}: {{ d.kpis.production_cost|fcfa }}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card kpi h-100"><div class="card-body"><div class="d-flex align-items-center gap-2 mb-2"><span class="ico ico-teal"><i class="bi bi-lamp-fill"></i></span><div class="label">{% translate "Average cost per pole" %}</div></div><div class="value">{% if d.kpis.avg_cost %}{{ d.kpis.avg_cost|fcfa }}{% else %}—{% endif %}</div><div class="small text-muted"><span class="ico ico-purple" style="width:16px;height:16px;font-size:.6rem;border-radius:5px"><i class="bi bi-palette-fill"></i></span> {% translate "Paint used" %}: {{ d.kpis.paint_litres|qty }} L</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card kpi h-100"><div class="card-body"><div class="d-flex align-items-center gap-2 mb-2"><span class="ico ico-indigo"><i class="bi bi-boxes"></i></span><div class="label">{% translate "Stock value today" %}</div></div><div class="value">{{ d.kpis.stock_now|fcfa }}</div><div class="small text-muted">{% translate "materials + finished poles" %}</div></div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-xl-6"><div class="card h-100"><div class="card-header">{% translate "Purchases and payments per month" %}</div><div class="card-body"><div class="chart-box"><canvas id="c-purchases"></canvas></div></div></div></div>
+  <div class="col-xl-6"><div class="card h-100"><div class="card-header">{% translate "Poles produced per month" %}</div><div class="card-body"><div class="chart-box"><canvas id="c-poles"></canvas></div></div></div></div>
+  <div class="col-xl-6"><div class="card h-100"><div class="card-header">{% translate "Production cost per month" %}</div><div class="card-body"><div class="chart-box"><canvas id="c-costs"></canvas></div></div></div></div>
+  <div class="col-xl-6"><div class="card h-100"><div class="card-header">{% translate "Cost per pole: actual and standard" %}</div><div class="card-body"><div class="chart-box"><canvas id="c-unit"></canvas></div></div></div></div>
+  <div class="col-xl-12"><div class="card h-100"><div class="card-header">{% translate "Stock value at the end of each month" %}</div><div class="card-body"><div class="chart-box"><canvas id="c-stock"></canvas></div></div></div></div>
+  <div class="col-xl-6"><div class="card h-100"><div class="card-header">{% translate "Material consumption by category" %}</div><div class="card-body"><div class="chart-box" id="box-cat"><canvas id="c-cat"></canvas></div></div></div></div>
+  <div class="col-xl-6"><div class="card h-100"><div class="card-header">{% translate "Purchases by supplier" %}</div><div class="card-body"><div class="chart-box" id="box-sup"><canvas id="c-sup"></canvas></div></div></div></div>
+</div>
+
+<div class="row g-3">
+<div class="col-xl-7"><div class="card h-100"><div class="card-header">{% translate "Cost per pole model" %}</div>
+<table class="table table-sm mb-0"><thead><tr><th>{% translate "Model" %}</th><th class="num">{% translate "Poles" %}</th><th class="num">{% translate "Actual / pole" %}</th><th class="num">{% translate "Standard / pole" %}</th><th class="num">{% translate "Variance" %}</th><th class="num">{% translate "Paint / pole" %}</th></tr></thead><tbody>
+{% for r in d.models %}<tr><td><span class="fw-semibold">{{ r.code }}</span> <span class="text-muted small">{{ r.name }}</span></td><td class="num">{{ r.poles }}</td><td class="num">{{ r.avg|fcfa }}</td><td class="num">{{ r.std|fcfa }}</td>
+<td class="num {% if r.var > 0 %}text-danger{% else %}text-success{% endif %}">{% if r.var is not None %}{% if r.var > 0 %}+{% endif %}{{ r.var|floatformat:1 }} %{% endif %}</td><td class="num">{{ r.paint|qty }} L</td></tr>
+{% empty %}<tr><td colspan="6" class="text-muted">{% translate "No production completed in this period." %}</td></tr>{% endfor %}
+</tbody></table></div></div>
+<div class="col-xl-5"><div class="card h-100"><div class="card-header">{% translate "Most used items" %}</div>
+<table class="table table-sm mb-0"><tbody>
+{% for r in d.top_items %}<tr><td><span class="fw-semibold">{{ r.code }}</span> <span class="text-muted small">{{ r.name }}</span></td><td class="num">{{ r.qty|qty }} {{ r.unit }}</td><td class="num">{{ r.value|fcfa }}</td></tr>
+{% empty %}<tr><td class="text-muted">{% translate "No consumption in this period." %}</td></tr>{% endfor %}
+</tbody></table></div></div>
+<div class="col-12"><div class="card"><div class="card-header">{% translate "Slow-moving stock" %} <span class="text-muted fw-normal small">— {% translate "no issue for 90 days or more" %}</span></div>
+<table class="table table-sm mb-0"><thead><tr><th>{% translate "Item" %}</th><th class="num">{% translate "Stock" %}</th><th class="num">{% translate "Value" %}</th><th class="num">{% translate "Last issue" %}</th></tr></thead><tbody>
+{% for r in d.slow %}<tr><td><span class="fw-semibold">{{ r.code }}</span> <span class="text-muted small">{{ r.name }}</span></td><td class="num">{{ r.qty|qty }} {{ r.unit }}</td><td class="num">{{ r.value|fcfa }}</td><td class="num">{% if r.last %}{{ r.last|date:"d/m/Y" }} ({{ r.days }} {% translate "days" %}){% else %}{% translate "never" %}{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4" class="text-muted">{% translate "Every item in stock has moved in the last 90 days." %}</td></tr>{% endfor %}
+</tbody></table></div></div>
+</div>
+<p class="small text-muted mt-3"><i class="bi bi-info-circle"></i> {% translate "Sales, revenue and margin analysis will be added with the Sales module." %}</p>
+{{ chart|json_script:"chart-data" }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'vendor/chart.umd.min.js' %}"></script><script src="{% static 'js/analytics.js' %}"></script>{% endblock %}

@@ -43,19 +43,22 @@ ITEMS = [
     ("BOUL-AV", "Boulonnerie antivol (kit)", "Anti-theft bolt kit", "QUIN", "set", 20, 50, 55, 3500),
     ("SUP-PAN", "Support panneau orientable", "Adjustable panel mount", "QUIN", "pc", 15, 40, 38, 15500),
     ("PEINT-ZINC", "Peinture riche en zinc", "Zinc-rich paint", "PEINT", "L", 20, 60, 45, 7800),
+    ("PEINT-7016", "Peinture anthracite RAL 7016", "Anthracite paint RAL 7016", "PEINT", "L", 10, 30, 20, 9500),
+    ("PEINT-6029", "Peinture vert menthe RAL 6029", "Mint green paint RAL 6029", "PEINT", "L", 10, 30, 18, 9800),
+    ("PEINT-9016", "Peinture blanc RAL 9016", "White paint RAL 9016", "PEINT", "L", 10, 30, 18, 9200),
     ("ELEC-E6013", "Électrodes E6013 (kg)", "E6013 welding rods (kg)", "PEINT", "kg", 15, 40, 30, 2600),
 ]
 
 BOMS = {
     "PL-8M-30W": ("Lampadaire solaire 8 m 30 W", "Solar street light 8 m 30 W", D("8"), 30, 150, 640, 2, [
         ("TUB-8M", 1), ("PLT-400", 1), ("CRS-SIMP", 1), ("PAN-150", 1), ("BAT-LFP-50", 1), ("LED-30", 1),
-        ("CTRL-MPPT-10", 1), ("CAB-2X2.5", 12), ("CON-MC4", 1), ("BOUL-M20", 4), ("BOUL-AV", 1),
-        ("SUP-PAN", 1), ("PEINT-ZINC", D("1.5")), ("ELEC-E6013", D("0.8")),
+        ("CTRL-MPPT-10", 1), ("CAB-2X2.5", 12), ("CON-MC4", 1), ("BOUL-M20", 4),
+        ("SUP-PAN", 1), ("ELEC-E6013", D("0.8")),
     ], (D("0.5"), D("1.5"), D("1"), D("1.5"), D("0.5"))),
     "PL-10M-60W": ("Lampadaire solaire 10 m 60 W", "Solar street light 10 m 60 W", D("10"), 60, 200, 1280, 3, [
-        ("TUB-10M", 1), ("PLT-400", 1), ("CRS-SIMP", 1), ("PAN-200", 1), ("BAT-LFP-100", 1), ("LED-60", 1),
-        ("CTRL-MPPT-20", 1), ("CAB-2X4", 14), ("CON-MC4", 1), ("BOUL-M20", 4), ("BOUL-AV", 1),
-        ("SUP-PAN", 1), ("PEINT-ZINC", D("2")), ("ELEC-E6013", D("1")),
+        ("TUB-114", 1), ("TUB-89", D("0.417")), ("TUB-76", D("0.25")), ("PLT-400", 1), ("CRS-SIMP", 2),
+        ("PAN-200", 1), ("BAT-LFP-100", 1), ("LED-60", 2), ("CTRL-MPPT-20", 1), ("CAB-2X4", 16), ("CON-MC4", 1),
+        ("BOUL-M20", 4), ("BOUL-AV", 1), ("SUP-PAN", 1), ("ELEC-E6013", D("1.6")),
     ], (D("0.6"), D("2"), D("1.2"), D("1.8"), D("0.5"))),
 }
 
@@ -90,7 +93,7 @@ class Command(BaseCommand):
             cs.save()
 
         today = timezone.localdate()
-        start = today - timedelta(days=45)
+        start = today - timedelta(days=375)
         mag = Location.objects.get(code="MAG")
         atl = Location.objects.get(code="ATL")
         cats = {c.code: c for c in Category.objects.all()}
@@ -185,7 +188,7 @@ class Command(BaseCommand):
         PoleSection.objects.create(pole_model=pm8, position=1, shape=PoleSection.CONICAL, item=items["TUB-8M"],
                                    length_mm=8000, bottom_diameter_mm=150, top_diameter_mm=60, thickness_mm=3)
         PaintCoat.objects.create(pole_model=pm8, position=1, color_hex="#293133", ral_code="7016",
-                                 color_name="Gris anthracite", finish="satin", item=items["PEINT-ZINC"])
+                                 color_name="Gris anthracite", finish="satin", item=items["PEINT-7016"])
 
         pm10 = PoleModel.objects.get(code="PL-10M-60W")
         PoleModel.objects.filter(pk=pm10.pk).update(construction=PoleModel.LOCAL, bracket_count=2, bracket_length_mm=1200)
@@ -196,12 +199,89 @@ class Command(BaseCommand):
                                        length_mm=ln, bottom_diameter_mm=d, top_diameter_mm=d, thickness_mm=t,
                                        joint=joint, visible_coat=coat)
         PaintCoat.objects.create(pole_model=pm10, position=1, color_hex="#20603D", ral_code="6029",
-                                 color_name="Vert menthe", finish="gloss")
+                                 color_name="Vert menthe", finish="gloss", item=items["PEINT-6029"])
         PaintCoat.objects.create(pole_model=pm10, position=2, color_hex="#F6F6F6", ral_code="9016",
-                                 color_name="Blanc signalisation", finish="gloss")
+                                 color_name="Blanc signalisation", finish="gloss", item=items["PEINT-9016"])
         for pm in (pm8, pm10):
             pm.refresh_from_db()
             PoleModel.objects.filter(pk=pm.pk).update(height_m=D(pm.design_height_mm) / 1000)
 
+        self._history(admin, op, items, today, mag, [pm8, pm10], {"solar": solar, "steel": steel, "hardware": hardware})
+
         self.stdout.write(self.style.SUCCESS(
             "Demo data loaded. Log in with admin / admin123 (administrator) or magasin / magasin123 (operator)."))
+
+
+    # ------------------------------------------------------------------
+    def _history(self, admin, op, items, today, mag, models, suppliers):
+        """Twelve months of purchases and production so that analytics have something to show."""
+        import random
+
+        from production import services as prod
+        from stock.services import qty_on_hand
+
+        rng = random.Random(42)
+        pf = Location.objects.get(code="PF")
+        supplier_of = {it.pk: it.default_supplier for it in items.values()}
+        for k in range(11, -1, -1):
+            d0 = today - timedelta(days=30 * k + 22)
+            drift = D("1") + D("0.012") * (11 - k)          # prices creep up over the year
+            plan = {models[0]: 3 + (k % 3) + (2 if k in (3, 4, 5) else 0), models[1]: 2 + (k % 2) + (1 if k < 4 else 0)}
+
+            # What this month's production needs, materials + paint
+            need = {}
+            for pm, q in plan.items():
+                for line in pm.current_bom.lines.select_related("item"):
+                    need[line.item] = need.get(line.item, D("0")) + line.quantity * q
+                for p in pm.paint_plan():
+                    if p["item"]:
+                        need[p["item"]] = need.get(p["item"], D("0")) + p["litres"] * q * D("1.15")
+            orders = {}
+            for item, q in need.items():
+                missing = q + item.min_stock - qty_on_hand(item, mag)
+                if missing > 0:
+                    qty = max(missing, item.reorder_qty).quantize(D("1"))
+                    orders.setdefault(supplier_of[item.pk], []).append((item, qty))
+            for sup, lines in orders.items():
+                usd = sup.currency == "USD"
+                po = PurchaseOrder.objects.create(
+                    number=DocumentSequence.next_number("BC", d0), supplier=sup, date=d0 - timedelta(days=12 if not usd else 50),
+                    currency=sup.currency, exchange_rate=D("605") if usd else D("1"), status=PurchaseOrder.SENT, created_by=admin)
+                for item, qty in lines:
+                    base = item.avg_cost / (D("605") * D("1.35")) if usd else item.avg_cost
+                    price = (base * drift * D(str(rng.uniform(0.97, 1.03)))).quantize(D("0.01") if usd else D("1"))
+                    po.lines.create(item=item, quantity=qty, unit_price=max(price, D("0.01")))
+                rec = create_receipt_from_order(po, admin, mag)
+                rec.date = d0
+                goods = po.total_xaf
+                if usd:
+                    rec.freight, rec.customs, rec.transit = (goods * D("0.12")).quantize(D("1")), (goods * D("0.18")).quantize(D("1")), D("350000")
+                else:
+                    rec.transit = D("25000")
+                rec.save()
+                validate_receipt(rec, admin)
+                amount = round(po.total_xaf + rec.landed_costs_total)
+                inv = sup.invoices.create(number=f"F-{po.number}", order=po, date=d0, amount=amount,
+                                          due_date=d0 + timedelta(days=sup.payment_terms_days), created_by=admin)
+                pay_day = d0 + timedelta(days=max(sup.payment_terms_days, 5))
+                if pay_day <= today - timedelta(days=3):
+                    inv.payments.create(date=pay_day, amount=amount, method="transfer", reference="Virement", created_by=admin)
+
+            for pm, q in plan.items():
+                start_day, end_day = d0 + timedelta(days=3), d0 + timedelta(days=10 + rng.randint(0, 4))
+                o = prod.create_order(pole_model=pm, quantity=q, user=admin, source_location=mag, output_location=pf,
+                                      planned_start=start_day, planned_end=end_day)
+                prod.release(o)
+                prod.start(o, op, date=start_day)
+                if k == 0 and pm == models[1]:
+                    continue  # leave one order in progress
+                hours = {l.pk: (l.planned_hours * D(str(rng.uniform(0.9, 1.25)))).quantize(D("0.25")) for l in o.labour.all()}
+                paint = {p.pk: (p.planned_litres * D(str(rng.uniform(1.0, 1.15)))).quantize(D("0.01")) for p in o.paints.all()}
+                prod.complete(o, op, qty_produced=q, actual_hours=hours, paint_litres=paint, date=end_day,
+                              failed_qc=1 if rng.random() < 0.15 else 0)
+        # A draft and a released order for the coming days
+        for pm, q, rel in ((models[0], 6, True), (models[1], 4, False)):
+            o = prod.create_order(pole_model=pm, quantity=q, user=admin, source_location=mag, output_location=pf,
+                                  planned_start=today + timedelta(days=2))
+            if rel:
+                prod.release(o)

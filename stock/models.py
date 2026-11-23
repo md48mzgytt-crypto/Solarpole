@@ -33,6 +33,7 @@ class MovementKind(models.TextChoices):
     SUPPLIER_RETURN = "supplier_return", _("Return to supplier")
     PROD_ISSUE = "prod_issue", _("Production issue")
     PROD_OUTPUT = "prod_output", _("Production output")
+    PROD_RETURN = "prod_return", _("Return from production")
     DELIVERY = "delivery", _("Customer delivery")
     CUSTOMER_RETURN = "customer_return", _("Customer return")
     SCRAP = "scrap", _("Scrap / loss")

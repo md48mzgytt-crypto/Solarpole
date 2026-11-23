@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{{ pole.serial_no }}{% endblock %}
+{% block heading %}{{ pole.serial_no }}{% endblock %}
+{% block subheading %}<div class="small text-muted">{{ pole.pole_model.code }} · {{ pole.pole_model.name }} · {{ pole.get_status_display }}</div>{% endblock %}
+{% block content %}
+<div class="row g-3">
+<div class="col-md-5"><div class="card"><table class="table table-sm mb-0">
+  <tr><td>{% translate "Produced on" %}</td><td class="num">{{ pole.produced_on|date:"d/m/Y" }}</td></tr>
+  <tr><td>{% translate "Production order" %}</td><td class="num"><a href="{% url 'production_detail' pole.order_id %}">{{ pole.order.number }}</a></td></tr>
+  <tr><td>{% translate "Location" %}</td><td class="num">{{ pole.location }}</td></tr>
+  <tr><td>{% translate "Actual cost" %}</td><td class="num fw-semibold">{{ pole.unit_cost|fcfa }} {{ currency }}</td></tr>
+  <tr><td>{% translate "Quality check" %}</td><td class="num">{% if pole.qc_passed %}<span class="badge text-bg-success">{% translate "Passed" %}</span>{% else %}<span class="badge text-bg-danger">{% translate "Failed" %}</span>{% endif %}</td></tr>
+</table></div></div>
+<div class="col-md-7"><div class="card"><div class="card-header"><span class="ico ico-purple me-2" style="width:24px;height:24px;font-size:.8rem"><i class="bi bi-palette-fill"></i></span>{% translate "Paint used on this pole" %}</div>
+<table class="table table-sm mb-0"><thead><tr><th>{% translate "Coat" %}</th><th>{% translate "Colour" %}</th><th>{% translate "Product" %}</th><th class="num">{% translate "Litres" %}</th><th class="num">{% translate "Cost" %}</th></tr></thead><tbody>
+{% for u in usage %}<tr><td>{{ u.coat }}</td><td><span class="swatch" style="background:{{ u.color_hex }}"></span> {{ u.color_label }}</td><td>{{ u.item.code|default:"—" }}</td><td class="num fw-semibold">{{ u.litres|qty }} L</td><td class="num">{{ u.cost|fcfa }}</td></tr>
+{% empty %}<tr><td colspan="5" class="text-muted">{% translate "Galvanised, no paint" %}</td></tr>{% endfor %}
+{% if usage %}<tr class="table-light fw-semibold"><td colspan="3">{% translate "Total" %}</td><td class="num">{{ pole.paint_litres|qty }} L</td><td></td></tr>{% endif %}
+</tbody></table></div></div>
+</div>
+{% endblock %}

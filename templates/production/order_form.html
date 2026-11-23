@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{% translate "New production order" %}{% endblock %}
+{% block heading %}{% translate "New production order" %}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:900px"><div class="card-body">
+<p class="text-muted small">{% translate "Materials, labour hours and paint are planned automatically from the bill of materials and the drawing of the chosen model." %}</p>
+<form method="post">{% csrf_token %}{% include "partials/form_errors.html" %}
+<div class="row">
+  {% field form.pole_model "col-md-6" %}{% field form.quantity "col-md-3" %}
+  <div class="col-md-3 mb-3"><div class="form-label">{% translate "Standard cost" %}</div><div class="fw-semibold pt-2" id="std-preview">—</div></div>
+  {% field form.planned_start "col-md-3" %}{% field form.planned_end "col-md-3" %}{% field form.source_location "col-md-3" %}{% field form.output_location "col-md-3" %}
+  {% field form.notes "col-12" %}
+</div>
+<button class="btn btn-primary">{% translate "Create order" %}</button> <a href="{% url 'production_list' %}" class="btn btn-link">{% translate "Cancel" %}</a>
+</form></div></div>
+{{ models_cost|json_script:"models-cost" }}
+{% endblock %}
+{% block scripts %}<script>
+(function(){
+  const cost = JSON.parse(document.getElementById('models-cost').textContent);
+  const m = document.getElementById('id_pole_model'), q = document.getElementById('id_quantity'), out = document.getElementById('std-preview');
+  const fmt = (v) => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  function upd(){ const c = parseFloat(cost[m.value] || 0), n = parseInt(q.value || 0); out.textContent = c ? fmt(c) + ' × ' + (n||0) + ' = ' + fmt(c*(n||0)) + ' FCFA' : '—'; }
+  m.addEventListener('change', upd); q.addEventListener('input', upd); upd();
+})();
+</script>{% endblock %}

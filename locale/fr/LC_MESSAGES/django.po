@@ -84,7 +84,7 @@ msgstr "Ajustement : ajouter une quantité"
 msgid "Adjustment: remove quantity"
 msgstr "Ajustement : retirer une quantité"
 
-#: templates/base.html:44
+#: templates/base.html:55
 msgid "Administration"
 msgstr "Administration"
 
@@ -92,6 +92,7 @@ msgstr "Administration"
 msgid "Administrator"
 msgstr "Administrateur"
 
+#: templates/production/order_list.html:7
 #: templates/purchasing/invoice_list.html:9
 msgid "All"
 msgstr "Toutes"
@@ -108,6 +109,7 @@ msgstr "Tous les articles"
 msgid "All locations"
 msgstr "Tous les emplacements"
 
+#: templates/production/pole_stock.html:17
 #: templates/purchasing/order_list.html:8
 msgid "All statuses"
 msgstr "Tous les statuts"
@@ -128,23 +130,24 @@ msgstr "Montant"
 msgid "Amount (FCFA)"
 msgstr "Montant (FCFA)"
 
-#: templates/base.html:41
+#: templates/analytics/dashboard.html:2 templates/analytics/dashboard.html:3
+#: templates/base.html:48 templates/base.html:49
 msgid "Analytics"
 msgstr "Analyses"
 
-#: catalogue/models.py:188
+#: catalogue/models.py:215
 msgid "BOM line"
 msgstr "ligne de nomenclature"
 
-#: catalogue/models.py:189
+#: catalogue/models.py:216
 msgid "BOM lines"
 msgstr "lignes de nomenclature"
 
-#: catalogue/models.py:164
+#: catalogue/models.py:191 production/models.py:80
 msgid "BOM version"
 msgstr "version de nomenclature"
 
-#: catalogue/models.py:165
+#: catalogue/models.py:192
 msgid "BOM versions"
 msgstr "versions de nomenclature"
 
@@ -172,15 +175,17 @@ msgstr "Par emplacement"
 msgid "CMUP"
 msgstr "CMUP"
 
-#: stock/models.py:58 templates/catalogue/item_detail.html:32
+#: stock/models.py:59 templates/catalogue/item_detail.html:32
 msgid "CMUP after"
 msgstr "CMUP après"
 
 #: templates/catalogue/item_form.html:19
+#: templates/production/order_form.html:14
 #: templates/purchasing/order_form.html:27 templates/simple_form.html:11
 msgid "Cancel"
 msgstr "Annuler"
 
+#: templates/production/order_detail.html:10
 #: templates/purchasing/order_detail.html:12
 msgid "Cancel order"
 msgstr "Annuler la commande"
@@ -189,7 +194,7 @@ msgstr "Annuler la commande"
 msgid "Cancel this order?"
 msgstr "Annuler cette commande ?"
 
-#: purchasing/models.py:59
+#: production/models.py:75 purchasing/models.py:59
 msgid "Cancelled"
 msgstr "Annulée"
 
@@ -197,17 +202,17 @@ msgstr "Annulée"
 msgid "Cash"
 msgstr "Espèces"
 
-#: templates/base.html:20
+#: templates/base.html:25
 msgid "Catalogue"
 msgstr "Catalogue"
 
-#: templates/base.html:22 templates/catalogue/category_list.html:2
+#: templates/base.html:27 templates/catalogue/category_list.html:2
 #: templates/catalogue/category_list.html:3
 msgid "Categories"
 msgstr "Catégories"
 
-#: catalogue/views.py:82 templates/catalogue/item_list.html:18
-#: templates/stock/by_location.html:11
+#: analytics/views.py:247 catalogue/views.py:82
+#: templates/catalogue/item_list.html:18 templates/stock/by_location.html:11
 msgid "Category"
 msgstr "Catégorie"
 
@@ -215,7 +220,7 @@ msgstr "Catégorie"
 msgid "Category saved."
 msgstr "Catégorie enregistrée."
 
-#: templates/base.html:69 templates/registration/password_change_form.html:2
+#: templates/base.html:82 templates/registration/password_change_form.html:2
 #: templates/registration/password_change_form.html:3
 msgid "Change password"
 msgstr "Changer le mot de passe"
@@ -244,6 +249,7 @@ msgstr "Solder cette commande ? Les quantités restantes ne seront pas reçues."
 msgid "Closed"
 msgstr "Soldée"
 
+#: analytics/views.py:251 analytics/views.py:259
 #: templates/catalogue/category_list.html:6
 #: templates/catalogue/item_list.html:18
 #: templates/purchasing/order_print.html:12
@@ -252,11 +258,11 @@ msgstr "Soldée"
 msgid "Code"
 msgstr "Code"
 
-#: templates/base.html:38
+#: templates/base.html:51
 msgid "Coming next"
 msgstr "Prochainement"
 
-#: core/models.py:47 templates/base.html:45 templates/core/settings.html:2
+#: core/models.py:47 templates/base.html:56 templates/core/settings.html:2
 #: templates/core/settings.html:3
 msgid "Company settings"
 msgstr "Paramètres société"
@@ -304,11 +310,11 @@ msgstr "Créé par"
 msgid "Currency"
 msgstr "Devise"
 
-#: stock/models.py:36
+#: stock/models.py:37
 msgid "Customer delivery"
 msgstr "Livraison client"
 
-#: stock/models.py:37
+#: stock/models.py:38
 msgid "Customer return"
 msgstr "Retour client"
 
@@ -316,7 +322,7 @@ msgstr "Retour client"
 msgid "Customs"
 msgstr "Douane"
 
-#: templates/base.html:18 templates/dashboard.html:2
+#: templates/base.html:23 templates/dashboard.html:2
 #: templates/dashboard.html:3
 msgid "Dashboard"
 msgstr "Tableau de bord"
@@ -358,7 +364,8 @@ msgstr "Destination (transfert)"
 msgid "Difference"
 msgstr "Écart"
 
-#: purchasing/models.py:141 purchasing/models.py:58 stock/models.py:83
+#: production/models.py:74 purchasing/models.py:141 purchasing/models.py:58
+#: stock/models.py:84
 msgid "Draft"
 msgstr "Brouillon"
 
@@ -395,7 +402,7 @@ msgstr "Modifier la commande"
 msgid "Email"
 msgstr "E-mail"
 
-#: config/settings.py:87
+#: config/settings.py:89
 msgid "English"
 msgstr "Anglais"
 
@@ -418,6 +425,7 @@ msgstr "Attendu"
 
 #: templates/catalogue/item_detail.html:29
 #: templates/catalogue/item_list.html:15
+#: templates/production/pole_stock.html:18
 #: templates/purchasing/order_list.html:10
 #: templates/purchasing/supplier_list.html:6
 #: templates/stock/movement_list.html:10
@@ -441,7 +449,7 @@ msgstr ""
 msgid "Freight"
 msgstr "Fret"
 
-#: config/settings.py:87
+#: config/settings.py:89
 msgid "French"
 msgstr "Français"
 
@@ -474,11 +482,11 @@ msgstr "Valeur marchandise en FCFA"
 msgid "In"
 msgstr "Entrée"
 
-#: templates/registration/login.html:12
+#: templates/registration/login.html:13
 msgid "Incorrect username or password."
 msgstr "Identifiant ou mot de passe incorrect."
 
-#: stock/models.py:39
+#: stock/models.py:40
 msgid "Inventory adjustment"
 msgstr "Ajustement d'inventaire"
 
@@ -490,7 +498,7 @@ msgstr "Inventaire"
 msgid "Inventory count sheet"
 msgstr "Fiche de comptage d'inventaire"
 
-#: templates/base.html:29 templates/stock/inventory_list.html:2
+#: templates/base.html:34 templates/stock/inventory_list.html:2
 #: templates/stock/inventory_list.html:3
 msgid "Inventory counts"
 msgstr "Inventaires"
@@ -515,7 +523,10 @@ msgstr "Date de facture"
 msgid "Issued by"
 msgstr "Émis par"
 
-#: purchasing/forms.py:36 stock/forms.py:32 templates/dashboard.html:31
+#: analytics/views.py:251 analytics/views.py:259 production/forms.py:25
+#: production/forms.py:43 purchasing/forms.py:36 stock/forms.py:32
+#: templates/analytics/dashboard.html:40 templates/dashboard.html:31
+#: templates/production/bom.html:17 templates/production/order_detail.html:33
 #: templates/purchasing/order_detail.html:24
 #: templates/purchasing/order_form.html:14
 #: templates/purchasing/receipt_detail.html:28
@@ -534,7 +545,7 @@ msgstr "Article %(code)s enregistré."
 msgid "Item, reference, lot, serial number"
 msgstr "Article, référence, lot, n° de série"
 
-#: templates/base.html:21 templates/catalogue/category_list.html:6
+#: templates/base.html:26 templates/catalogue/category_list.html:6
 #: templates/catalogue/item_list.html:2 templates/catalogue/item_list.html:3
 msgid "Items"
 msgstr "Articles"
@@ -588,6 +599,8 @@ msgstr "Lignes"
 
 #: stock/forms.py:33 stock/views.py:100
 #: templates/catalogue/item_detail.html:32
+#: templates/production/pole_detail.html:10
+#: templates/production/pole_stock.html:20
 #: templates/purchasing/receipt_detail.html:17
 #: templates/purchasing/receipt_list.html:6
 #: templates/stock/inventory_list.html:6 templates/stock/movement_list.html:12
@@ -598,16 +611,16 @@ msgstr "Emplacement"
 msgid "Location saved."
 msgstr "Emplacement enregistré."
 
-#: templates/base.html:30 templates/stock/location_list.html:2
+#: templates/base.html:35 templates/stock/location_list.html:2
 #: templates/stock/location_list.html:3
 msgid "Locations"
 msgstr "Emplacements"
 
-#: templates/registration/login.html:16
+#: templates/registration/login.html:17
 msgid "Log in"
 msgstr "Se connecter"
 
-#: templates/base.html:70
+#: templates/base.html:83
 msgid "Log out"
 msgstr "Se déconnecter"
 
@@ -644,11 +657,11 @@ msgstr "Mouvement"
 msgid "Movement recorded."
 msgstr "Mouvement enregistré."
 
-#: templates/base.html:27
+#: templates/base.html:32
 msgid "Movements"
 msgstr "Mouvements"
 
-#: templates/catalogue/item_list.html:18
+#: analytics/views.py:254 templates/catalogue/item_list.html:18
 #: templates/purchasing/supplier_list.html:7
 #: templates/stock/location_list.html:6
 msgid "Name"
@@ -691,7 +704,7 @@ msgstr "Nouvel emplacement"
 msgid "New model"
 msgstr "Nouveau modèle"
 
-#: templates/base.html:28 templates/stock/movement_list.html:4
+#: templates/base.html:33 templates/stock/movement_list.html:4
 msgid "New movement"
 msgstr "Nouveau mouvement"
 
@@ -806,6 +819,7 @@ msgstr "Rien de reçu pour le moment."
 msgid "Nothing under its minimum stock."
 msgstr "Aucun article sous son stock minimum."
 
+#: templates/production/order_list.html:10
 #: templates/purchasing/order_list.html:12
 #: templates/purchasing/receipt_list.html:6
 #: templates/stock/inventory_list.html:6
@@ -832,7 +846,7 @@ msgstr "Commandes en cours"
 msgid "Opening balance"
 msgstr "Solde initial"
 
-#: stock/models.py:42
+#: stock/models.py:43
 msgid "Opening stock"
 msgstr "Stock initial"
 
@@ -848,7 +862,9 @@ msgstr "Le stock initial nécessite un coût unitaire."
 msgid "Operator"
 msgstr "Opérateur"
 
-#: templates/dashboard.html:38 templates/purchasing/invoice_list.html:11
+#: templates/dashboard.html:38 templates/production/order_detail.html:98
+#: templates/production/pole_stock.html:20
+#: templates/purchasing/invoice_list.html:11
 #: templates/purchasing/receipt_detail.html:4
 #: templates/purchasing/receipt_list.html:6
 msgid "Order"
@@ -908,7 +924,7 @@ msgstr "Payé"
 msgid "Partly received"
 msgstr "Reçue partiellement"
 
-#: templates/registration/login.html:14
+#: templates/registration/login.html:15
 msgid "Password"
 msgstr "Mot de passe"
 
@@ -925,7 +941,7 @@ msgstr "Règlements"
 msgid "Phone"
 msgstr "Téléphone"
 
-#: templates/base.html:23 templates/catalogue/pole_model_list.html:2
+#: templates/base.html:28 templates/catalogue/pole_model_list.html:2
 #: templates/catalogue/pole_model_list.html:3
 msgid "Pole models"
 msgstr "Modèles de poteaux"
@@ -947,11 +963,11 @@ msgstr ""
 "pas été compté. À la validation par un administrateur, les écarts sont "
 "passés en ajustements d'inventaire."
 
-#: templates/base.html:39
+#: production/apps.py:8 templates/base.html:43
 msgid "Production"
 msgstr "Production"
 
-#: templates/registration/login.html:10
+#: templates/registration/login.html:11
 msgid "Production and stock management"
 msgstr "Gestion de production et de stock"
 
@@ -972,7 +988,7 @@ msgstr "Bon de commande"
 msgid "Purchase order %(n)s saved."
 msgstr "Bon de commande %(n)s enregistré."
 
-#: templates/base.html:33 templates/purchasing/order_list.html:2
+#: templates/base.html:38 templates/purchasing/order_list.html:2
 #: templates/purchasing/order_list.html:3
 #: templates/purchasing/supplier_detail.html:19
 msgid "Purchase orders"
@@ -997,7 +1013,7 @@ msgstr ""
 msgid "Purchases this month"
 msgstr "Achats du mois"
 
-#: templates/base.html:32
+#: templates/base.html:37
 msgid "Purchasing"
 msgstr "Achats"
 
@@ -1009,12 +1025,14 @@ msgstr "Qté"
 msgid "Quantities cannot be negative."
 msgstr "Les quantités ne peuvent pas être négatives."
 
-#: stock/forms.py:36 templates/purchasing/order_form.html:14
-#: templates/stock/by_location.html:11 templates/stock/movement_list.html:12
+#: analytics/views.py:251 analytics/views.py:259 production/forms.py:44
+#: stock/forms.py:36 templates/production/order_list.html:10
+#: templates/purchasing/order_form.html:14 templates/stock/by_location.html:11
+#: templates/stock/movement_list.html:12
 msgid "Quantity"
 msgstr "Quantité"
 
-#: stock/services.py:51 stock/services.py:82
+#: production/services.py:70 stock/services.py:51 stock/services.py:82
 msgid "Quantity must be greater than zero."
 msgstr "La quantité doit être supérieure à zéro."
 
@@ -1048,7 +1066,7 @@ msgstr ""
 msgid "Receipt validated: stock and average costs updated."
 msgstr "Réception validée : stock et CMUP mis à jour."
 
-#: templates/base.html:34 templates/purchasing/order_detail.html:30
+#: templates/base.html:39 templates/purchasing/order_detail.html:30
 msgid "Receipts"
 msgstr "Réceptions"
 
@@ -1094,12 +1112,13 @@ msgstr "Remarques"
 msgid "Return to supplier"
 msgstr "Retour fournisseur"
 
-#: templates/base.html:40
+#: templates/base.html:52
 msgid "Sales"
 msgstr "Ventes"
 
 #: templates/catalogue/item_form.html:18
-#: templates/catalogue/pole_designer.html:10 templates/core/settings.html:10
+#: templates/catalogue/pole_designer.html:11 templates/core/settings.html:10
+#: templates/production/bom.html:26
 #: templates/registration/password_change_form.html:8
 #: templates/simple_form.html:10
 msgid "Save"
@@ -1121,7 +1140,7 @@ msgstr "Enregistrer la commande"
 msgid "Scrap"
 msgstr "Rebut"
 
-#: stock/forms.py:26 stock/models.py:38
+#: stock/forms.py:26 stock/models.py:39
 msgid "Scrap / loss"
 msgstr "Rebut / perte"
 
@@ -1157,7 +1176,9 @@ msgstr "Signature et cachet"
 msgid "Source and destination locations must be different."
 msgstr "L'emplacement de départ et celui d'arrivée doivent être différents."
 
-#: templates/dashboard.html:38 templates/purchasing/order_list.html:12
+#: templates/dashboard.html:38 templates/production/order_detail.html:83
+#: templates/production/order_list.html:10
+#: templates/purchasing/order_list.html:12
 #: templates/purchasing/receipt_list.html:6
 #: templates/stock/inventory_list.html:6
 msgid "Status"
@@ -1167,12 +1188,12 @@ msgstr "Statut"
 msgid "Still expected"
 msgstr "Encore attendu"
 
-#: templates/base.html:25 templates/catalogue/item_list.html:18
-#: templates/dashboard.html:31
+#: templates/analytics/dashboard.html:40 templates/base.html:30
+#: templates/catalogue/item_list.html:18 templates/dashboard.html:31
 msgid "Stock"
 msgstr "Stock"
 
-#: templates/base.html:26 templates/stock/by_location.html:2
+#: templates/base.html:31 templates/stock/by_location.html:2
 #: templates/stock/by_location.html:3
 msgid "Stock by location"
 msgstr "Stock par emplacement"
@@ -1197,7 +1218,7 @@ msgstr "Valeur du stock par catégorie"
 msgid "Suggested order"
 msgstr "Commande suggérée"
 
-#: purchasing/views.py:39 templates/dashboard.html:38
+#: analytics/views.py:249 purchasing/views.py:39 templates/dashboard.html:38
 #: templates/purchasing/invoice_list.html:11
 #: templates/purchasing/order_list.html:12
 #: templates/purchasing/order_print.html:11
@@ -1218,7 +1239,7 @@ msgstr "Facture fournisseur"
 msgid "Supplier invoice saved."
 msgstr "Facture fournisseur enregistrée."
 
-#: templates/base.html:35 templates/purchasing/invoice_list.html:2
+#: templates/base.html:40 templates/purchasing/invoice_list.html:2
 #: templates/purchasing/invoice_list.html:3
 #: templates/purchasing/supplier_detail.html:22
 msgid "Supplier invoices"
@@ -1228,7 +1249,7 @@ msgstr "Factures fournisseurs"
 msgid "Supplier saved."
 msgstr "Fournisseur enregistré."
 
-#: templates/base.html:36 templates/purchasing/supplier_list.html:2
+#: templates/base.html:41 templates/purchasing/supplier_list.html:2
 #: templates/purchasing/supplier_list.html:3
 msgid "Suppliers"
 msgstr "Fournisseurs"
@@ -1290,6 +1311,8 @@ msgstr "Au"
 msgid "To reorder"
 msgstr "À réapprovisionner"
 
+#: templates/production/bom.html:37 templates/production/order_detail.html:100
+#: templates/production/pole_detail.html:18
 #: templates/purchasing/order_detail.html:26
 #: templates/purchasing/order_print.html:15
 msgid "Total"
@@ -1321,11 +1344,11 @@ msgstr "Valeur totale (FCFA)"
 msgid "Transfer between locations"
 msgstr "Transfert entre emplacements"
 
-#: stock/models.py:41
+#: stock/models.py:42
 msgid "Transfer in"
 msgstr "Transfert entrant"
 
-#: stock/models.py:40
+#: stock/models.py:41
 msgid "Transfer out"
 msgstr "Transfert sortant"
 
@@ -1342,6 +1365,7 @@ msgstr "Type"
 msgid "Under minimum stock"
 msgstr "Sous le stock minimum"
 
+#: analytics/views.py:251 analytics/views.py:259
 #: templates/catalogue/item_list.html:18
 #: templates/purchasing/order_print.html:12
 #: templates/stock/by_location.html:11 templates/stock/inventory_detail.html:9
@@ -1381,11 +1405,11 @@ msgstr "Mis à jour automatiquement à chaque réception."
 msgid "User"
 msgstr "Utilisateur"
 
-#: templates/registration/login.html:13
+#: templates/registration/login.html:14
 msgid "Username"
 msgstr "Identifiant"
 
-#: templates/base.html:46
+#: templates/base.html:57
 msgid "Users"
 msgstr "Utilisateurs"
 
@@ -1411,12 +1435,15 @@ msgstr ""
 "Valider cette réception ? Le stock sera mis à jour et la réception "
 "verrouillée."
 
-#: purchasing/models.py:141 stock/models.py:83
+#: purchasing/models.py:141 stock/models.py:84
 msgid "Validated"
 msgstr "Validé"
 
-#: templates/catalogue/item_list.html:18 templates/stock/by_location.html:11
-#: templates/stock/inventory_detail.html:9
+#: analytics/views.py:204 analytics/views.py:247 analytics/views.py:249
+#: analytics/views.py:251 analytics/views.py:259
+#: templates/analytics/dashboard.html:40 templates/catalogue/item_list.html:18
+#: templates/production/order_detail.html:33
+#: templates/stock/by_location.html:11 templates/stock/inventory_detail.html:9
 #: templates/stock/movement_list.html:12
 msgid "Value"
 msgstr "Valeur"
@@ -1434,7 +1461,7 @@ msgstr "adresse"
 msgid "allow negative stock"
 msgstr "autoriser le stock négatif"
 
-#: purchasing/models.py:203 purchasing/models.py:236
+#: production/models.py:168 purchasing/models.py:203 purchasing/models.py:236
 msgid "amount (FCFA)"
 msgstr "montant (FCFA)"
 
@@ -1471,11 +1498,11 @@ msgstr "paramètres société"
 msgid "contact person"
 msgstr "interlocuteur"
 
-#: stock/models.py:86
+#: stock/models.py:87
 msgid "count date"
 msgstr "date d'inventaire"
 
-#: stock/models.py:105
+#: stock/models.py:106
 msgid "counted quantity"
 msgstr "quantité comptée"
 
@@ -1491,7 +1518,7 @@ msgstr "devise"
 msgid "customs duties (FCFA)"
 msgstr "droits de douane (FCFA)"
 
-#: stock/models.py:52
+#: stock/models.py:53
 msgid "date"
 msgstr "date"
 
@@ -1535,23 +1562,23 @@ msgstr "bons de réception"
 msgid "height (m)"
 msgstr "hauteur (m)"
 
-#: catalogue/models.py:160
+#: catalogue/models.py:187
 msgid "hours: assembly"
 msgstr "heures : assemblage"
 
-#: catalogue/models.py:157
+#: catalogue/models.py:184
 msgid "hours: cutting"
 msgstr "heures : découpe"
 
-#: catalogue/models.py:159
+#: catalogue/models.py:186
 msgid "hours: galvanising / painting"
 msgstr "heures : galvanisation / peinture"
 
-#: catalogue/models.py:161
+#: catalogue/models.py:188
 msgid "hours: testing"
 msgstr "heures : essais"
 
-#: catalogue/models.py:158
+#: catalogue/models.py:185
 msgid "hours: welding"
 msgstr "heures : soudure"
 
@@ -1560,11 +1587,11 @@ msgstr "heures : soudure"
 msgid "inactive"
 msgstr "inactif"
 
-#: stock/models.py:93
+#: stock/models.py:94
 msgid "inventory count"
 msgstr "inventaire"
 
-#: stock/models.py:94
+#: stock/models.py:95
 msgid "inventory counts"
 msgstr "inventaires"
 
@@ -1576,8 +1603,9 @@ msgstr "facture"
 msgid "invoice date"
 msgstr "date de facture"
 
-#: catalogue/models.py:184 catalogue/models.py:61 purchasing/models.py:114
-#: purchasing/models.py:186 stock/models.py:103 stock/models.py:54
+#: catalogue/models.py:211 catalogue/models.py:61 production/models.py:128
+#: purchasing/models.py:114 purchasing/models.py:186 stock/models.py:104
+#: stock/models.py:55
 msgid "item"
 msgstr "article"
 
@@ -1605,8 +1633,8 @@ msgstr "délai de livraison (jours)"
 msgid "litre"
 msgstr "litre"
 
-#: purchasing/models.py:146 stock/models.py:23 stock/models.py:55
-#: stock/models.py:87
+#: production/models.py:185 purchasing/models.py:146 stock/models.py:23
+#: stock/models.py:56 stock/models.py:88
 msgid "location"
 msgstr "emplacement"
 
@@ -1618,7 +1646,7 @@ msgstr "emplacements"
 msgid "logo"
 msgstr "logo"
 
-#: purchasing/models.py:189 stock/models.py:60
+#: purchasing/models.py:189 stock/models.py:61
 msgid "lot"
 msgstr "lot"
 
@@ -1650,16 +1678,18 @@ msgstr "nom (anglais)"
 msgid "name (French)"
 msgstr "nom (français)"
 
-#: catalogue/models.py:229 stock/models.py:62 stock/models.py:89
+#: catalogue/models.py:256 production/models.py:188 stock/models.py:63
+#: stock/models.py:90
 msgid "note"
 msgstr "note"
 
-#: catalogue/models.py:111 catalogue/models.py:58 purchasing/models.py:154
-#: purchasing/models.py:204 purchasing/models.py:71
+#: catalogue/models.py:111 catalogue/models.py:58 production/models.py:87
+#: purchasing/models.py:154 purchasing/models.py:204 purchasing/models.py:71
 msgid "notes"
 msgstr "notes"
 
-#: purchasing/models.py:143 purchasing/models.py:62 stock/models.py:85
+#: production/models.py:78 purchasing/models.py:143 purchasing/models.py:62
+#: stock/models.py:86
 msgid "number"
 msgstr "numéro"
 
@@ -1703,7 +1733,8 @@ msgstr "téléphone"
 msgid "piece"
 msgstr "pièce"
 
-#: catalogue/models.py:114 catalogue/models.py:154
+#: catalogue/models.py:114 catalogue/models.py:181 production/models.py:181
+#: production/models.py:79
 msgid "pole model"
 msgstr "modèle de poteau"
 
@@ -1719,7 +1750,7 @@ msgstr "bon de commande"
 msgid "purchase orders"
 msgstr "bons de commande"
 
-#: catalogue/models.py:185 purchasing/models.py:115 stock/models.py:56
+#: catalogue/models.py:212 purchasing/models.py:115 stock/models.py:57
 msgid "quantity"
 msgstr "quantité"
 
@@ -1727,7 +1758,7 @@ msgstr "quantité"
 msgid "quantity received"
 msgstr "quantité reçue"
 
-#: stock/models.py:106
+#: stock/models.py:107
 msgid "reason for difference"
 msgstr "motif de l'écart"
 
@@ -1747,11 +1778,11 @@ msgstr "lignes de réception"
 msgid "receipt not yet validated"
 msgstr "réception non validée"
 
-#: stock/models.py:64
+#: stock/models.py:65
 msgid "recorded at"
 msgstr "enregistré le"
 
-#: purchasing/models.py:238 stock/models.py:59
+#: purchasing/models.py:238 stock/models.py:60
 msgid "reference"
 msgstr "référence"
 
@@ -1763,7 +1794,7 @@ msgstr "quantité de réapprovisionnement"
 msgid "role"
 msgstr "rôle"
 
-#: stock/models.py:61
+#: production/models.py:180 stock/models.py:62
 msgid "serial number"
 msgstr "numéro de série"
 
@@ -1775,15 +1806,16 @@ msgstr "suivi par numéro de série"
 msgid "set"
 msgstr "lot / kit"
 
-#: purchasing/models.py:153 purchasing/models.py:70 stock/models.py:88
+#: production/models.py:186 production/models.py:86 purchasing/models.py:153
+#: purchasing/models.py:70 stock/models.py:89
 msgid "status"
 msgstr "statut"
 
-#: stock/models.py:67
+#: stock/models.py:68
 msgid "stock movement"
 msgstr "mouvement de stock"
 
-#: stock/models.py:68
+#: stock/models.py:69
 msgid "stock movements"
 msgstr "mouvements de stock"
 
@@ -1819,7 +1851,7 @@ msgstr "règlements fournisseurs"
 msgid "suppliers"
 msgstr "fournisseurs"
 
-#: stock/models.py:104
+#: stock/models.py:105
 msgid "system quantity"
 msgstr "quantité système"
 
@@ -1839,7 +1871,7 @@ msgstr "RCCM"
 msgid "transit / handling (FCFA)"
 msgstr "transit / manutention (FCFA)"
 
-#: stock/models.py:19 stock/models.py:53
+#: stock/models.py:19 stock/models.py:54
 msgid "type"
 msgstr "type"
 
@@ -1847,7 +1879,7 @@ msgstr "type"
 msgid "unit"
 msgstr "unité"
 
-#: stock/models.py:57
+#: stock/models.py:58
 msgid "unit cost"
 msgstr "coût unitaire"
 
@@ -1859,7 +1891,7 @@ msgstr "prix unitaire"
 msgid "unit price (order currency)"
 msgstr "prix unitaire (devise de la commande)"
 
-#: stock/models.py:63
+#: stock/models.py:64
 msgid "user"
 msgstr "utilisateur"
 
@@ -1871,11 +1903,11 @@ msgstr "profil utilisateur"
 msgid "user profiles"
 msgstr "profils utilisateurs"
 
-#: catalogue/models.py:156
+#: catalogue/models.py:183
 msgid "valid from"
 msgstr "valable à partir du"
 
-#: catalogue/models.py:155
+#: catalogue/models.py:182
 msgid "version"
 msgstr "version"
 
@@ -1908,11 +1940,11 @@ msgstr[1] "%(n)s sections"
 msgid "0, 1 or 2 brackets."
 msgstr "0, 1 ou 2 crosses."
 
-#: templates/catalogue/pole_designer.html:52
+#: templates/catalogue/pole_designer.html:53
 msgid "1 paint"
 msgstr "1 peinture"
 
-#: templates/catalogue/pole_designer.html:53
+#: templates/catalogue/pole_designer.html:54
 msgid "2 paints"
 msgstr "2 peintures"
 
@@ -1933,6 +1965,7 @@ msgid "Add at least one tube section."
 msgstr "Ajoutez au moins un tube."
 
 #: templates/catalogue/pole_designer.html:7
+#: templates/production/pole_stock.html:16
 msgid "All models"
 msgstr "Tous les modèles"
 
@@ -1940,7 +1973,7 @@ msgstr "Tous les modèles"
 msgid "Any colour"
 msgstr "N'importe quelle couleur"
 
-#: templates/catalogue/pole_designer.html:59
+#: templates/catalogue/pole_designer.html:60
 msgid ""
 "Any colour can be chosen with the colour picker. RAL swatches are "
 "approximate on screen: always check against the paint supplier's chart."
@@ -1949,11 +1982,11 @@ msgstr ""
 "pastilles RAL sont approximatives à l'écran : vérifiez toujours avec le "
 "nuancier du fournisseur de peinture."
 
-#: catalogue/models.py:212
+#: catalogue/models.py:239
 msgid "Bolted flange"
 msgstr "Bride boulonnée"
 
-#: templates/catalogue/pole_designer.html:44
+#: templates/catalogue/pole_designer.html:45
 msgid ""
 "Choose a tube from stock to fill its dimensions automatically (tubes need "
 "their dimensions in the item sheet). For an imported pole modified locally, "
@@ -1974,7 +2007,7 @@ msgstr "Nom de la couleur"
 msgid "Conical"
 msgstr "Conique"
 
-#: catalogue/models.py:204 templates/catalogue/pole_designer.html:30
+#: catalogue/models.py:231 templates/catalogue/pole_designer.html:31
 msgid "Conical tube"
 msgstr "Tube conique"
 
@@ -1983,7 +2016,7 @@ msgstr "Tube conique"
 msgid "Copy %(code)s created: change its sections and save."
 msgstr "Copie %(code)s créée : modifiez ses sections puis enregistrez."
 
-#: templates/catalogue/pole_designer.html:9
+#: templates/catalogue/pole_designer.html:10
 msgid "Copy as new model"
 msgstr "Copier en nouveau modèle"
 
@@ -2007,16 +2040,19 @@ msgstr ""
 msgid "Finish"
 msgstr "Aspect"
 
-#: templates/catalogue/pole_designer.html:51
+#: templates/catalogue/pole_designer.html:52
 #: templates/catalogue/pole_model_list.html:22
 msgid "Galvanised"
 msgstr "Galvanisé"
 
-#: catalogue/views.py:102
+#: catalogue/views.py:102 templates/production/bom.html:42
+#: templates/production/order_detail.html:104
+#: templates/production/order_detail.html:113
+#: templates/production/pole_detail.html:17
 msgid "Galvanised, no paint"
 msgstr "Galvanisé, sans peinture"
 
-#: templates/catalogue/pole_designer.html:18
+#: templates/catalogue/pole_designer.html:19
 msgid "General"
 msgstr "Général"
 
@@ -2028,11 +2064,11 @@ msgstr "Brillant"
 msgid "Imported conical pole"
 msgstr "Poteau conique importé"
 
-#: templates/catalogue/pole_designer.html:34
+#: templates/catalogue/pole_designer.html:35
 msgid "Imported conical pole, one piece (8 m)"
 msgstr "Poteau conique importé, une pièce (8 m)"
 
-#: templates/catalogue/pole_designer.html:35
+#: templates/catalogue/pole_designer.html:36
 msgid "Imported conical pole, two slip-fit pieces (10 m)"
 msgstr "Poteau conique importé, deux pièces emboîtées (10 m)"
 
@@ -2040,15 +2076,15 @@ msgstr "Poteau conique importé, deux pièces emboîtées (10 m)"
 msgid "Imported pole with local modifications"
 msgstr "Poteau importé modifié localement"
 
-#: templates/catalogue/pole_designer.html:40
+#: templates/catalogue/pole_designer.html:41
 msgid "Joint with section below"
 msgstr "Liaison avec la section du dessous"
 
-#: templates/catalogue/pole_designer.html:40
+#: templates/catalogue/pole_designer.html:41
 msgid "Length (mm)"
 msgstr "Longueur (mm)"
 
-#: templates/catalogue/pole_designer.html:33
+#: templates/catalogue/pole_designer.html:34
 msgid "Local pole: 3 welded tubes (10 m)"
 msgstr "Poteau local : 3 tubes assemblés (10 m)"
 
@@ -2073,7 +2109,7 @@ msgstr "Monter"
 msgid "New pole model"
 msgstr "Nouveau modèle de poteau"
 
-#: templates/catalogue/pole_designer.html:43
+#: templates/catalogue/pole_designer.html:44
 msgid ""
 "No section yet: add a straight or conical tube, or start from an example."
 msgstr ""
@@ -2091,7 +2127,10 @@ msgstr "Sur platine"
 msgid "Only for conical tubes. Leave empty for a straight tube."
 msgstr "Uniquement pour les tubes coniques. Laisser vide pour un tube droit."
 
-#: catalogue/views.py:101 templates/catalogue/pole_designer.html:49
+#: analytics/views.py:201 analytics/views.py:241 catalogue/views.py:101
+#: production/views.py:176 templates/catalogue/pole_designer.html:50
+#: templates/production/order_detail.html:102
+#: templates/production/order_detail.html:110
 msgid "Paint"
 msgstr "Peinture"
 
@@ -2105,7 +2144,7 @@ msgstr "Peinture %(n)s — rendement"
 msgid "Paint %(n)s: choose a colour."
 msgstr "Peinture %(n)s : choisissez une couleur."
 
-#: templates/catalogue/pole_designer.html:40
+#: templates/catalogue/pole_designer.html:41
 msgid "Paint / note"
 msgstr "Peinture / note"
 
@@ -2134,7 +2173,7 @@ msgstr "Modèle de poteau %(code)s enregistré."
 msgid "Print drawing"
 msgstr "Imprimer le dessin"
 
-#: catalogue/models.py:266 catalogue/views.py:103
+#: catalogue/models.py:293 catalogue/views.py:103
 msgid "RAL code"
 msgstr "Code RAL"
 
@@ -2142,7 +2181,7 @@ msgstr "Code RAL"
 msgid "Real proportions"
 msgstr "Proportions réelles"
 
-#: templates/catalogue/pole_designer.html:68
+#: templates/catalogue/pole_designer.html:69
 msgid "Real proportions (diameters not exaggerated)"
 msgstr "Proportions réelles (diamètres non exagérés)"
 
@@ -2171,23 +2210,23 @@ msgstr "Satiné"
 msgid "Section %(n)s — %(f)s"
 msgstr "Section %(n)s — %(f)s"
 
-#: templates/catalogue/pole_designer.html:72
+#: templates/catalogue/pole_designer.html:73
 msgid "Sections"
 msgstr "Sections"
 
-#: catalogue/models.py:211
+#: catalogue/models.py:238
 msgid "Sleeve / reducer"
 msgstr "Manchon / réduction"
 
-#: catalogue/models.py:212
+#: catalogue/models.py:239
 msgid "Slip-fit (overlap)"
 msgstr "Emboîtement (recouvrement)"
 
-#: templates/catalogue/pole_designer.html:31
+#: templates/catalogue/pole_designer.html:32
 msgid "Start from an example"
 msgstr "Partir d'un exemple"
 
-#: templates/catalogue/pole_designer.html:73
+#: templates/catalogue/pole_designer.html:74
 msgid "Steel weight (estimate)"
 msgstr "Poids acier (estimation)"
 
@@ -2195,11 +2234,11 @@ msgstr "Poids acier (estimation)"
 msgid "Straight"
 msgstr "Droit"
 
-#: catalogue/models.py:204 templates/catalogue/pole_designer.html:29
+#: catalogue/models.py:231 templates/catalogue/pole_designer.html:30
 msgid "Straight tube"
 msgstr "Tube droit"
 
-#: templates/catalogue/pole_designer.html:74
+#: templates/catalogue/pole_designer.html:75
 msgid "Surface to paint"
 msgstr "Surface à peindre"
 
@@ -2212,11 +2251,11 @@ msgid "The drawing data could not be read. Reload the page and try again."
 msgstr ""
 "Les données du dessin sont illisibles. Rechargez la page et réessayez."
 
-#: templates/catalogue/pole_designer.html:71
+#: templates/catalogue/pole_designer.html:72
 msgid "Total height"
 msgstr "Hauteur totale"
 
-#: templates/catalogue/pole_designer.html:40
+#: templates/catalogue/pole_designer.html:41
 msgid "Tube"
 msgstr "Tube"
 
@@ -2228,11 +2267,11 @@ msgstr "Dimensions du tube (uniquement pour les tubes des modèles de poteaux)"
 msgid "Tube not from stock"
 msgstr "Tube hors stock"
 
-#: templates/catalogue/pole_designer.html:27
+#: templates/catalogue/pole_designer.html:28
 msgid "Tube sections"
 msgstr "Sections de tube"
 
-#: templates/catalogue/pole_designer.html:58
+#: templates/catalogue/pole_designer.html:59
 msgid ""
 "Two paints can be the same colour (two coats) or different. For each "
 "section, choose in the table: “Paint 1 + paint 2” (paint 2 applied over "
@@ -2245,11 +2284,11 @@ msgstr ""
 " « Peinture 1 seulement » ou « Peinture 2 seulement » pour un poteau "
 "bicolore."
 
-#: templates/catalogue/pole_designer.html:40
+#: templates/catalogue/pole_designer.html:41
 msgid "Wall (mm)"
 msgstr "Épaisseur (mm)"
 
-#: templates/catalogue/pole_designer.html:76
+#: templates/catalogue/pole_designer.html:77
 msgid ""
 "Weight: steel 7.85 kg/dm³, tubes only. Paint: outer surface ÷ coverage, per "
 "coat, without loss."
@@ -2257,7 +2296,7 @@ msgstr ""
 "Poids : acier 7,85 kg/dm³, tubes seuls. Peinture : surface extérieure ÷ "
 "rendement, par couche, sans perte."
 
-#: catalogue/models.py:211
+#: catalogue/models.py:238
 msgid "Welded"
 msgstr "Soudé"
 
@@ -2269,7 +2308,7 @@ msgstr "côté de la platine (mm)"
 msgid "bottom diameter"
 msgstr "diamètre bas"
 
-#: catalogue/models.py:221
+#: catalogue/models.py:248
 msgid "bottom diameter (mm)"
 msgstr "diamètre bas (mm)"
 
@@ -2281,15 +2320,15 @@ msgstr "crosse"
 msgid "bracket length (mm)"
 msgstr "longueur de crosse (mm)"
 
-#: catalogue/models.py:263
+#: catalogue/models.py:290 production/models.py:153 production/models.py:207
 msgid "coat"
 msgstr "couche"
 
-#: catalogue/models.py:264
+#: catalogue/models.py:291 production/models.py:154 production/models.py:208
 msgid "colour"
 msgstr "couleur"
 
-#: catalogue/models.py:265
+#: catalogue/models.py:292 production/models.py:155 production/models.py:209
 msgid "colour name"
 msgstr "nom de la couleur"
 
@@ -2297,15 +2336,15 @@ msgstr "nom de la couleur"
 msgid "construction"
 msgstr "fabrication"
 
-#: catalogue/models.py:270
+#: catalogue/models.py:297
 msgid "coverage (m² per litre)"
 msgstr "rendement (m² par litre)"
 
-#: catalogue/models.py:267
+#: catalogue/models.py:294
 msgid "finish"
 msgstr "aspect"
 
-#: catalogue/models.py:224
+#: catalogue/models.py:251
 msgid "joint with the section below"
 msgstr "liaison avec la section du dessous"
 
@@ -2313,7 +2352,7 @@ msgstr "liaison avec la section du dessous"
 msgid "length"
 msgstr "longueur"
 
-#: catalogue/models.py:220
+#: catalogue/models.py:247
 msgid "length (mm)"
 msgstr "longueur (mm)"
 
@@ -2329,35 +2368,35 @@ msgstr "seulement"
 msgid "overlap"
 msgstr "recouvrement"
 
-#: catalogue/models.py:225
+#: catalogue/models.py:252
 msgid "overlap with the section below (mm)"
 msgstr "recouvrement avec la section du dessous (mm)"
 
-#: catalogue/models.py:273
+#: catalogue/models.py:300
 msgid "paint coat"
 msgstr "couche de peinture"
 
-#: catalogue/models.py:274
+#: catalogue/models.py:301
 msgid "paint coats"
 msgstr "couches de peinture"
 
-#: catalogue/models.py:268
+#: catalogue/models.py:295 production/models.py:156
 msgid "paint from stock"
 msgstr "peinture du stock"
 
-#: catalogue/models.py:232
+#: catalogue/models.py:259
 msgid "pole section"
 msgstr "section de poteau"
 
-#: catalogue/models.py:233
+#: catalogue/models.py:260
 msgid "pole sections"
 msgstr "sections de poteau"
 
-#: catalogue/models.py:216
+#: catalogue/models.py:243
 msgid "position"
 msgstr "position"
 
-#: catalogue/models.py:217
+#: catalogue/models.py:244
 msgid "shape"
 msgstr "forme"
 
@@ -2373,7 +2412,7 @@ msgstr "épaisseur"
 msgid "top diameter"
 msgstr "diamètre haut"
 
-#: catalogue/models.py:222
+#: catalogue/models.py:249
 msgid "top diameter (mm)"
 msgstr "diamètre haut (mm)"
 
@@ -2385,7 +2424,7 @@ msgstr "diamètre du tube, bas (mm)"
 msgid "tube diameter, top (mm)"
 msgstr "diamètre du tube, haut (mm)"
 
-#: catalogue/models.py:218
+#: catalogue/models.py:245
 msgid "tube from stock"
 msgstr "tube du stock"
 
@@ -2393,35 +2432,1045 @@ msgstr "tube du stock"
 msgid "tube length (mm)"
 msgstr "longueur du tube (mm)"
 
-#: catalogue/models.py:227
+#: catalogue/models.py:254
 msgid "visible paint"
 msgstr "peinture visible"
 
-#: catalogue/models.py:223 catalogue/models.py:54
+#: catalogue/models.py:250 catalogue/models.py:54
 msgid "wall thickness (mm)"
 msgstr "épaisseur de paroi (mm)"
 
-#: templates/catalogue/pole_designer.html:40
+#: templates/catalogue/pole_designer.html:41
 msgid "Ø bottom (mm)"
 msgstr "Ø bas (mm)"
 
-#: templates/catalogue/pole_designer.html:40
+#: templates/catalogue/pole_designer.html:41
 msgid "Ø top (mm)"
 msgstr "Ø haut (mm)"
 
-#: catalogue/models.py:227
+#: catalogue/models.py:254
 msgid "0 = paint 1 + paint 2, 1 = paint 1 only, 2 = paint 2 only"
 msgstr ""
 "0 = peinture 1 + peinture 2, 1 = peinture 1 seule, 2 = peinture 2 seule"
+
+#: templates/production/order_detail.html:83
+#: templates/production/order_detail.html:98
+#: templates/production/pole_detail.html:15
+#: templates/production/pole_stock.html:20
+msgid "Cost"
+msgstr "Coût"
+
+#: templates/analytics/dashboard.html:29
+#: templates/production/order_list.html:10
+msgid "Actual / pole"
+msgstr "Réel / poteau"
+
+#: templates/production/pole_detail.html:11
+msgid "Actual cost"
+msgstr "Coût réel"
+
+#: analytics/views.py:202 analytics/views.py:242 analytics/views.py:254
+#: templates/production/order_detail.html:94
+msgid "Actual cost per pole"
+msgstr "Coût réel par poteau"
+
+#: templates/production/order_detail.html:74
+msgid "Actual labour hours (whole order)"
+msgstr "Heures de main-d'œuvre réelles (tout l'OF)"
+
+#: templates/production/order_detail.html:54
+msgid "Add"
+msgstr "Ajouter"
+
+#: production/views.py:79
+msgid "Add at least one component."
+msgstr "Ajoutez au moins un composant."
+
+#: templates/production/bom.html:15
+msgid "Add tubes from the drawing"
+msgstr "Ajouter les tubes du dessin"
+
+#: production/views.py:211
+msgid "Additional material issued."
+msgstr "Matière supplémentaire sortie."
+
+#: production/services.py:250
+msgid ""
+"An order that has started cannot be cancelled: return the materials, then "
+"complete it."
+msgstr ""
+"Un OF démarré ne peut pas être annulé : retournez les matières, puis "
+"clôturez-le."
+
+#: production/models.py:19
+msgid "Assembly"
+msgstr "Assemblage"
+
+#: templates/analytics/dashboard.html:13
+msgid "Average cost per pole"
+msgstr "Coût moyen par poteau"
+
+#: templates/production/order_detail.html:4
+#, python-format
+msgid "BOM v%(v)s"
+msgstr "Nomenclature v%(v)s"
+
+#: templates/catalogue/pole_designer.html:9 templates/production/bom.html:2
+#: templates/production/bom.html:3
+msgid "Bill of materials"
+msgstr "Nomenclature"
+
+#: production/views.py:103
+msgid "Bill of materials saved."
+msgstr "Nomenclature enregistrée."
+
+#: templates/production/order_detail.html:10
+msgid "Cancel this production order?"
+msgstr "Annuler cet ordre de fabrication ?"
+
+#: templates/production/bom.html:48
+msgid "Change hourly rates and overhead"
+msgstr "Modifier les taux horaires et les frais généraux"
+
+#: templates/production/bom.html:41 templates/production/order_detail.html:113
+#: templates/production/order_detail.html:69
+#: templates/production/pole_detail.html:15
+msgid "Coat"
+msgstr "Couche"
+
+#: templates/production/pole_detail.html:15
+msgid "Colour"
+msgstr "Couleur"
+
+#: templates/production/order_detail.html:76
+msgid "Complete production"
+msgstr "Clôturer la production"
+
+#: templates/production/order_detail.html:76
+msgid ""
+"Complete this production? Paint will be taken out of stock and finished "
+"poles created. This cannot be undone."
+msgstr ""
+"Clôturer cette production ? La peinture sera sortie du stock et les poteaux "
+"finis créés. Action irréversible."
+
+#: production/models.py:75
+msgid "Completed"
+msgstr "Terminé"
+
+#: templates/production/order_list.html:10
+msgid "Completed on"
+msgstr "Terminé le"
+
+#: templates/production/bom.html:14
+msgid "Components per pole"
+msgstr "Composants par poteau"
+
+#: analytics/views.py:247
+msgid "Consumption by category"
+msgstr "Consommation par catégorie"
+
+#: analytics/views.py:253 templates/analytics/dashboard.html:28
+msgid "Cost per pole model"
+msgstr "Coût par modèle de poteau"
+
+#: templates/analytics/dashboard.html:21
+msgid "Cost per pole: actual and standard"
+msgstr "Coût par poteau : réel et standard"
+
+#: production/views.py:45 templates/base.html:46
+msgid "Cost settings"
+msgstr "Paramètres de coûts"
+
+#: production/views.py:42
+msgid "Cost settings saved."
+msgstr "Paramètres de coûts enregistrés."
+
+#: templates/production/order_form.html:14
+msgid "Create order"
+msgstr "Créer l'OF"
+
+#: production/models.py:16
+msgid "Cutting"
+msgstr "Découpe"
+
+#: production/models.py:178
+msgid "Delivered"
+msgstr "Livré"
+
+#: templates/production/bom.html:6
+msgid "Drawing"
+msgstr "Dessin"
+
+#: templates/production/pole_stock.html:4
+msgid ""
+"Each pole is tracked by serial number, with its actual cost and the paint "
+"used on it."
+msgstr ""
+"Chaque poteau est suivi par son numéro de série, avec son coût réel et la "
+"peinture utilisée."
+
+#: templates/production/order_detail.html:65
+msgid "End date"
+msgstr "Date de fin"
+
+#: templates/production/order_detail.html:60
+msgid "End of production"
+msgstr "Fin de production"
+
+#: production/services.py:188
+msgid "Enter the number of poles produced."
+msgstr "Saisissez le nombre de poteaux produits."
+
+#: templates/analytics/dashboard.html:42
+msgid "Every item in stock has moved in the last 90 days."
+msgstr "Tous les articles en stock ont bougé dans les 90 derniers jours."
+
+#: production/views.py:222
+msgid "Extra cost added."
+msgstr "Frais ajouté."
+
+#: analytics/views.py:202 analytics/views.py:242 production/views.py:179
+#: templates/production/order_detail.html:52
+msgid "Extra costs"
+msgstr "Frais directs"
+
+#: templates/production/pole_detail.html:12
+msgid "Failed"
+msgstr "Non conforme"
+
+#: templates/production/order_detail.html:64
+msgid "Failed quality check"
+msgstr "Non conformes au contrôle"
+
+#: templates/base.html:45 templates/production/order_detail.html:82
+#: templates/production/pole_stock.html:2
+#: templates/production/pole_stock.html:3
+msgid "Finished poles"
+msgstr "Poteaux finis"
+
+#: analytics/views.py:203 analytics/views.py:243
+msgid "Finished poles in stock"
+msgstr "Poteaux finis en stock"
+
+#: production/models.py:36
+msgid "Fixed amount per pole"
+msgstr "Montant fixe par poteau"
+
+#: templates/production/order_detail.html:72
+msgid "Galvanised model: no paint."
+msgstr "Modèle galvanisé : pas de peinture."
+
+#: production/models.py:18
+msgid "Galvanising / painting"
+msgstr "Galvanisation / peinture"
+
+#: analytics/views.py:204
+msgid "Hide the data"
+msgstr "Masquer les données"
+
+#: templates/production/bom.html:27
+msgid ""
+"If production orders already use this BOM, saving creates a new version."
+msgstr ""
+"Si des OF utilisent déjà cette nomenclature, l'enregistrement crée une "
+"nouvelle version."
+
+#: production/models.py:74
+msgid "In progress"
+msgstr "En cours"
+
+#: production/models.py:178
+msgid "In stock"
+msgstr "En stock"
+
+#: templates/production/order_detail.html:50
+msgid "Issue"
+msgstr "Sortir"
+
+#: templates/production/order_detail.html:49
+msgid "Issue more material"
+msgstr "Sortir des matières supplémentaires"
+
+#: templates/production/order_detail.html:33
+msgid "Issued"
+msgstr "Sorti"
+
+#: analytics/views.py:201 analytics/views.py:242 production/views.py:177
+#: templates/production/bom.html:35 templates/production/bom.html:44
+#: templates/production/order_detail.html:105
+#: templates/production/order_detail.html:110
+msgid "Labour"
+msgstr "Main-d'œuvre"
+
+#: analytics/views.py:259 templates/analytics/dashboard.html:40
+msgid "Last issue"
+msgstr "Dernière sortie"
+
+#: templates/production/pole_detail.html:15
+msgid "Litres"
+msgstr "Litres"
+
+#: templates/analytics/dashboard.html:23
+msgid "Material consumption by category"
+msgstr "Consommation de matières par catégorie"
+
+#: production/views.py:215
+msgid "Material returned to stock."
+msgstr "Matière retournée en stock."
+
+#: analytics/views.py:201 analytics/views.py:241 production/views.py:175
+#: templates/production/order_detail.html:110
+#: templates/production/order_detail.html:32
+msgid "Materials"
+msgstr "Matières"
+
+#: templates/production/bom.html:33
+msgid "Materials (current CMUP)"
+msgstr "Matières (CMUP actuel)"
+
+#: production/services.py:155
+msgid "Materials can only be added to an order in progress."
+msgstr "On ne peut ajouter des matières qu'à un OF en cours."
+
+#: production/services.py:165
+msgid "Materials can only be returned while the order is in progress."
+msgstr ""
+"Les matières ne peuvent être retournées que pendant que l'OF est en cours."
+
+#: analytics/views.py:203 analytics/views.py:243
+msgid "Materials in stock"
+msgstr "Matières en stock"
+
+#: templates/production/order_form.html:6
+msgid ""
+"Materials, labour hours and paint are planned automatically from the bill of"
+" materials and the drawing of the chosen model."
+msgstr ""
+"Les matières, les heures et la peinture sont planifiées automatiquement à "
+"partir de la nomenclature et du dessin du modèle choisi."
+
+#: templates/production/order_detail.html:22
+msgid "Missing in stock"
+msgstr "Manquant en stock"
+
+#: analytics/views.py:254 templates/analytics/dashboard.html:29
+#: templates/production/pole_stock.html:20
+msgid "Model"
+msgstr "Modèle"
+
+#: analytics/views.py:204 analytics/views.py:241
+msgid "Month"
+msgstr "Mois"
+
+#: analytics/views.py:240
+msgid "Monthly"
+msgstr "Mensuel"
+
+#: analytics/views.py:251 templates/analytics/dashboard.html:34
+msgid "Most used items"
+msgstr "Articles les plus consommés"
+
+#: production/views.py:98
+#, python-format
+msgid "New BOM version v%(v)s created: past production orders keep v%(old)s."
+msgstr ""
+"Nouvelle version v%(v)s de la nomenclature créée : les OF passés gardent la "
+"v%(old)s."
+
+#: templates/production/order_form.html:2
+#: templates/production/order_form.html:3
+#: templates/production/order_list.html:4
+msgid "New production order"
+msgstr "Nouvel ordre de fabrication"
+
+#: templates/analytics/dashboard.html:37
+msgid "No consumption in this period."
+msgstr "Aucune consommation sur la période."
+
+#: templates/production/pole_stock.html:11
+msgid "No finished poles in stock yet."
+msgstr "Aucun poteau fini en stock."
+
+#: templates/production/pole_stock.html:24
+msgid "No poles found."
+msgstr "Aucun poteau trouvé."
+
+#: templates/analytics/dashboard.html:32
+msgid "No production completed in this period."
+msgstr "Aucune production terminée sur la période."
+
+#: templates/production/order_list.html:14
+msgid "No production orders yet."
+msgstr "Aucun ordre de fabrication."
+
+#: production/forms.py:39
+msgid "Notes"
+msgstr "Notes"
+
+#: production/services.py:118
+msgid "Only a draft order can be released."
+msgstr "Seul un OF en brouillon peut être lancé."
+
+#: production/services.py:185
+msgid "Only an order in progress can be completed."
+msgstr "Seul un OF en cours peut être clôturé."
+
+#: production/views.py:192
+#, python-format
+msgid ""
+"Order released, but %(n)s item(s) are missing in stock: buy them before "
+"starting."
+msgstr ""
+"OF lancé, mais %(n)s article(s) manquent en stock : achetez-les avant de "
+"démarrer."
+
+#: production/views.py:195
+msgid "Order released: all materials are available."
+msgstr "OF lancé : toutes les matières sont disponibles."
+
+#: analytics/views.py:254
+msgid "Orders"
+msgstr "OF"
+
+#: analytics/views.py:201 analytics/views.py:242 production/views.py:178
+#: templates/production/bom.html:36 templates/production/order_detail.html:110
+msgid "Overhead"
+msgstr "Frais généraux"
+
+#: analytics/views.py:200 analytics/views.py:241
+#: templates/analytics/dashboard.html:11
+msgid "Paid to suppliers"
+msgstr "Payé aux fournisseurs"
+
+#: templates/production/bom.html:34
+msgid "Paint (from the drawing)"
+msgstr "Peinture (selon le dessin)"
+
+#: templates/analytics/dashboard.html:29
+msgid "Paint / pole"
+msgstr "Peinture / poteau"
+
+#: templates/production/order_detail.html:67
+msgid "Paint actually used (litres, whole order)"
+msgstr "Peinture réellement utilisée (litres, tout l'OF)"
+
+#: production/services.py:205
+#, python-format
+msgid "Paint coat %(n)s"
+msgstr "Peinture couche %(n)s"
+
+#: templates/production/bom.html:20
+msgid ""
+"Paint is not entered here: it comes from the paint coats of the drawing, and"
+" the litres actually used are recorded at the end of each production. Tubes "
+"from the drawing are counted in bars (e.g. 2.5 m cut from a 6 m bar = "
+"0.417)."
+msgstr ""
+"La peinture ne se saisit pas ici : elle vient des couches de peinture du "
+"dessin, et les litres réellement utilisés sont enregistrés à la fin de "
+"chaque production. Les tubes du dessin sont comptés en barres (ex. 2,5 m "
+"coupés dans une barre de 6 m = 0,417)."
+
+#: analytics/views.py:255
+msgid "Paint per pole (L)"
+msgstr "Peinture par poteau (L)"
+
+#: templates/production/bom.html:39
+msgid "Paint per pole (from the drawing)"
+msgstr "Peinture par poteau (selon le dessin)"
+
+#: production/services.py:200
+msgid "Paint quantities cannot be negative."
+msgstr "Les quantités de peinture ne peuvent pas être négatives."
+
+#: templates/analytics/dashboard.html:13
+#: templates/production/order_detail.html:83
+#: templates/production/pole_stock.html:20
+msgid "Paint used"
+msgstr "Peinture utilisée"
+
+#: templates/production/pole_detail.html:14
+msgid "Paint used on this pole"
+msgstr "Peinture utilisée sur ce poteau"
+
+#: templates/production/pole_detail.html:12
+msgid "Passed"
+msgstr "Conforme"
+
+#: templates/production/order_detail.html:102
+#: templates/production/order_detail.html:109
+#: templates/production/order_detail.html:98
+msgid "Per pole"
+msgstr "Par poteau"
+
+#: production/models.py:46
+msgid ""
+"Percentage (e.g. 10 for 10 %) or amount in FCFA per pole, depending on the "
+"rule."
+msgstr ""
+"Pourcentage (ex. 10 pour 10 %) ou montant en FCFA par poteau, selon la "
+"règle."
+
+#: production/models.py:36
+msgid "Percentage of direct cost"
+msgstr "Pourcentage du coût direct"
+
+#: templates/production/order_detail.html:102
+#: templates/production/order_detail.html:33
+msgid "Planned"
+msgstr "Prévu"
+
+#: production/forms.py:36
+msgid "Planned end"
+msgstr "Fin prévue"
+
+#: templates/production/order_detail.html:115
+msgid "Planned labour"
+msgstr "Main-d'œuvre prévue"
+
+#: templates/production/order_detail.html:112
+msgid "Planned paint"
+msgstr "Peinture prévue"
+
+#: production/forms.py:35 templates/production/order_list.html:10
+msgid "Planned start"
+msgstr "Début prévu"
+
+#: production/forms.py:33 templates/production/order_list.html:10
+msgid "Pole model"
+msgstr "Modèle de poteau"
+
+#: templates/analytics/dashboard.html:29
+msgid "Poles"
+msgstr "Poteaux"
+
+#: analytics/views.py:200 analytics/views.py:241 analytics/views.py:254
+#: templates/analytics/dashboard.html:12
+#: templates/production/order_detail.html:62
+msgid "Poles produced"
+msgstr "Poteaux produits"
+
+#: templates/analytics/dashboard.html:19
+msgid "Poles produced per month"
+msgstr "Poteaux produits par mois"
+
+#: templates/production/order_detail.html:63
+msgid "Poles scrapped"
+msgstr "Poteaux mis au rebut"
+
+#: templates/production/bom.html:7
+msgid "Produce"
+msgstr "Produire"
+
+#: production/services.py:190
+msgid "Produced + scrapped poles cannot exceed the order quantity."
+msgstr ""
+"Les poteaux produits + rebutés ne peuvent pas dépasser la quantité de l'OF."
+
+#: templates/production/pole_detail.html:8
+#: templates/production/pole_stock.html:20
+msgid "Produced on"
+msgstr "Produit le"
+
+#: templates/production/pole_detail.html:15
+msgid "Product"
+msgstr "Produit"
+
+#: production/views.py:231
+msgid ""
+"Production completed: finished poles are in stock with their actual cost."
+msgstr ""
+"Production clôturée : les poteaux finis sont en stock avec leur coût réel."
+
+#: analytics/views.py:242 templates/analytics/dashboard.html:12
+msgid "Production cost"
+msgstr "Coût de production"
+
+#: templates/analytics/dashboard.html:20
+msgid "Production cost per month"
+msgstr "Coût de production par mois"
+
+#: templates/production/order_detail.html:3
+#: templates/production/pole_detail.html:9
+msgid "Production order"
+msgstr "Ordre de fabrication"
+
+#: production/views.py:149
+#, python-format
+msgid "Production order %(n)s created."
+msgstr "Ordre de fabrication %(n)s créé."
+
+#: production/views.py:198
+msgid "Production order cancelled."
+msgstr "Ordre de fabrication annulé."
+
+#: templates/base.html:44 templates/production/order_list.html:2
+#: templates/production/order_list.html:3
+msgid "Production orders"
+msgstr "Ordres de fabrication"
+
+#: production/views.py:206
+msgid "Production started: materials taken out of stock."
+msgstr "Production démarrée : matières sorties du stock."
+
+#: templates/analytics/dashboard.html:18
+msgid "Purchases and payments per month"
+msgstr "Achats et paiements par mois"
+
+#: analytics/views.py:249 templates/analytics/dashboard.html:24
+msgid "Purchases by supplier"
+msgstr "Achats par fournisseur"
+
+#: analytics/views.py:200 analytics/views.py:241
+#: templates/analytics/dashboard.html:11
+msgid "Purchases received"
+msgstr "Achats réceptionnés"
+
+#: production/forms.py:38
+msgid "Put finished poles in"
+msgstr "Poteaux finis vers"
+
+#: templates/production/order_detail.html:83
+#: templates/production/pole_stock.html:20
+msgid "Quality"
+msgstr "Qualité"
+
+#: templates/production/pole_detail.html:12
+msgid "Quality check"
+msgstr "Contrôle qualité"
+
+#: production/forms.py:26 templates/production/bom.html:17
+msgid "Quantity per pole"
+msgstr "Quantité par poteau"
+
+#: production/forms.py:34
+msgid "Quantity to produce"
+msgstr "Quantité à produire"
+
+#: templates/production/order_detail.html:7
+msgid "Release"
+msgstr "Lancer"
+
+#: production/services.py:138
+msgid "Release the order before starting it."
+msgstr "Lancez l'OF avant de le démarrer."
+
+#: production/models.py:74
+msgid "Released"
+msgstr "Lancé"
+
+#: stock/models.py:36
+msgid "Return from production"
+msgstr "Retour de production"
+
+#: templates/production/order_detail.html:33
+#: templates/production/order_detail.html:37
+msgid "Return to stock"
+msgstr "Retour en stock"
+
+#: templates/analytics/dashboard.html:45
+msgid ""
+"Sales, revenue and margin analysis will be added with the Sales module."
+msgstr ""
+"L'analyse des ventes, du chiffre d'affaires et des marges arrivera avec le "
+"module Ventes."
+
+#: production/models.py:178
+msgid "Scrapped"
+msgstr "Rebuté"
+
+#: templates/production/order_detail.html:83
+#: templates/production/pole_stock.html:20
+msgid "Serial number"
+msgstr "Numéro de série"
+
+#: templates/production/pole_stock.html:15
+msgid "Serial number or order"
+msgstr "Numéro de série ou OF"
+
+#: analytics/views.py:204
+msgid "Show the data"
+msgstr "Afficher les données"
+
+#: analytics/views.py:259 templates/analytics/dashboard.html:39
+msgid "Slow-moving stock"
+msgstr "Stock dormant"
+
+#: templates/production/order_detail.html:95
+msgid "Standard"
+msgstr "Standard"
+
+#: templates/analytics/dashboard.html:29
+#: templates/production/order_list.html:10
+msgid "Standard / pole"
+msgstr "Standard / poteau"
+
+#: templates/production/order_detail.html:108
+#: templates/production/order_form.html:10
+msgid "Standard cost"
+msgstr "Coût standard"
+
+#: analytics/views.py:202 analytics/views.py:243 analytics/views.py:254
+#: templates/production/bom.html:31
+msgid "Standard cost per pole"
+msgstr "Coût standard par poteau"
+
+#: templates/production/bom.html:23
+msgid "Standard labour hours per pole"
+msgstr "Heures standard de main-d'œuvre par poteau"
+
+#: templates/production/order_detail.html:41
+msgid "Start date"
+msgstr "Date de début"
+
+#: templates/production/order_detail.html:42
+msgid "Start production"
+msgstr "Démarrer la production"
+
+#: templates/production/order_detail.html:42
+msgid "Start production? These materials will be taken out of stock."
+msgstr "Démarrer la production ? Ces matières seront sorties du stock."
+
+#: templates/analytics/dashboard.html:22
+msgid "Stock value at the end of each month"
+msgstr "Valeur du stock en fin de mois"
+
+#: templates/analytics/dashboard.html:14
+msgid "Stock value today"
+msgstr "Valeur du stock aujourd'hui"
+
+#: templates/production/order_detail.html:55
+msgid "Subcontracted galvanising, transport, etc."
+msgstr "Galvanisation sous-traitée, transport, etc."
+
+#: production/forms.py:37
+msgid "Take materials from"
+msgstr "Matières depuis"
+
+#: production/models.py:20
+msgid "Testing"
+msgstr "Essais"
+
+#: templates/production/order_detail.html:73
+msgid ""
+"The paint is taken out of stock now and shared equally between the poles "
+"produced: each pole keeps its own quantity per coat and colour."
+msgstr ""
+"La peinture est sortie du stock maintenant et répartie à parts égales entre "
+"les poteaux produits : chaque poteau garde sa propre quantité par couche et "
+"par couleur."
+
+#: production/services.py:68
+msgid ""
+"This pole model has no bill of materials yet. Enter it before planning "
+"production."
+msgstr ""
+"Ce modèle n'a pas encore de nomenclature. Saisissez-la avant de planifier la"
+" production."
+
+#: templates/production/order_detail.html:19
+msgid "This production order is cancelled."
+msgstr "Cet ordre de fabrication est annulé."
+
+#: templates/production/order_detail.html:33
+msgid "To issue"
+msgstr "À sortir"
+
+#: templates/production/bom.html:21
+msgid "To remove a line, empty its quantity. Save to get more empty lines."
+msgstr ""
+"Pour supprimer une ligne, videz sa quantité. Enregistrez pour obtenir "
+"d'autres lignes vides."
+
+#: templates/production/pole_stock.html:13
+msgid "Total value of finished poles in stock"
+msgstr "Valeur totale des poteaux finis en stock"
+
+#: production/views.py:101
+msgid "Tubes from the drawing added to the bill of materials."
+msgstr "Tubes du dessin ajoutés à la nomenclature."
+
+#: templates/production/order_detail.html:102
+msgid "Used"
+msgstr "Utilisé"
+
+#: templates/analytics/dashboard.html:29
+msgid "Variance"
+msgstr "Écart"
+
+#: analytics/views.py:255
+msgid "Variance (%)"
+msgstr "Écart (%)"
+
+#: templates/production/bom.html:50
+msgid "Versions"
+msgstr "Versions"
+
+#: production/models.py:17
+msgid "Welding"
+msgstr "Soudure"
+
+#: production/services.py:167
+msgid "You cannot return more than was issued."
+msgstr "Impossible de retourner plus que ce qui a été sorti."
+
+#: production/models.py:99
+msgid "actual cost per pole"
+msgstr "coût réel par poteau"
+
+#: production/models.py:142
+msgid "actual hours"
+msgstr "heures réelles"
+
+#: production/models.py:41
+msgid "assembly (FCFA/h)"
+msgstr "assemblage (FCFA/h)"
+
+#: templates/production/order_detail.html:23
+msgid "available"
+msgstr "disponible"
+
+#: production/models.py:89
+msgid "completed on"
+msgstr "terminé le"
+
+#: production/models.py:184
+msgid "cost"
+msgstr "coût"
+
+#: production/models.py:212
+msgid "cost (FCFA)"
+msgstr "coût (FCFA)"
+
+#: production/models.py:159
+msgid "cost per litre"
+msgstr "coût par litre"
+
+#: production/models.py:50 production/models.py:51
+msgid "cost settings"
+msgstr "paramètres de coûts"
+
+#: production/models.py:38
+msgid "cutting (FCFA/h)"
+msgstr "découpe (FCFA/h)"
+
+#: templates/analytics/dashboard.html:41
+msgid "days"
+msgstr "jours"
+
+#: production/models.py:167
+msgid "description"
+msgstr "désignation"
+
+#: production/models.py:98
+msgid "extra costs"
+msgstr "frais directs"
+
+#: production/models.py:191
+msgid "finished pole"
+msgstr "poteau fini"
+
+#: production/models.py:192
+msgid "finished poles"
+msgstr "poteaux finis"
+
+#: templates/production/order_detail.html:32
+msgid "from"
+msgstr "depuis"
+
+#: templates/production/pole_stock.html:22
+msgid "galvanised"
+msgstr "galvanisé"
+
+#: production/models.py:40
+msgid "galvanising / painting (FCFA/h)"
+msgstr "galvanisation / peinture (FCFA/h)"
+
+#: templates/production/pole_stock.html:9
+msgid "in stock"
+msgstr "en stock"
+
+#: production/models.py:130
+msgid "issued quantity"
+msgstr "quantité sortie"
+
+#: production/models.py:131
+msgid "issued value"
+msgstr "valeur sortie"
+
+#: production/models.py:96
+msgid "labour"
+msgstr "main-d'œuvre"
+
+#: production/models.py:211
+msgid "litres"
+msgstr "litres"
+
+#: production/models.py:158
+msgid "litres used"
+msgstr "litres utilisés"
+
+#: production/models.py:94
+msgid "materials"
+msgstr "matières"
+
+#: templates/analytics/dashboard.html:14
+msgid "materials + finished poles"
+msgstr "matières + poteaux finis"
+
+#: templates/production/order_detail.html:23
+msgid "missing"
+msgstr "manque"
+
+#: templates/production/order_detail.html:23
+msgid "needed"
+msgstr "besoin"
+
+#: templates/analytics/dashboard.html:41
+msgid "never"
+msgstr "jamais"
+
+#: templates/analytics/dashboard.html:39
+msgid "no issue for 90 days or more"
+msgstr "aucune sortie depuis 90 jours ou plus"
+
+#: production/models.py:97
+msgid "overhead"
+msgstr "frais généraux"
+
+#: production/models.py:43
+msgid "overhead rule"
+msgstr "règle des frais généraux"
+
+#: production/models.py:45
+msgid "overhead value"
+msgstr "valeur des frais généraux"
+
+#: production/models.py:210 production/models.py:95
+msgid "paint"
+msgstr "peinture"
+
+#: templates/production/order_detail.html:106
+#: templates/production/order_detail.html:70
+#: templates/production/order_detail.html:75
+msgid "planned"
+msgstr "prévu"
+
+#: production/models.py:83
+msgid "planned end"
+msgstr "fin prévue"
+
+#: production/models.py:141
+msgid "planned hours"
+msgstr "heures prévues"
+
+#: production/models.py:157
+msgid "planned litres"
+msgstr "litres prévus"
+
+#: production/models.py:129
+msgid "planned quantity"
+msgstr "quantité prévue"
+
+#: production/models.py:82
+msgid "planned start"
+msgstr "début prévu"
+
+#: templates/production/order_detail.html:4
+msgid "poles"
+msgstr "poteaux"
+
+#: production/models.py:90
+msgid "poles produced"
+msgstr "poteaux produits"
+
+#: production/models.py:91
+msgid "poles scrapped"
+msgstr "poteaux rebutés"
+
+#: production/models.py:183
+msgid "produced on"
+msgstr "produit le"
+
+#: production/models.py:104 production/models.py:182
+msgid "production order"
+msgstr "ordre de fabrication"
+
+#: production/models.py:105
+msgid "production orders"
+msgstr "ordres de fabrication"
+
+#: production/models.py:85
+msgid "put finished poles in"
+msgstr "poteaux finis vers"
+
+#: production/models.py:187
+msgid "quality check passed"
+msgstr "contrôle qualité conforme"
+
+#: production/models.py:81
+msgid "quantity to produce"
+msgstr "quantité à produire"
+
+#: production/models.py:143
+msgid "rate (FCFA/h)"
+msgstr "taux (FCFA/h)"
+
+#: production/models.py:93
+msgid "standard cost per pole"
+msgstr "coût standard par poteau"
+
+#: production/models.py:88
+msgid "started on"
+msgstr "démarré le"
+
+#: production/models.py:84
+msgid "take materials from"
+msgstr "matières depuis"
+
+#: production/models.py:42
+msgid "testing (FCFA/h)"
+msgstr "essais (FCFA/h)"
+
+#: templates/production/bom.html:4
+#, python-format
+msgid "version %(v)s"
+msgstr "version %(v)s"
+
+#: production/models.py:39
+msgid "welding (FCFA/h)"
+msgstr "soudure (FCFA/h)"
+
+#: production/models.py:140
+msgid "workstation"
+msgstr "poste"
+
+#: analytics/views.py:22
+msgid "12 months"
+msgstr "12 mois"
+
+#: analytics/views.py:22
+msgid "24 months"
+msgstr "24 mois"
+
+#: analytics/views.py:22
+msgid "3 months"
+msgstr "3 mois"
+
+#: analytics/views.py:22
+msgid "6 months"
+msgstr "6 mois"
+
+#: templates/production/bom.html:41
+msgid "no stock item"
+msgstr "hors stock"
 
 #~ msgid "0 = last coat applied, 1 = paint 1, 2 = paint 2"
 #~ msgstr ""
 
 #~ msgid "Component"
 #~ msgstr "Composant"
-
-#~ msgid "Cost"
-#~ msgstr "Coût"
 
 #, python-format
 #~ msgid "Material cost (BOM v%(v)s)"

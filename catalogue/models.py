@@ -133,6 +133,33 @@ class PoleModel(BilingualNameMixin):
     def paint_area_m2(self):
         return sum((s.outer_area_m2 for s in self.sections.all()), Decimal("0"))
 
+    def coat_areas_m2(self):
+        """Surface painted by each coat, per pole: {coat position: m²}.
+        visible_coat 0 = both coats, 1 = paint 1 only, 2 = paint 2 only."""
+        coats = list(self.paint_coats.all())
+        areas = {c.position: Decimal("0") for c in coats}
+        for s in self.sections.all():
+            if not coats:
+                break
+            if len(coats) == 1:
+                applied = [1]
+            else:
+                applied = {0: [1, 2], 1: [1], 2: [2]}.get(s.visible_coat, [1, 2])
+            for pos in applied:
+                areas[pos] += s.outer_area_m2
+        return areas
+
+    def paint_plan(self):
+        """Litres per pole for each coat, from the drawing."""
+        areas = self.coat_areas_m2()
+        plan = []
+        for c in self.paint_coats.all():
+            litres = (areas.get(c.position, Decimal("0")) / c.coverage_m2_per_l) if c.coverage_m2_per_l else Decimal("0")
+            label = " ".join(x for x in [f"RAL {c.ral_code}" if c.ral_code else "", c.color_name] if x) or c.color_hex
+            plan.append({"coat": c.position, "color_hex": c.color_hex, "label": label, "item": c.item,
+                         "litres": litres.quantize(Decimal("0.001"))})
+        return plan
+
     def design_dict(self):
         """Everything the designer drawing needs, as plain JSON-ready data."""
         return {

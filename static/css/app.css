@@ -207,3 +207,20 @@ a.card:active { transform: scale(.98); }
 .sp-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 62%; }
 .sp-actions .btn, .sp-actions form { white-space: nowrap; }
 .sp-topbar h1 { font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem); }
+
+/* Production progress steps */
+.sp-steps { display: flex; gap: .5rem; }
+.sp-step { flex: 1; display: flex; flex-direction: column; gap: .4rem; font-size: .8rem; font-weight: 600; color: var(--ios-secondary); }
+.sp-step .dot { height: 6px; border-radius: 999px; background: rgba(118,118,128,.18); transition: background .4s var(--spring); }
+.sp-step.done .dot { background: var(--ios-green); } .sp-step.now .dot { background: var(--ios-blue); } .sp-step.now { color: var(--ios-label); }
+.alert-warning { background: rgba(255,149,0,.1); color: #7a4a00; }
+
+/* Analytics */
+.chart-box { position: relative; height: 260px; }
+.chart-data { margin-top: .6rem; font-size: .8rem; }
+.chart-data summary { color: var(--ios-blue); cursor: pointer; font-weight: 600; list-style: none; }
+.chart-data summary::-webkit-details-marker { display: none; }
+.chart-data summary::before { content: "▸ "; display: inline-block; transition: transform .25s var(--spring); }
+.chart-data[open] summary::before { transform: rotate(90deg); }
+.segmented a { text-decoration: none; border-radius: 7px; padding: .22rem .7rem; font-size: .8rem; font-weight: 600; color: var(--ios-label); transition: background .25s var(--spring); }
+.segmented a.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }

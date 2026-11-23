@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{% translate "Bill of materials" %} {{ pole.code }}{% endblock %}
+{% block heading %}{% translate "Bill of materials" %} — {{ pole.code }}{% endblock %}
+{% block subheading %}<div class="text-muted small">{{ pole.name }}{% if bom %} · {% blocktranslate with v=bom.version_no %}version {{ v }}{% endblocktranslate %}{% endif %}</div>{% endblock %}
+{% block actions %}
+<a href="{% url 'pole_model_edit' pole.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil-square"></i> {% translate "Drawing" %}</a>
+<a href="{% url 'production_new' %}?model={{ pole.pk }}" class="btn btn-sm btn-primary"><i class="bi bi-gear-fill"></i> {% translate "Produce" %}</a>
+{% endblock %}
+{% block content %}
+<div class="row g-3">
+<div class="col-xl-7">
+<form method="post">{% csrf_token %}{{ formset.management_form }}
+<div class="card mb-3">
+  <div class="card-header d-flex justify-content-between align-items-center"><span>{% translate "Components per pole" %}</span>
+    {% if not read_only and drawing_tubes %}<button class="btn btn-sm btn-outline-primary" name="fill" value="1"><i class="bi bi-magic"></i> {% translate "Add tubes from the drawing" %}</button>{% endif %}
+  </div>
+  <table class="table table-sm mb-0 align-middle"><thead><tr><th>{% translate "Item" %}</th><th style="width:160px">{% translate "Quantity per pole" %}</th></tr></thead><tbody>
+  {% for f in formset %}<tr><td>{% widget_with_class f.item "form-select form-select-sm" %}</td><td>{% widget_with_class f.quantity "form-control form-control-sm text-end" %}</td></tr>{% endfor %}
+  </tbody></table>
+  <div class="card-footer small text-muted">{% translate "Paint is not entered here: it comes from the paint coats of the drawing, and the litres actually used are recorded at the end of each production. Tubes from the drawing are counted in bars (e.g. 2.5 m cut from a 6 m bar = 0.417)." %}
+  {% translate "To remove a line, empty its quantity. Save to get more empty lines." %}</div>
+</div>
+<div class="card mb-3"><div class="card-header">{% translate "Standard labour hours per pole" %}</div><div class="card-body"><fieldset {% if read_only %}disabled{% endif %}><div class="row">
+  {% for f in hours_form %}{% field f "col-md-4" %}{% endfor %}
+</div></fieldset></div></div>
+{% if not read_only %}<button class="btn btn-primary"><i class="bi bi-check-lg"></i> {% translate "Save" %}</button>
+<span class="small text-muted ms-2">{% translate "If production orders already use this BOM, saving creates a new version." %}</span>{% endif %}
+</form>
+</div>
+<div class="col-xl-5">
+<div class="card mb-3"><div class="card-header">{% translate "Standard cost per pole" %}</div>
+<table class="table table-sm mb-0">
+  <tr><td>{% translate "Materials (current CMUP)" %}</td><td class="num">{{ sc.materials|fcfa }}</td></tr>
+  <tr><td>{% translate "Paint (from the drawing)" %}</td><td class="num">{{ sc.paint|fcfa }}</td></tr>
+  <tr><td>{% translate "Labour" %}</td><td class="num">{{ sc.labour|fcfa }}</td></tr>
+  <tr><td>{% translate "Overhead" %}</td><td class="num">{{ sc.overhead|fcfa }}</td></tr>
+  <tr class="table-light fw-semibold"><td>{% translate "Total" %}</td><td class="num">{{ sc.total|fcfa }} {{ currency }}</td></tr>
+</table></div>
+<div class="card mb-3"><div class="card-header">{% translate "Paint per pole (from the drawing)" %}</div>
+<table class="table table-sm mb-0"><tbody>
+{% for p in paint_plan %}<tr><td><span class="swatch" style="background:{{ p.color_hex }}"></span> {% translate "Coat" %} {{ p.coat }} · {{ p.label }}</td><td class="num">{{ p.litres|qty }} L</td><td class="small text-muted">{{ p.item.code|default:_("no stock item") }}</td></tr>
+{% empty %}<tr><td class="text-muted">{% translate "Galvanised, no paint" %}</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="card"><div class="card-header">{% translate "Labour" %}</div>
+<table class="table table-sm mb-0"><tbody>
+{% for label, h, rate, cost in sc.hours %}<tr><td>{{ label }}</td><td class="num">{{ h|qty }} h</td><td class="num text-muted">× {{ rate|fcfa }}</td><td class="num">{{ cost|fcfa }}</td></tr>{% endfor %}
+</tbody></table>
+{% if user_is_admin %}<div class="card-footer small"><a href="{% url 'cost_settings' %}">{% translate "Change hourly rates and overhead" %}</a></div>{% endif %}
+</div>
+{% if versions|length > 1 %}<div class="small text-muted mt-2">{% translate "Versions" %}: {% for v in versions %}v{{ v.version_no }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+</div></div>
+{% endblock %}

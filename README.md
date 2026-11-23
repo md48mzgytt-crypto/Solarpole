@@ -3,7 +3,7 @@
 Offline, bilingual (FR/EN) application for a manufacturer of public solar street-light poles.
 Built with Python / Django and SQLite; runs on one Windows PC and opens in the browser.
 
-**Status: phase 1 (stock & purchasing) — first working version.**
+**Status: phases 1 and 2 (stock, purchasing, pole designer, production, analytics).**
 
 ## What phase 1 contains
 
@@ -14,9 +14,16 @@ Built with Python / Django and SQLite; runs on one Windows PC and opens in the b
 | Stock | Stock by location, stock card per item with running balance, movements journal, opening stock, adjustments, scrap, transfers, inventory counts with printable count sheet |
 | Purchasing | Suppliers, purchase orders (FCFA or foreign currency), goods receipts with landed-cost allocation, supplier invoices and payments, printable purchase order |
 | Pole designer | Draw each pole model section by section (straight or conical tubes, lengths, diameters, wall thickness, joints: welded, sleeve, slip-fit with overlap, flange), brackets, LED heads and solar panel; up to two paints in any colour or RAL, same or different, two-colour poles; live height, steel weight, paint surface and litres; copy a model to make a variant; printable drawing |
+| Production | Bill of materials per model (versioned, tubes added from the drawing), standard hours, hourly rates and overhead rule; production orders: draft → released (shortage check) → in progress (materials issued, extra issues, returns, extra costs) → completed (actual hours, **paint actually used per coat**, scrap, quality check); finished poles with serial numbers, actual cost and **litres of each paint used on each pole**; standard vs actual cost |
+| Analytics | Period 3/6/12/24 months: purchases and payments, poles produced, production cost by component, actual vs standard cost per pole, month-end stock value, consumption by category, purchases by supplier, cost per model with paint per pole, most used items, slow-moving stock; each chart has a data table; Excel export (6 sheets) |
 | Administration | Company details and logo, users and roles (Administrator / Operator) |
 
 Spec requirements covered: CAT-01/02 (data model), MAT-01/02/03, STK-01 → STK-06, ACH-01 → ACH-06, NF-01, NF-02, NF-04, NF-05.
+
+### Production costing
+- **Standard cost per pole** = BOM materials at current CMUP + paint planned from the drawing (painted surface ÷ coverage, per coat) + standard hours × workstation rates + overhead (percentage of direct cost or fixed amount per pole). Frozen on the order at release.
+- **Actual cost per pole** = (materials issued + paint actually used + actual hours × rates + overhead + extra costs) ÷ poles produced. Frozen at completion.
+- **Paint**: at completion, the litres of each coat actually used are entered for the whole order, taken out of paint stock, and shared equally between the poles produced; each pole keeps its litres and cost per coat and colour.
 
 ### Business rules implemented
 - **Stock = sum of movements.** Nobody types a stock quantity; every change is a dated, signed movement with its user. Movements are never edited or deleted — mistakes are corrected with an opposite movement.
@@ -83,6 +90,5 @@ After changing texts: `python tools/i18n.py extract`, fill the empty `msgstr` li
 Install PostgreSQL on a server, put the database settings in `config/local_settings.py`, add the server's address to `ALLOWED_HOSTS`, and run the app behind a proper web server. No data model change is needed.
 
 ## Next phases
-- **Phase 2 — Production & costing**: production orders, automatic material issue from the BOM, labour hours, serialised finished poles, standard vs actual cost.
 - **Phase 3 — Sales & pricing**: customers, quote → order → delivery → invoice, payments, price lists, margin warnings, bilingual print-outs.
-- **Phase 4 — Analytics & packaging**: trend dashboards, Excel/PDF exports, audit log, Windows installer, scheduled backups.
+- **Phase 4 — Packaging**: PDF exports, audit log, Windows installer, scheduled backups; sales and margin analytics once Sales exists.

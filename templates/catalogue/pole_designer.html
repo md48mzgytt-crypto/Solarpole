@@ -6,6 +6,7 @@
 {% block actions %}
 <a href="{% url 'pole_model_list' %}" class="btn btn-sm btn-link">{% translate "All models" %}</a>
 <button type="button" onclick="window.print()" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer"></i> {% translate "Print drawing" %}</button>
+{% if pole %}<a href="{% url 'bom_edit' pole.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-list-check"></i> {% translate "Bill of materials" %}</a>{% endif %}
 {% if pole and not read_only %}<form method="post" action="{% url 'pole_model_copy' pole.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary"><i class="bi bi-copy"></i> {% translate "Copy as new model" %}</button></form>{% endif %}
 {% if not read_only %}<button form="designer-form" class="btn btn-sm btn-primary"><i class="bi bi-check-lg"></i> {% translate "Save" %}</button>{% endif %}
 {% endblock %}

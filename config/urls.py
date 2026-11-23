@@ -8,6 +8,8 @@ from django.views.static import serve
 
 from catalogue import views as cat
 from core import views as core
+from production import views as prd
+from analytics import views as ana
 from purchasing import views as pur
 from stock import views as stk
 
@@ -32,6 +34,21 @@ urlpatterns = [
     path("pole-models/new/", cat.pole_model_edit, name="pole_model_new"),
     path("pole-models/<int:pk>/", cat.pole_model_edit, name="pole_model_edit"),
     path("pole-models/<int:pk>/copy/", cat.pole_model_copy, name="pole_model_copy"),
+
+    path("pole-models/<int:pk>/bom/", prd.bom_edit, name="bom_edit"),
+
+    # Production
+    path("production/", prd.order_list, name="production_list"),
+    path("production/new/", prd.order_new, name="production_new"),
+    path("production/<int:pk>/", prd.order_detail, name="production_detail"),
+    path("production/<int:pk>/<str:action>/", prd.order_action, name="production_action"),
+    path("production/poles/", prd.pole_stock, name="pole_stock"),
+    path("production/poles/<int:pk>/", prd.pole_detail, name="pole_detail"),
+    path("production/settings/", prd.cost_settings, name="cost_settings"),
+
+    # Analytics
+    path("analytics/", ana.dashboard, name="analytics"),
+    path("analytics/export.xlsx", ana.export_xlsx, name="analytics_export"),
 
     # Stock
     path("stock/", stk.stock_by_location_view, name="stock_by_location"),

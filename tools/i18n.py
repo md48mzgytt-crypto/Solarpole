@@ -15,10 +15,10 @@ import polib
 
 ROOT = Path(__file__).resolve().parent.parent
 PO_PATH = ROOT / "locale" / "fr" / "LC_MESSAGES" / "django.po"
-APPS = ["config", "core", "catalogue", "stock", "purchasing"]
+APPS = ["config", "core", "catalogue", "stock", "purchasing", "production", "analytics"]
 
-PY_RE = re.compile(r"""\b_\(\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')\s*[,)]""")
-TPL_TRANS_RE = re.compile(r"""\{%\s*translate\s+(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')""")
+PY_RE = re.compile(r"""\b_l?\(\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')\s*[,)]""")
+TPL_TRANS_RE = re.compile(r"""(?:\{%\s*translate\s+|\b_\()(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')""")
 TPL_BLOCK_RE = re.compile(r"""\{%\s*blocktranslate([^%]*)%\}(.*?)\{%\s*endblocktranslate\s*%\}""", re.S)
 VAR_RE = re.compile(r"\{\{\s*(\w+)\s*\}\}")
 
