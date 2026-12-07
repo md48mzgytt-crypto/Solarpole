@@ -1,10 +1,6 @@
-from django.conf import settings
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
-from django.contrib.auth.decorators import login_not_required
-from django.contrib.staticfiles.views import serve as static_serve
-from django.urls import path, re_path
-from django.views.static import serve
+from django.urls import path
 
 from catalogue import views as cat
 from core import views as core
@@ -80,17 +76,7 @@ urlpatterns = [
     path("purchasing/invoices/<int:pk>/", pur.invoice_detail, name="invoice_detail"),
     path("purchasing/invoices/<int:pk>/edit/", pur.invoice_edit, name="invoice_edit"),
 
-    # Logo and other uploads (local only)
-    path("media/<path:path>", serve, {"document_root": settings.MEDIA_ROOT}),
+    path("logo/", core.company_logo, name="company_logo"),
+    path("healthz/", core.healthz, name="healthz"),
+    path("settings/backup/", core.download_backup, name="download_backup"),
 ]
-
-
-
-
-# Static files are served by the application itself: single PC, no separate web server.
-@login_not_required
-def _static(request, path):
-    return static_serve(request, path, insecure=True)
-
-
-urlpatterns += [re_path(r"^static/(?P<path>.*)$", _static)]

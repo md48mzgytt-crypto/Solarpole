@@ -89,6 +89,46 @@ def company_settings(request):
     return render(request, "core/settings.html", {"form": form})
 
 
+@login_not_required
+def healthz(request):
+    """Used by the host to check the program is up (and the database reachable)."""
+    from django.db import connection
+    from django.http import HttpResponse
+    with connection.cursor() as c:
+        c.execute("SELECT 1")
+    return HttpResponse("ok", content_type="text/plain")
+
+
+# Everything a full backup must contain (business data + users), in a portable JSON file.
+BACKUP_APPS = ["auth.user", "core", "catalogue", "stock", "purchasing", "production"]
+
+
+@admin_required
+def download_backup(request):
+    """Full copy of the data as JSON. Restore with: python manage.py loaddata <file> (empty database)."""
+    import io
+    from django.core.management import call_command
+    from django.http import HttpResponse
+    buf = io.StringIO()
+    call_command("dumpdata", *BACKUP_APPS, natural_foreign=True, indent=1, stdout=buf)
+    resp = HttpResponse(buf.getvalue(), content_type="application/json")
+    stamp = timezone.localtime().strftime("%Y%m%d-%H%M")
+    resp["Content-Disposition"] = f'attachment; filename="solarpole-sauvegarde-{stamp}.json"'
+    return resp
+
+
+@login_not_required
+def company_logo(request):
+    obj = CompanySettings.get()
+    if not obj.logo_data:
+        from django.http import Http404
+        raise Http404
+    from django.http import HttpResponse
+    resp = HttpResponse(bytes(obj.logo_data), content_type=obj.logo_type or "image/png")
+    resp["Cache-Control"] = "public, max-age=31536000, immutable"
+    return resp
+
+
 def search_q(qs, q, fields):
     if not q:
         return qs

@@ -33,7 +33,10 @@ class CompanySettings(models.Model):
     email = models.EmailField(_("email"), blank=True)
     niu = models.CharField(_("tax ID (NIU)"), max_length=50, blank=True)
     rccm = models.CharField(_("trade register (RCCM)"), max_length=50, blank=True)
-    logo = models.FileField(_("logo"), upload_to="logo/", blank=True, null=True)
+    # Logo kept in the database (not on disk) so it survives redeploys on an online host.
+    logo_data = models.BinaryField(_("logo"), blank=True, null=True, editable=False)
+    logo_type = models.CharField(max_length=50, blank=True, editable=False)
+    logo_version = models.PositiveIntegerField(default=0, editable=False)
     allow_negative_stock = models.BooleanField(
         _("allow negative stock"), default=False,
         help_text=_("Leave off: an issue larger than the stock available is refused."),
@@ -45,6 +48,10 @@ class CompanySettings(models.Model):
 
     def __str__(self):
         return self.company_name or str(_("Company settings"))
+
+    @property
+    def has_logo(self):
+        return bool(self.logo_data)
 
     @classmethod
     def get(cls):

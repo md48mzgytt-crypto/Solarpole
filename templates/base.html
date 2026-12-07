@@ -3,11 +3,19 @@
 <html lang="{{ LANG }}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}{% endblock %} · SolarPole</title>
   <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/icons/bootstrap-icons.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="manifest" href="{% static 'manifest.webmanifest' %}">
+  <link rel="icon" type="image/png" href="{% static 'icons/favicon-32.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'icons/apple-touch-icon.png' %}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SolarPole">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
   <meta name="theme-color" content="#f2f2f7">
   <meta name="view-transition" content="same-origin">
   <script type="speculationrules">
@@ -61,8 +69,9 @@
 {% endwith %}
 
 <main class="sp-main">
+  {% if test_copy %}<div class="sp-testcopy no-print"><i class="bi bi-cone-striped"></i> {% translate "TEST COPY — demo data, reset at every update. Do not enter real data here." %}</div>{% endif %}
   <div class="sp-topbar">
-    <button type="button" class="btn btn-icon d-lg-none me-2 no-print" onclick="document.body.classList.add('nav-open')" aria-label="Menu"><i class="bi bi-list"></i></button>
+    <button type="button" class="btn btn-icon sp-menu-btn me-2 no-print" onclick="document.body.classList.add('nav-open')" aria-label="Menu"><i class="bi bi-list"></i></button>
     <div class="flex-grow-1">
       <h1 class="h4 mb-0">{% block heading %}{% endblock %}</h1>
       {% block subheading %}{% endblock %}

@@ -34,7 +34,13 @@ Spec requirements covered: CAT-01/02 (data model), MAT-01/02/03, STK-01 → STK-
 - Purchase order status follows receipts automatically: sent → partly received → fully received.
 - Inventory: blind count sheet (system quantity not printed), differences posted as adjustments on validation (Administrator only).
 
-## Installation on the client PC (Windows 10/11)
+## Online (iPad) — recommended
+
+SolarPole runs online on Render, with a PostgreSQL database, https and automatic updates from GitHub. It is used on the iPad through Safari, added to the home screen so it opens full-screen like an app.
+Everything is prepared: `render.yaml` (live program + database + test copy), `build.sh`, the GitHub Actions tests, and `CLAUDE.md` (the rules Claude Code follows when the client asks for changes).
+**Step-by-step setup: see [DEPLOY.md](DEPLOY.md).**
+
+## Installation on a Windows PC (offline alternative)
 
 1. Install **Python 3.12 or newer** from python.org (tick “Add python.exe to PATH”).
 2. Copy the `solarpole` folder to e.g. `C:\SolarPole`.

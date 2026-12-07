@@ -84,11 +84,11 @@ msgstr "Ajustement : ajouter une quantité"
 msgid "Adjustment: remove quantity"
 msgstr "Ajustement : retirer une quantité"
 
-#: templates/base.html:55
+#: templates/base.html:63
 msgid "Administration"
 msgstr "Administration"
 
-#: core/models.py:58
+#: core/models.py:65
 msgid "Administrator"
 msgstr "Administrateur"
 
@@ -131,7 +131,7 @@ msgid "Amount (FCFA)"
 msgstr "Montant (FCFA)"
 
 #: templates/analytics/dashboard.html:2 templates/analytics/dashboard.html:3
-#: templates/base.html:48 templates/base.html:49
+#: templates/base.html:56 templates/base.html:57
 msgid "Analytics"
 msgstr "Analyses"
 
@@ -202,11 +202,11 @@ msgstr "Annulée"
 msgid "Cash"
 msgstr "Espèces"
 
-#: templates/base.html:25
+#: templates/base.html:33
 msgid "Catalogue"
 msgstr "Catalogue"
 
-#: templates/base.html:27 templates/catalogue/category_list.html:2
+#: templates/base.html:35 templates/catalogue/category_list.html:2
 #: templates/catalogue/category_list.html:3
 msgid "Categories"
 msgstr "Catégories"
@@ -220,7 +220,7 @@ msgstr "Catégorie"
 msgid "Category saved."
 msgstr "Catégorie enregistrée."
 
-#: templates/base.html:82 templates/registration/password_change_form.html:2
+#: templates/base.html:91 templates/registration/password_change_form.html:2
 #: templates/registration/password_change_form.html:3
 msgid "Change password"
 msgstr "Changer le mot de passe"
@@ -258,11 +258,11 @@ msgstr "Soldée"
 msgid "Code"
 msgstr "Code"
 
-#: templates/base.html:51
+#: templates/base.html:59
 msgid "Coming next"
 msgstr "Prochainement"
 
-#: core/models.py:47 templates/base.html:56 templates/core/settings.html:2
+#: core/models.py:50 templates/base.html:64 templates/core/settings.html:2
 #: templates/core/settings.html:3
 msgid "Company settings"
 msgstr "Paramètres société"
@@ -322,7 +322,7 @@ msgstr "Retour client"
 msgid "Customs"
 msgstr "Douane"
 
-#: templates/base.html:23 templates/dashboard.html:2
+#: templates/base.html:31 templates/dashboard.html:2
 #: templates/dashboard.html:3
 msgid "Dashboard"
 msgstr "Tableau de bord"
@@ -402,7 +402,7 @@ msgstr "Modifier la commande"
 msgid "Email"
 msgstr "E-mail"
 
-#: config/settings.py:89
+#: config/settings.py:116
 msgid "English"
 msgstr "Anglais"
 
@@ -449,11 +449,11 @@ msgstr ""
 msgid "Freight"
 msgstr "Fret"
 
-#: config/settings.py:89
+#: config/settings.py:116
 msgid "French"
 msgstr "Français"
 
-#: core/forms.py:23
+#: core/forms.py:47
 msgid "From"
 msgstr "Du"
 
@@ -482,7 +482,7 @@ msgstr "Valeur marchandise en FCFA"
 msgid "In"
 msgstr "Entrée"
 
-#: templates/registration/login.html:13
+#: templates/registration/login.html:22
 msgid "Incorrect username or password."
 msgstr "Identifiant ou mot de passe incorrect."
 
@@ -498,7 +498,7 @@ msgstr "Inventaire"
 msgid "Inventory count sheet"
 msgstr "Fiche de comptage d'inventaire"
 
-#: templates/base.html:34 templates/stock/inventory_list.html:2
+#: templates/base.html:42 templates/stock/inventory_list.html:2
 #: templates/stock/inventory_list.html:3
 msgid "Inventory counts"
 msgstr "Inventaires"
@@ -545,7 +545,7 @@ msgstr "Article %(code)s enregistré."
 msgid "Item, reference, lot, serial number"
 msgstr "Article, référence, lot, n° de série"
 
-#: templates/base.html:26 templates/catalogue/category_list.html:6
+#: templates/base.html:34 templates/catalogue/category_list.html:6
 #: templates/catalogue/item_list.html:2 templates/catalogue/item_list.html:3
 msgid "Items"
 msgstr "Articles"
@@ -578,7 +578,7 @@ msgstr "Derniers mouvements"
 msgid "Lead time (days)"
 msgstr "Délai (jours)"
 
-#: core/models.py:39
+#: core/models.py:42
 msgid "Leave off: an issue larger than the stock available is refused."
 msgstr ""
 "Laisser désactivé : une sortie supérieure au stock disponible est refusée."
@@ -611,16 +611,16 @@ msgstr "Emplacement"
 msgid "Location saved."
 msgstr "Emplacement enregistré."
 
-#: templates/base.html:35 templates/stock/location_list.html:2
+#: templates/base.html:43 templates/stock/location_list.html:2
 #: templates/stock/location_list.html:3
 msgid "Locations"
 msgstr "Emplacements"
 
-#: templates/registration/login.html:17
+#: templates/registration/login.html:26
 msgid "Log in"
 msgstr "Se connecter"
 
-#: templates/base.html:83
+#: templates/base.html:92
 msgid "Log out"
 msgstr "Se déconnecter"
 
@@ -657,7 +657,7 @@ msgstr "Mouvement"
 msgid "Movement recorded."
 msgstr "Mouvement enregistré."
 
-#: templates/base.html:32
+#: templates/base.html:40
 msgid "Movements"
 msgstr "Mouvements"
 
@@ -704,7 +704,7 @@ msgstr "Nouvel emplacement"
 msgid "New model"
 msgstr "Nouveau modèle"
 
-#: templates/base.html:33 templates/stock/movement_list.html:4
+#: templates/base.html:41 templates/stock/movement_list.html:4
 msgid "New movement"
 msgstr "Nouveau mouvement"
 
@@ -858,7 +858,7 @@ msgstr "Stock initial (avec coût unitaire)"
 msgid "Opening stock needs a unit cost."
 msgstr "Le stock initial nécessite un coût unitaire."
 
-#: core/models.py:58
+#: core/models.py:65
 msgid "Operator"
 msgstr "Opérateur"
 
@@ -924,7 +924,7 @@ msgstr "Payé"
 msgid "Partly received"
 msgstr "Reçue partiellement"
 
-#: templates/registration/login.html:15
+#: templates/registration/login.html:24
 msgid "Password"
 msgstr "Mot de passe"
 
@@ -941,7 +941,7 @@ msgstr "Règlements"
 msgid "Phone"
 msgstr "Téléphone"
 
-#: templates/base.html:28 templates/catalogue/pole_model_list.html:2
+#: templates/base.html:36 templates/catalogue/pole_model_list.html:2
 #: templates/catalogue/pole_model_list.html:3
 msgid "Pole models"
 msgstr "Modèles de poteaux"
@@ -963,11 +963,11 @@ msgstr ""
 "pas été compté. À la validation par un administrateur, les écarts sont "
 "passés en ajustements d'inventaire."
 
-#: production/apps.py:8 templates/base.html:43
+#: production/apps.py:8 templates/base.html:51
 msgid "Production"
 msgstr "Production"
 
-#: templates/registration/login.html:11
+#: templates/registration/login.html:19
 msgid "Production and stock management"
 msgstr "Gestion de production et de stock"
 
@@ -988,7 +988,7 @@ msgstr "Bon de commande"
 msgid "Purchase order %(n)s saved."
 msgstr "Bon de commande %(n)s enregistré."
 
-#: templates/base.html:38 templates/purchasing/order_list.html:2
+#: templates/base.html:46 templates/purchasing/order_list.html:2
 #: templates/purchasing/order_list.html:3
 #: templates/purchasing/supplier_detail.html:19
 msgid "Purchase orders"
@@ -1013,7 +1013,7 @@ msgstr ""
 msgid "Purchases this month"
 msgstr "Achats du mois"
 
-#: templates/base.html:37
+#: templates/base.html:45
 msgid "Purchasing"
 msgstr "Achats"
 
@@ -1066,7 +1066,7 @@ msgstr ""
 msgid "Receipt validated: stock and average costs updated."
 msgstr "Réception validée : stock et CMUP mis à jour."
 
-#: templates/base.html:39 templates/purchasing/order_detail.html:30
+#: templates/base.html:47 templates/purchasing/order_detail.html:30
 msgid "Receipts"
 msgstr "Réceptions"
 
@@ -1112,7 +1112,7 @@ msgstr "Remarques"
 msgid "Return to supplier"
 msgstr "Retour fournisseur"
 
-#: templates/base.html:52
+#: templates/base.html:60
 msgid "Sales"
 msgstr "Ventes"
 
@@ -1188,12 +1188,12 @@ msgstr "Statut"
 msgid "Still expected"
 msgstr "Encore attendu"
 
-#: templates/analytics/dashboard.html:40 templates/base.html:30
+#: templates/analytics/dashboard.html:40 templates/base.html:38
 #: templates/catalogue/item_list.html:18 templates/dashboard.html:31
 msgid "Stock"
 msgstr "Stock"
 
-#: templates/base.html:31 templates/stock/by_location.html:2
+#: templates/base.html:39 templates/stock/by_location.html:2
 #: templates/stock/by_location.html:3
 msgid "Stock by location"
 msgstr "Stock par emplacement"
@@ -1239,7 +1239,7 @@ msgstr "Facture fournisseur"
 msgid "Supplier invoice saved."
 msgstr "Facture fournisseur enregistrée."
 
-#: templates/base.html:40 templates/purchasing/invoice_list.html:2
+#: templates/base.html:48 templates/purchasing/invoice_list.html:2
 #: templates/purchasing/invoice_list.html:3
 #: templates/purchasing/supplier_detail.html:22
 msgid "Supplier invoices"
@@ -1249,7 +1249,7 @@ msgstr "Factures fournisseurs"
 msgid "Supplier saved."
 msgstr "Fournisseur enregistré."
 
-#: templates/base.html:41 templates/purchasing/supplier_list.html:2
+#: templates/base.html:49 templates/purchasing/supplier_list.html:2
 #: templates/purchasing/supplier_list.html:3
 msgid "Suppliers"
 msgstr "Fournisseurs"
@@ -1303,7 +1303,7 @@ msgstr "Cette commande ne peut pas être réceptionnée dans son statut actuel."
 msgid "This receipt is already validated."
 msgstr "Cette réception est déjà validée."
 
-#: core/forms.py:24
+#: core/forms.py:48
 msgid "To"
 msgstr "Au"
 
@@ -1405,11 +1405,11 @@ msgstr "Mis à jour automatiquement à chaque réception."
 msgid "User"
 msgstr "Utilisateur"
 
-#: templates/registration/login.html:14
+#: templates/registration/login.html:23
 msgid "Username"
 msgstr "Identifiant"
 
-#: templates/base.html:57
+#: templates/base.html:65
 msgid "Users"
 msgstr "Utilisateurs"
 
@@ -1457,7 +1457,7 @@ msgstr "actif"
 msgid "address"
 msgstr "adresse"
 
-#: core/models.py:38
+#: core/models.py:41
 msgid "allow negative stock"
 msgstr "autoriser le stock négatif"
 
@@ -1490,7 +1490,7 @@ msgstr "code"
 msgid "company name"
 msgstr "raison sociale"
 
-#: core/models.py:43 core/models.py:44
+#: core/models.py:46 core/models.py:47
 msgid "company settings"
 msgstr "paramètres société"
 
@@ -1621,7 +1621,7 @@ msgstr "kilogramme"
 msgid "landed unit cost (FCFA)"
 msgstr "coût de revient unitaire (FCFA)"
 
-#: core/models.py:62
+#: core/models.py:69
 msgid "language"
 msgstr "langue"
 
@@ -1642,7 +1642,7 @@ msgstr "emplacement"
 msgid "locations"
 msgstr "emplacements"
 
-#: core/models.py:36
+#: core/models.py:37
 msgid "logo"
 msgstr "logo"
 
@@ -1790,7 +1790,7 @@ msgstr "référence"
 msgid "reorder quantity"
 msgstr "quantité de réapprovisionnement"
 
-#: core/models.py:61
+#: core/models.py:68
 msgid "role"
 msgstr "rôle"
 
@@ -1895,11 +1895,11 @@ msgstr "prix unitaire (devise de la commande)"
 msgid "user"
 msgstr "utilisateur"
 
-#: core/models.py:65
+#: core/models.py:72
 msgid "user profile"
 msgstr "profil utilisateur"
 
-#: core/models.py:66
+#: core/models.py:73
 msgid "user profiles"
 msgstr "profils utilisateurs"
 
@@ -2578,7 +2578,7 @@ msgstr "Coût par modèle de poteau"
 msgid "Cost per pole: actual and standard"
 msgstr "Coût par poteau : réel et standard"
 
-#: production/views.py:45 templates/base.html:46
+#: production/views.py:45 templates/base.html:54
 msgid "Cost settings"
 msgstr "Paramètres de coûts"
 
@@ -2643,7 +2643,7 @@ msgstr "Non conforme"
 msgid "Failed quality check"
 msgstr "Non conformes au contrôle"
 
-#: templates/base.html:45 templates/production/order_detail.html:82
+#: templates/base.html:53 templates/production/order_detail.html:82
 #: templates/production/pole_stock.html:2
 #: templates/production/pole_stock.html:3
 msgid "Finished poles"
@@ -3005,7 +3005,7 @@ msgstr "Ordre de fabrication %(n)s créé."
 msgid "Production order cancelled."
 msgstr "Ordre de fabrication annulé."
 
-#: templates/base.html:44 templates/production/order_list.html:2
+#: templates/base.html:52 templates/production/order_list.html:2
 #: templates/production/order_list.html:3
 msgid "Production orders"
 msgstr "Ordres de fabrication"
@@ -3465,6 +3465,48 @@ msgstr "6 mois"
 #: templates/production/bom.html:41
 msgid "no stock item"
 msgstr "hors stock"
+
+#: templates/core/settings.html:16
+msgid "Download"
+msgstr "Télécharger"
+
+#: templates/core/settings.html:15
+msgid ""
+"Downloads a complete copy of all records (items, stock, purchases, "
+"production, poles, users). Keep one copy a week outside the server, e.g. on "
+"a USB key or in a cloud drive."
+msgstr ""
+"Télécharge une copie complète de toutes les données (articles, stock, "
+"achats, production, poteaux, utilisateurs). Gardez une copie par semaine "
+"hors du serveur, par exemple sur une clé USB ou dans un espace de stockage "
+"en ligne."
+
+#: templates/core/settings.html:14
+msgid "Full backup of the data"
+msgstr "Sauvegarde complète des données"
+
+#: core/forms.py:16
+msgid "Logo"
+msgstr "Logo"
+
+#: core/forms.py:17
+msgid "PNG or JPG, at most 500 KB. Shown on printed documents."
+msgstr "PNG ou JPG, 500 Ko maximum. Affiché sur les documents imprimés."
+
+#: core/forms.py:18
+msgid "Remove the logo"
+msgstr "Supprimer le logo"
+
+#: templates/base.html:72 templates/registration/login.html:20
+msgid ""
+"TEST COPY — demo data, reset at every update. Do not enter real data here."
+msgstr ""
+"COPIE DE TEST — données de démonstration, remises à zéro à chaque mise à "
+"jour. Ne saisissez pas de vraies données ici."
+
+#: core/forms.py:28
+msgid "The logo is too large (500 KB maximum)."
+msgstr "Le logo est trop lourd (500 Ko maximum)."
 
 #~ msgid "0 = last coat applied, 1 = paint 1, 2 = paint 2"
 #~ msgstr ""

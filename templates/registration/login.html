@@ -1,14 +1,23 @@
 {% load i18n static %}<!DOCTYPE html>
 {% get_current_language as LANG %}
-<html lang="{{ LANG }}"><head><meta charset="utf-8"><title>SolarPole</title>
+<html lang="{{ LANG }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>SolarPole</title>
 <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
 <link rel="stylesheet" href="{% static 'vendor/icons/bootstrap-icons.min.css' %}">
-<link rel="stylesheet" href="{% static 'css/app.css' %}"></head>
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="manifest" href="{% static 'manifest.webmanifest' %}">
+  <link rel="icon" type="image/png" href="{% static 'icons/favicon-32.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'icons/apple-touch-icon.png' %}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SolarPole">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
 <body class="sp-login">
 <div class="card">
   <div class="text-center mb-3"><span class="ico ico-amber" style="width:64px;height:64px;border-radius:18px;font-size:2rem"><i class="bi bi-sun-fill"></i></span></div>
   <h1 class="h4 mb-1 text-center">SolarPole</h1>
   <p class="text-muted small text-center">{% if company.company_name %}{{ company.company_name }}{% else %}{% translate "Production and stock management" %}{% endif %}</p>
+  {% if test_copy %}<div class="alert alert-warning py-2 small text-center">{% translate "TEST COPY — demo data, reset at every update. Do not enter real data here." %}<br>admin / admin123</div>{% endif %}
   <form method="post">{% csrf_token %}
     {% if form.errors %}<div class="alert alert-danger py-2">{% translate "Incorrect username or password." %}</div>{% endif %}
     <div class="mb-3"><label class="form-label">{% translate "Username" %}</label><input name="username" class="form-control" autofocus required></div>

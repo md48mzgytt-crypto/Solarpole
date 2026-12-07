@@ -15,7 +15,7 @@
 <form method="post" id="designer-form">{% csrf_token %}{{ form.design_json }}
 {% include "partials/form_errors.html" %}
 <div class="row g-3">
-  <div class="col-xxl-8 col-xl-7 designer-editor">
+  <div class="col-lg-7 col-xxl-8 designer-editor">
     <div class="card mb-3"><div class="card-header bg-white fw-semibold">{% translate "General" %}</div><div class="card-body"><fieldset {% if read_only %}disabled{% endif %}><div class="row">
       {% field form.code "col-md-3" %}{% field form.name_fr "col-md-5" %}{% field form.name_en "col-md-4" %}
       {% field form.construction "col-md-5" %}{% field form.led_w "col-md-2" %}{% field form.panel_wp "col-md-2" %}{% field form.battery_wh "col-md-3" %}
@@ -62,7 +62,7 @@
     </div>
   </div>
 
-  <div class="col-xxl-4 col-xl-5">
+  <div class="col-lg-5 col-xxl-4">
     <div class="designer-sticky">
       <div class="card mb-3"><div class="card-body p-2">
         <svg id="pole-svg" class="designer-svg" xmlns="http://www.w3.org/2000/svg"></svg>

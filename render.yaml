@@ -1,0 +1,55 @@
+# Render Blueprint — creates the live program, its database and a test copy in one go.
+# Render dashboard → New → Blueprint → choose this GitHub repository.
+services:
+  # Live program used by the client (real data).
+  - type: web
+    name: solarpole
+    runtime: python
+    plan: starter            # 0.5 CPU / 512 MB
+    region: frankfurt        # closest Render region to Central Africa
+    branch: main
+    autoDeployTrigger: checksPass   # deploy only after the automatic tests pass on GitHub
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application --workers 2 --timeout 60
+    healthCheckPath: /healthz/
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: solarpole-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ALLOWED_HOSTS          # add the client's own domain here later, e.g. gestion.entreprise.cm
+        value: ""
+      - key: SOLARPOLE_ADMIN_USER  # first administrator, created on the first deploy only
+        sync: false
+      - key: SOLARPOLE_ADMIN_PASSWORD
+        sync: false
+
+  # Test copy: try changes here first. Free plan, demo data rebuilt at every start, never real data.
+  - type: web
+    name: solarpole-test
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: test
+    autoDeployTrigger: checksPass
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input
+    startCommand: bash start-test-copy.sh
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SOLARPOLE_TEST_COPY
+        value: "1"
+
+databases:
+  - name: solarpole-db
+    plan: basic-256mb
+    region: frankfurt
+    databaseName: solarpole
+    user: solarpole
+    postgresMajorVersion: "16"

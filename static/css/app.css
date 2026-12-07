@@ -64,7 +64,7 @@ a { text-decoration: none; transition: color .2s; }
 body.scrolled .sp-topbar { border-bottom-color: var(--ios-sep); }
 .sp-topbar h1 { font-size: 1.6rem; }
 .sp-backdrop { display: none; }
-@media (max-width: 991.98px) {
+@media (max-width: 1279.98px) {
   .sp-sidebar { transform: translateX(-105%); box-shadow: 0 10px 40px rgba(0,0,0,.2); }
   body.nav-open .sp-sidebar { transform: none; }
   body.nav-open .sp-backdrop { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.25); z-index: 1030; animation: sp-fade-in .3s ease; }
@@ -224,3 +224,25 @@ a.card:active { transform: scale(.98); }
 .chart-data[open] summary::before { transform: rotate(90deg); }
 .segmented a { text-decoration: none; border-radius: 7px; padding: .22rem .7rem; font-size: .8rem; font-weight: 600; color: var(--ios-label); transition: background .25s var(--spring); }
 .segmented a.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+/* Test copy banner */
+.sp-testcopy { position: sticky; top: 0; z-index: 1030; margin: 0 -1.75rem; padding: .45rem 1.75rem; text-align: center; font-weight: 700; font-size: .85rem;
+  background: repeating-linear-gradient(-45deg, #ffcc00, #ffcc00 14px, #ffd633 14px, #ffd633 28px); color: #3a2a00; }
+
+/* iPad home-screen app: keep content clear of the status bar and rounded corners */
+@supports (padding: env(safe-area-inset-top)) {
+  .sp-topbar { padding-top: max(.9rem, env(safe-area-inset-top)); }
+  .sp-sidebar { padding-top: max(.5rem, env(safe-area-inset-top)); padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
+  .sp-main { padding-bottom: max(3rem, env(safe-area-inset-bottom)); }
+}
+/* Touch: bigger tap targets on tablets, no grey flash on tap */
+* { -webkit-tap-highlight-color: transparent; }
+@media (pointer: coarse) {
+  .sp-sidebar a { padding-top: .6rem; padding-bottom: .6rem; }
+  .btn-sm { padding-top: .45rem; padding-bottom: .45rem; }
+  .form-control, .form-select { min-height: 44px; font-size: 16px; } /* 16px stops Safari zooming into fields */
+  .table td, .table th { padding-top: .7rem; padding-bottom: .7rem; }
+}
+
+.sp-menu-btn { display: none !important; }
+@media (max-width: 1279.98px) { .sp-menu-btn { display: inline-flex !important; } }
