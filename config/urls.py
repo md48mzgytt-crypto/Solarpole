@@ -7,6 +7,7 @@ from core import views as core
 from production import views as prd
 from analytics import views as ana
 from purchasing import views as pur
+from sales import views as sal
 from stock import views as stk
 
 urlpatterns = [
@@ -75,6 +76,21 @@ urlpatterns = [
     path("purchasing/invoices/new/", pur.invoice_edit, name="invoice_new"),
     path("purchasing/invoices/<int:pk>/", pur.invoice_detail, name="invoice_detail"),
     path("purchasing/invoices/<int:pk>/edit/", pur.invoice_edit, name="invoice_edit"),
+
+    # Sales & distribution
+    path("sales/customers/", sal.customer_list, name="customer_list"),
+    path("sales/customers/new/", sal.customer_edit, name="customer_new"),
+    path("sales/customers/<int:pk>/", sal.customer_detail, name="customer_detail"),
+    path("sales/customers/<int:pk>/edit/", sal.customer_edit, name="customer_edit"),
+    path("sales/", sal.sale_list, name="sale_list"),
+    path("sales/new/", sal.sale_edit, name="sale_new"),
+    path("sales/<int:pk>/", sal.sale_detail, name="sale_detail"),
+    path("sales/<int:pk>/edit/", sal.sale_edit, name="sale_edit"),
+    path("sales/<int:pk>/print/", sal.sale_print, name="sale_print"),
+    path("sales/<int:pk>/<str:action>/", sal.sale_action, name="sale_action"),
+    path("sales/deliveries/", sal.delivery_list, name="delivery_list"),
+    path("sales/deliveries/<int:pk>/", sal.delivery_detail, name="delivery_detail"),
+    path("sales/deliveries/<int:pk>/print/", sal.delivery_print, name="delivery_print"),
 
     path("logo/", core.company_logo, name="company_logo"),
     path("healthz/", core.healthz, name="healthz"),

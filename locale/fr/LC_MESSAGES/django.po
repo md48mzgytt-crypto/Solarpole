@@ -22,14 +22,14 @@ msgstr ""
 "%(item)s : la quantité reçue (%(qty)s) dépasse les %(rem)s encore attendus "
 "sur la commande."
 
-#: templates/dashboard.html:12
+#: templates/dashboard.html:13
 #, python-format
 msgid "%(n)s active item"
 msgid_plural "%(n)s active items"
 msgstr[0] "%(n)s article actif"
 msgstr[1] "%(n)s articles actifs"
 
-#: templates/dashboard.html:24
+#: templates/dashboard.html:25
 #, python-format
 msgid "%(n)s overdue invoice"
 msgid_plural "%(n)s overdue invoices"
@@ -68,7 +68,7 @@ msgstr "Actif"
 msgid "Active items"
 msgstr "Articles actifs"
 
-#: templates/purchasing/order_form.html:24
+#: templates/purchasing/order_form.html:24 templates/sales/sale_form.html:25
 msgid "Add a line"
 msgstr "Ajouter une ligne"
 
@@ -84,7 +84,7 @@ msgstr "Ajustement : ajouter une quantité"
 msgid "Adjustment: remove quantity"
 msgstr "Ajustement : retirer une quantité"
 
-#: templates/base.html:63
+#: templates/base.html:66
 msgid "Administration"
 msgstr "Administration"
 
@@ -110,7 +110,7 @@ msgid "All locations"
 msgstr "Tous les emplacements"
 
 #: templates/production/pole_stock.html:17
-#: templates/purchasing/order_list.html:8
+#: templates/purchasing/order_list.html:8 templates/sales/sale_list.html:8
 msgid "All statuses"
 msgstr "Tous les statuts"
 
@@ -123,15 +123,16 @@ msgstr "Tous les types"
 #: templates/purchasing/order_detail.html:24
 #: templates/purchasing/order_list.html:12
 #: templates/purchasing/order_print.html:12
+#: templates/sales/sale_detail.html:37 templates/sales/sale_print.html:12
 msgid "Amount"
 msgstr "Montant"
 
-#: templates/purchasing/order_list.html:12
+#: templates/purchasing/order_list.html:12 templates/sales/sale_detail.html:60
 msgid "Amount (FCFA)"
 msgstr "Montant (FCFA)"
 
 #: templates/analytics/dashboard.html:2 templates/analytics/dashboard.html:3
-#: templates/base.html:56 templates/base.html:57
+#: templates/base.html:62 templates/base.html:63
 msgid "Analytics"
 msgstr "Analyses"
 
@@ -159,10 +160,12 @@ msgstr "Solde"
 
 #: templates/purchasing/supplier_detail.html:16
 #: templates/purchasing/supplier_list.html:7
+#: templates/sales/customer_detail.html:11
+#: templates/sales/customer_list.html:7
 msgid "Balance due"
 msgstr "Solde dû"
 
-#: purchasing/models.py:231
+#: purchasing/models.py:231 sales/models.py:219
 msgid "Bank transfer"
 msgstr "Virement bancaire"
 
@@ -181,24 +184,28 @@ msgstr "CMUP après"
 
 #: templates/catalogue/item_form.html:19
 #: templates/production/order_form.html:14
-#: templates/purchasing/order_form.html:27 templates/simple_form.html:11
+#: templates/purchasing/order_form.html:27 templates/sales/sale_form.html:28
+#: templates/simple_form.html:11
 msgid "Cancel"
 msgstr "Annuler"
 
 #: templates/production/order_detail.html:10
 #: templates/purchasing/order_detail.html:12
+#: templates/sales/sale_detail.html:12
 msgid "Cancel order"
 msgstr "Annuler la commande"
 
 #: templates/purchasing/order_detail.html:12
+#: templates/sales/sale_detail.html:12
 msgid "Cancel this order?"
 msgstr "Annuler cette commande ?"
 
-#: production/models.py:75 purchasing/models.py:59
+#: production/models.py:75 purchasing/models.py:59 sales/models.py:177
+#: sales/models.py:58
 msgid "Cancelled"
 msgstr "Annulée"
 
-#: purchasing/models.py:231
+#: purchasing/models.py:231 sales/models.py:219
 msgid "Cash"
 msgstr "Espèces"
 
@@ -220,7 +227,7 @@ msgstr "Catégorie"
 msgid "Category saved."
 msgstr "Catégorie enregistrée."
 
-#: templates/base.html:91 templates/registration/password_change_form.html:2
+#: templates/base.html:94 templates/registration/password_change_form.html:2
 #: templates/registration/password_change_form.html:3
 msgid "Change password"
 msgstr "Changer le mot de passe"
@@ -229,7 +236,7 @@ msgstr "Changer le mot de passe"
 msgid "Checked by"
 msgstr "Contrôlé par"
 
-#: purchasing/models.py:231
+#: purchasing/models.py:231 sales/models.py:219
 msgid "Cheque"
 msgstr "Chèque"
 
@@ -238,6 +245,7 @@ msgid "Choose the destination location."
 msgstr "Choisissez l'emplacement de destination."
 
 #: templates/purchasing/order_detail.html:11
+#: templates/sales/sale_detail.html:11
 msgid "Close order"
 msgstr "Solder la commande"
 
@@ -245,7 +253,7 @@ msgstr "Solder la commande"
 msgid "Close this order? Remaining quantities will not be received."
 msgstr "Solder cette commande ? Les quantités restantes ne seront pas reçues."
 
-#: purchasing/models.py:59
+#: purchasing/models.py:59 sales/models.py:58
 msgid "Closed"
 msgstr "Soldée"
 
@@ -253,22 +261,20 @@ msgstr "Soldée"
 #: templates/catalogue/category_list.html:6
 #: templates/catalogue/item_list.html:18
 #: templates/purchasing/order_print.html:12
+#: templates/sales/delivery_print.html:14 templates/sales/sale_print.html:12
 #: templates/stock/by_location.html:11 templates/stock/inventory_print.html:6
 #: templates/stock/location_list.html:6
 msgid "Code"
 msgstr "Code"
 
-#: templates/base.html:59
-msgid "Coming next"
-msgstr "Prochainement"
-
-#: core/models.py:50 templates/base.html:64 templates/core/settings.html:2
+#: core/models.py:50 templates/base.html:67 templates/core/settings.html:2
 #: templates/core/settings.html:3
 msgid "Company settings"
 msgstr "Paramètres société"
 
 #: templates/purchasing/supplier_detail.html:10
 #: templates/purchasing/supplier_list.html:7
+#: templates/sales/customer_list.html:7
 msgid "Contact"
 msgstr "Contact"
 
@@ -332,7 +338,11 @@ msgstr "Tableau de bord"
 #: templates/purchasing/order_list.html:12
 #: templates/purchasing/order_print.html:8
 #: templates/purchasing/receipt_list.html:6
-#: templates/stock/inventory_list.html:6 templates/stock/movement_list.html:12
+#: templates/sales/customer_detail.html:14
+#: templates/sales/delivery_list.html:6 templates/sales/delivery_print.html:8
+#: templates/sales/sale_detail.html:59 templates/sales/sale_list.html:12
+#: templates/sales/sale_print.html:8 templates/stock/inventory_list.html:6
+#: templates/stock/movement_list.html:12
 msgid "Date"
 msgstr "Date"
 
@@ -340,7 +350,7 @@ msgstr "Date"
 msgid "Default supplier"
 msgstr "Fournisseur par défaut"
 
-#: templates/purchasing/order_form.html:14
+#: templates/purchasing/order_form.html:14 templates/sales/sale_form.html:14
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -353,6 +363,7 @@ msgid "Delete this draft receipt?"
 msgstr "Supprimer ce brouillon de réception ?"
 
 #: templates/purchasing/order_print.html:12
+#: templates/sales/delivery_print.html:14 templates/sales/sale_print.html:12
 msgid "Description"
 msgstr "Désignation"
 
@@ -365,7 +376,7 @@ msgid "Difference"
 msgstr "Écart"
 
 #: production/models.py:74 purchasing/models.py:141 purchasing/models.py:58
-#: stock/models.py:84
+#: sales/models.py:177 sales/models.py:57 stock/models.py:84
 msgid "Draft"
 msgstr "Brouillon"
 
@@ -386,6 +397,7 @@ msgstr "Date d'échéance"
 #: templates/purchasing/invoice_detail.html:5
 #: templates/purchasing/order_detail.html:8
 #: templates/purchasing/supplier_detail.html:5
+#: templates/sales/customer_detail.html:6 templates/sales/sale_detail.html:8
 #: templates/stock/location_list.html:8
 msgid "Edit"
 msgstr "Modifier"
@@ -394,7 +406,7 @@ msgstr "Modifier"
 msgid "Edit item"
 msgstr "Modifier l'article"
 
-#: templates/purchasing/order_form.html:3
+#: templates/purchasing/order_form.html:3 templates/sales/sale_form.html:3
 msgid "Edit order"
 msgstr "Modifier la commande"
 
@@ -402,7 +414,7 @@ msgstr "Modifier la commande"
 msgid "Email"
 msgstr "E-mail"
 
-#: config/settings.py:116
+#: config/settings.py:117
 msgid "English"
 msgstr "Anglais"
 
@@ -418,7 +430,7 @@ msgstr "Saisissez le taux de change de cette devise."
 msgid "Exchange rate"
 msgstr "Taux de change"
 
-#: templates/dashboard.html:38 templates/purchasing/order_list.html:12
+#: templates/dashboard.html:53 templates/purchasing/order_list.html:12
 #: templates/purchasing/order_print.html:9
 msgid "Expected"
 msgstr "Attendu"
@@ -428,7 +440,8 @@ msgstr "Attendu"
 #: templates/production/pole_stock.html:18
 #: templates/purchasing/order_list.html:10
 #: templates/purchasing/supplier_list.html:6
-#: templates/stock/movement_list.html:10
+#: templates/sales/customer_list.html:6 templates/sales/delivery_list.html:5
+#: templates/sales/sale_list.html:10 templates/stock/movement_list.html:10
 msgid "Filter"
 msgstr "Filtrer"
 
@@ -449,7 +462,7 @@ msgstr ""
 msgid "Freight"
 msgstr "Fret"
 
-#: config/settings.py:116
+#: config/settings.py:117
 msgid "French"
 msgstr "Français"
 
@@ -519,18 +532,19 @@ msgstr "Facture"
 msgid "Invoice date"
 msgstr "Date de facture"
 
-#: templates/purchasing/order_print.html:17
+#: templates/purchasing/order_print.html:17 templates/sales/sale_print.html:18
 msgid "Issued by"
 msgstr "Émis par"
 
 #: analytics/views.py:251 analytics/views.py:259 production/forms.py:25
 #: production/forms.py:43 purchasing/forms.py:36 stock/forms.py:32
-#: templates/analytics/dashboard.html:40 templates/dashboard.html:31
+#: templates/analytics/dashboard.html:40 templates/dashboard.html:46
 #: templates/production/bom.html:17 templates/production/order_detail.html:33
 #: templates/purchasing/order_detail.html:24
 #: templates/purchasing/order_form.html:14
 #: templates/purchasing/receipt_detail.html:28
-#: templates/stock/by_location.html:11 templates/stock/inventory_detail.html:9
+#: templates/sales/sale_detail.html:38 templates/stock/by_location.html:11
+#: templates/stock/inventory_detail.html:9
 #: templates/stock/inventory_print.html:6
 #: templates/stock/movement_list.html:12
 msgid "Item"
@@ -550,7 +564,7 @@ msgstr "Article, référence, lot, n° de série"
 msgid "Items"
 msgstr "Articles"
 
-#: templates/dashboard.html:15
+#: templates/dashboard.html:16
 msgid "Items under minimum"
 msgstr "Articles sous le minimum"
 
@@ -570,7 +584,7 @@ msgstr "Frais d'approche (fret, douane, transit, autres)"
 msgid "Landed unit cost (FCFA)"
 msgstr "Coût de revient unitaire (FCFA)"
 
-#: templates/dashboard.html:54
+#: templates/dashboard.html:69
 msgid "Latest movements"
 msgstr "Derniers mouvements"
 
@@ -593,7 +607,7 @@ msgstr ""
 msgid "Line value (FCFA)"
 msgstr "Valeur ligne (FCFA)"
 
-#: templates/purchasing/order_form.html:11
+#: templates/purchasing/order_form.html:11 templates/sales/sale_form.html:11
 msgid "Lines"
 msgstr "Lignes"
 
@@ -620,7 +634,7 @@ msgstr "Emplacements"
 msgid "Log in"
 msgstr "Se connecter"
 
-#: templates/base.html:92
+#: templates/base.html:95
 msgid "Log out"
 msgstr "Se déconnecter"
 
@@ -640,11 +654,11 @@ msgstr "Marquer comme envoyée"
 msgid "Min."
 msgstr "Min."
 
-#: templates/catalogue/item_detail.html:12 templates/dashboard.html:31
+#: templates/catalogue/item_detail.html:12 templates/dashboard.html:46
 msgid "Minimum"
 msgstr "Minimum"
 
-#: purchasing/models.py:232
+#: purchasing/models.py:232 sales/models.py:220
 msgid "Mobile money"
 msgstr "Mobile money"
 
@@ -663,7 +677,7 @@ msgstr "Mouvements"
 
 #: analytics/views.py:254 templates/catalogue/item_list.html:18
 #: templates/purchasing/supplier_list.html:7
-#: templates/stock/location_list.html:6
+#: templates/sales/customer_list.html:7 templates/stock/location_list.html:6
 msgid "Name"
 msgstr "Nom"
 
@@ -758,11 +772,11 @@ msgstr "Aucun mouvement pour cet article."
 msgid "No movements found."
 msgstr "Aucun mouvement trouvé."
 
-#: templates/dashboard.html:57
+#: templates/dashboard.html:72
 msgid "No movements yet."
 msgstr "Aucun mouvement."
 
-#: templates/dashboard.html:40
+#: templates/dashboard.html:55
 msgid "No open orders."
 msgstr "Aucune commande en cours."
 
@@ -790,7 +804,7 @@ msgstr "Aucune réception."
 msgid "No stock in this location."
 msgstr "Aucun stock dans cet emplacement."
 
-#: templates/dashboard.html:50
+#: templates/dashboard.html:65
 msgid "No stock yet."
 msgstr "Pas encore de stock."
 
@@ -815,13 +829,15 @@ msgstr "Note"
 msgid "Nothing received yet."
 msgstr "Rien de reçu pour le moment."
 
-#: templates/dashboard.html:33
+#: templates/dashboard.html:48
 msgid "Nothing under its minimum stock."
 msgstr "Aucun article sous son stock minimum."
 
 #: templates/production/order_list.html:10
 #: templates/purchasing/order_list.html:12
 #: templates/purchasing/receipt_list.html:6
+#: templates/sales/customer_detail.html:14
+#: templates/sales/delivery_list.html:6 templates/sales/sale_list.html:12
 #: templates/stock/inventory_list.html:6
 msgid "Number"
 msgstr "Numéro"
@@ -830,7 +846,7 @@ msgstr "Numéro"
 msgid "Number or supplier"
 msgstr "Numéro ou fournisseur"
 
-#: purchasing/views.py:68
+#: purchasing/views.py:68 sales/views.py:70
 msgid "Only a draft order can be changed."
 msgstr "Seule une commande en brouillon peut être modifiée."
 
@@ -838,7 +854,7 @@ msgstr "Seule une commande en brouillon peut être modifiée."
 msgid "Only an administrator can validate an inventory."
 msgstr "Seul un administrateur peut valider un inventaire."
 
-#: templates/dashboard.html:19
+#: templates/dashboard.html:20
 msgid "Open purchase orders"
 msgstr "Commandes en cours"
 
@@ -862,7 +878,8 @@ msgstr "Le stock initial nécessite un coût unitaire."
 msgid "Operator"
 msgstr "Opérateur"
 
-#: templates/dashboard.html:38 templates/production/order_detail.html:98
+#: templates/dashboard.html:36 templates/dashboard.html:53
+#: templates/production/order_detail.html:98
 #: templates/production/pole_stock.html:20
 #: templates/purchasing/invoice_list.html:11
 #: templates/purchasing/receipt_detail.html:4
@@ -870,7 +887,7 @@ msgstr "Opérateur"
 msgid "Order"
 msgstr "Commande"
 
-#: purchasing/views.py:114
+#: purchasing/views.py:114 sales/views.py:118
 msgid "Order cancelled."
 msgstr "Commande annulée."
 
@@ -883,10 +900,11 @@ msgid "Order marked as sent to the supplier."
 msgstr "Commande marquée comme envoyée au fournisseur."
 
 #: templates/purchasing/order_detail.html:24
+#: templates/sales/sale_detail.html:37
 msgid "Ordered"
 msgstr "Commandé"
 
-#: templates/dashboard.html:37
+#: templates/dashboard.html:52
 msgid "Orders awaiting delivery"
 msgstr "Commandes en attente de livraison"
 
@@ -902,7 +920,7 @@ msgstr "Sortie"
 msgid "Overdue"
 msgstr "En retard"
 
-#: templates/dashboard.html:23
+#: templates/dashboard.html:24
 msgid "Owed to suppliers"
 msgstr "Dû aux fournisseurs"
 
@@ -917,6 +935,8 @@ msgstr "Page %(n)s sur %(total)s"
 
 #: templates/purchasing/invoice_detail.html:12
 #: templates/purchasing/invoice_list.html:11
+#: templates/sales/customer_detail.html:14 templates/sales/sale_detail.html:32
+#: templates/sales/sale_print.html:15
 msgid "Paid"
 msgstr "Payé"
 
@@ -928,16 +948,18 @@ msgstr "Reçue partiellement"
 msgid "Password"
 msgstr "Mot de passe"
 
-#: purchasing/views.py:232
+#: purchasing/views.py:232 sales/views.py:136
 msgid "Payment recorded."
 msgstr "Règlement enregistré."
 
 #: templates/purchasing/invoice_detail.html:17
+#: templates/sales/sale_detail.html:54
 msgid "Payments"
 msgstr "Règlements"
 
 #: templates/purchasing/supplier_detail.html:11
 #: templates/purchasing/supplier_list.html:7
+#: templates/sales/customer_list.html:7
 msgid "Phone"
 msgstr "Téléphone"
 
@@ -948,6 +970,7 @@ msgstr "Modèles de poteaux"
 
 #: templates/purchasing/order_detail.html:6
 #: templates/purchasing/receipt_detail.html:5
+#: templates/sales/delivery_detail.html:5 templates/sales/sale_detail.html:6
 #: templates/stock/by_location.html:4
 msgid "Print"
 msgstr "Imprimer"
@@ -979,7 +1002,7 @@ msgstr "Sortie production"
 msgid "Production output"
 msgstr "Entrée production"
 
-#: templates/dashboard.html:6 templates/purchasing/order_detail.html:3
+#: templates/dashboard.html:7 templates/purchasing/order_detail.html:3
 msgid "Purchase order"
 msgstr "Bon de commande"
 
@@ -1009,7 +1032,7 @@ msgstr ""
 " Un mouvement enregistré ne se modifie pas : corrigez-le par un mouvement "
 "inverse."
 
-#: templates/dashboard.html:20
+#: templates/dashboard.html:21
 msgid "Purchases this month"
 msgstr "Achats du mois"
 
@@ -1018,21 +1041,23 @@ msgid "Purchasing"
 msgstr "Achats"
 
 #: templates/purchasing/order_print.html:12
+#: templates/sales/delivery_print.html:14 templates/sales/sale_print.html:12
 msgid "Qty"
 msgstr "Qté"
 
-#: purchasing/services.py:73
+#: purchasing/services.py:73 sales/services.py:125
 msgid "Quantities cannot be negative."
 msgstr "Les quantités ne peuvent pas être négatives."
 
 #: analytics/views.py:251 analytics/views.py:259 production/forms.py:44
 #: stock/forms.py:36 templates/production/order_list.html:10
-#: templates/purchasing/order_form.html:14 templates/stock/by_location.html:11
-#: templates/stock/movement_list.html:12
+#: templates/purchasing/order_form.html:14 templates/sales/sale_form.html:14
+#: templates/stock/by_location.html:11 templates/stock/movement_list.html:12
 msgid "Quantity"
 msgstr "Quantité"
 
-#: production/services.py:70 stock/services.py:51 stock/services.py:82
+#: production/services.py:70 sales/forms.py:49 stock/services.py:51
+#: stock/services.py:82
 msgid "Quantity must be greater than zero."
 msgstr "La quantité doit être supérieure à zéro."
 
@@ -1095,12 +1120,13 @@ msgstr "Enregistrer et saisir un autre"
 msgid "Record payment"
 msgstr "Enregistrer le règlement"
 
-#: templates/catalogue/item_detail.html:32
+#: templates/catalogue/item_detail.html:32 templates/sales/sale_detail.html:62
 #: templates/stock/movement_list.html:12
 msgid "Reference"
 msgstr "Référence"
 
 #: templates/purchasing/order_detail.html:24
+#: templates/sales/sale_detail.html:37
 msgid "Remaining"
 msgstr "Reste"
 
@@ -1111,10 +1137,6 @@ msgstr "Remarques"
 #: stock/models.py:33
 msgid "Return to supplier"
 msgstr "Retour fournisseur"
-
-#: templates/base.html:60
-msgid "Sales"
-msgstr "Ventes"
 
 #: templates/catalogue/item_form.html:18
 #: templates/catalogue/pole_designer.html:11 templates/core/settings.html:10
@@ -1132,7 +1154,7 @@ msgstr "Enregistrer et calculer les coûts"
 msgid "Save counts"
 msgstr "Enregistrer les comptages"
 
-#: templates/purchasing/order_form.html:26
+#: templates/purchasing/order_form.html:26 templates/sales/sale_form.html:27
 msgid "Save order"
 msgstr "Enregistrer la commande"
 
@@ -1145,6 +1167,7 @@ msgid "Scrap / loss"
 msgstr "Rebut / perte"
 
 #: templates/purchasing/supplier_list.html:6
+#: templates/sales/customer_list.html:6 templates/sales/delivery_list.html:5
 msgid "Search"
 msgstr "Rechercher"
 
@@ -1152,7 +1175,7 @@ msgstr "Rechercher"
 msgid "Search code or name"
 msgstr "Rechercher un code ou un nom"
 
-#: templates/dashboard.html:16
+#: templates/dashboard.html:17
 msgid "See list"
 msgstr "Voir la liste"
 
@@ -1164,11 +1187,12 @@ msgstr "Envoyée"
 msgid "Settings"
 msgstr "Paramètres"
 
-#: core/views.py:87
+#: core/views.py:94
 msgid "Settings saved."
 msgstr "Paramètres enregistrés."
 
 #: templates/purchasing/order_print.html:17
+#: templates/sales/delivery_print.html:19 templates/sales/sale_print.html:18
 msgid "Signature and stamp"
 msgstr "Signature et cachet"
 
@@ -1176,11 +1200,14 @@ msgstr "Signature et cachet"
 msgid "Source and destination locations must be different."
 msgstr "L'emplacement de départ et celui d'arrivée doivent être différents."
 
-#: templates/dashboard.html:38 templates/production/order_detail.html:83
+#: templates/dashboard.html:36 templates/dashboard.html:53
+#: templates/production/order_detail.html:83
 #: templates/production/order_list.html:10
 #: templates/purchasing/order_list.html:12
 #: templates/purchasing/receipt_list.html:6
-#: templates/stock/inventory_list.html:6
+#: templates/sales/customer_detail.html:14
+#: templates/sales/delivery_list.html:6 templates/sales/sale_list.html:12
+#: templates/sales/sale_list.html:8 templates/stock/inventory_list.html:6
 msgid "Status"
 msgstr "Statut"
 
@@ -1189,7 +1216,7 @@ msgid "Still expected"
 msgstr "Encore attendu"
 
 #: templates/analytics/dashboard.html:40 templates/base.html:38
-#: templates/catalogue/item_list.html:18 templates/dashboard.html:31
+#: templates/catalogue/item_list.html:18 templates/dashboard.html:46
 msgid "Stock"
 msgstr "Stock"
 
@@ -1206,19 +1233,19 @@ msgstr "Fiche de stock"
 msgid "Stock movements"
 msgstr "Mouvements de stock"
 
-#: templates/catalogue/item_detail.html:14 templates/dashboard.html:11
+#: templates/catalogue/item_detail.html:14 templates/dashboard.html:12
 msgid "Stock value"
 msgstr "Valeur du stock"
 
-#: templates/dashboard.html:45
+#: templates/dashboard.html:60
 msgid "Stock value by category"
 msgstr "Valeur du stock par catégorie"
 
-#: templates/dashboard.html:31
+#: templates/dashboard.html:46
 msgid "Suggested order"
 msgstr "Commande suggérée"
 
-#: analytics/views.py:249 purchasing/views.py:39 templates/dashboard.html:38
+#: analytics/views.py:249 purchasing/views.py:39 templates/dashboard.html:53
 #: templates/purchasing/invoice_list.html:11
 #: templates/purchasing/order_list.html:12
 #: templates/purchasing/order_print.html:11
@@ -1287,7 +1314,7 @@ msgstr ""
 "sur les devis et factures."
 
 #: catalogue/views.py:118 core/permissions.py:16 core/permissions.py:26
-#: purchasing/views.py:110
+#: purchasing/views.py:110 sales/views.py:115
 msgid "This action is reserved for administrators."
 msgstr "Cette action est réservée aux administrateurs."
 
@@ -1307,14 +1334,16 @@ msgstr "Cette réception est déjà validée."
 msgid "To"
 msgstr "Au"
 
-#: templates/dashboard.html:30
+#: templates/dashboard.html:45
 msgid "To reorder"
 msgstr "À réapprovisionner"
 
 #: templates/production/bom.html:37 templates/production/order_detail.html:100
-#: templates/production/pole_detail.html:18
+#: templates/production/pole_detail.html:19
 #: templates/purchasing/order_detail.html:26
 #: templates/purchasing/order_print.html:15
+#: templates/sales/customer_detail.html:14 templates/sales/sale_detail.html:42
+#: templates/sales/sale_list.html:12 templates/sales/sale_print.html:14
 msgid "Total"
 msgstr "Total"
 
@@ -1385,6 +1414,7 @@ msgstr "Coût unitaire FCFA (stock initial)"
 #: templates/purchasing/order_detail.html:24
 #: templates/purchasing/order_print.html:12
 #: templates/purchasing/receipt_detail.html:28
+#: templates/sales/sale_detail.html:37 templates/sales/sale_print.html:12
 msgid "Unit price"
 msgstr "Prix unitaire"
 
@@ -1409,7 +1439,7 @@ msgstr "Utilisateur"
 msgid "Username"
 msgstr "Identifiant"
 
-#: templates/base.html:65
+#: templates/base.html:68
 msgid "Users"
 msgstr "Utilisateurs"
 
@@ -1435,7 +1465,7 @@ msgstr ""
 "Valider cette réception ? Le stock sera mis à jour et la réception "
 "verrouillée."
 
-#: purchasing/models.py:141 stock/models.py:84
+#: purchasing/models.py:141 sales/models.py:177 stock/models.py:84
 msgid "Validated"
 msgstr "Validé"
 
@@ -1443,17 +1473,18 @@ msgstr "Validé"
 #: analytics/views.py:251 analytics/views.py:259
 #: templates/analytics/dashboard.html:40 templates/catalogue/item_list.html:18
 #: templates/production/order_detail.html:33
-#: templates/stock/by_location.html:11 templates/stock/inventory_detail.html:9
+#: templates/sales/delivery_list.html:6 templates/stock/by_location.html:11
+#: templates/stock/inventory_detail.html:9
 #: templates/stock/movement_list.html:12
 msgid "Value"
 msgstr "Valeur"
 
 #: catalogue/models.py:110 catalogue/models.py:57 purchasing/models.py:33
-#: stock/models.py:20
+#: sales/models.py:31 stock/models.py:20
 msgid "active"
 msgstr "actif"
 
-#: core/models.py:31 purchasing/models.py:32
+#: core/models.py:31 purchasing/models.py:32 sales/models.py:30
 msgid "address"
 msgstr "adresse"
 
@@ -1462,6 +1493,7 @@ msgid "allow negative stock"
 msgstr "autoriser le stock négatif"
 
 #: production/models.py:168 purchasing/models.py:203 purchasing/models.py:236
+#: sales/models.py:224
 msgid "amount (FCFA)"
 msgstr "montant (FCFA)"
 
@@ -1494,7 +1526,7 @@ msgstr "raison sociale"
 msgid "company settings"
 msgstr "paramètres société"
 
-#: purchasing/models.py:24
+#: purchasing/models.py:24 sales/models.py:25
 msgid "contact person"
 msgstr "interlocuteur"
 
@@ -1534,7 +1566,7 @@ msgstr "fournisseur par défaut"
 msgid "due date"
 msgstr "date d'échéance"
 
-#: core/models.py:33 purchasing/models.py:26
+#: core/models.py:33 purchasing/models.py:26 sales/models.py:27
 msgid "email"
 msgstr "e-mail"
 
@@ -1654,7 +1686,7 @@ msgstr "lot"
 msgid "lots tracked"
 msgstr "suivi par lot"
 
-#: purchasing/models.py:237
+#: purchasing/models.py:237 sales/models.py:225
 msgid "method"
 msgstr "mode"
 
@@ -1666,7 +1698,7 @@ msgstr "mètre"
 msgid "minimum stock"
 msgstr "stock minimum"
 
-#: purchasing/models.py:23 stock/models.py:18
+#: purchasing/models.py:23 sales/models.py:24 stock/models.py:18
 msgid "name"
 msgstr "nom"
 
@@ -1685,11 +1717,12 @@ msgstr "note"
 
 #: catalogue/models.py:111 catalogue/models.py:58 production/models.py:87
 #: purchasing/models.py:154 purchasing/models.py:204 purchasing/models.py:71
+#: sales/models.py:186 sales/models.py:32 sales/models.py:68
 msgid "notes"
 msgstr "notes"
 
 #: production/models.py:78 purchasing/models.py:143 purchasing/models.py:62
-#: stock/models.py:86
+#: sales/models.py:179 sales/models.py:61 stock/models.py:86
 msgid "number"
 msgstr "numéro"
 
@@ -1697,7 +1730,7 @@ msgstr "numéro"
 msgid "order"
 msgstr "ordre"
 
-#: purchasing/models.py:64
+#: purchasing/models.py:64 sales/models.py:63
 msgid "order date"
 msgstr "date de commande"
 
@@ -1717,7 +1750,7 @@ msgstr "autres frais (FCFA)"
 msgid "panel power (Wp)"
 msgstr "puissance panneau (Wc)"
 
-#: purchasing/models.py:235
+#: purchasing/models.py:235 sales/models.py:223
 msgid "payment date"
 msgstr "date de règlement"
 
@@ -1725,7 +1758,7 @@ msgstr "date de règlement"
 msgid "payment terms (days)"
 msgstr "délai de paiement (jours)"
 
-#: core/models.py:32 purchasing/models.py:25
+#: core/models.py:32 purchasing/models.py:25 sales/models.py:26
 msgid "phone"
 msgstr "téléphone"
 
@@ -1734,7 +1767,7 @@ msgid "piece"
 msgstr "pièce"
 
 #: catalogue/models.py:114 catalogue/models.py:181 production/models.py:181
-#: production/models.py:79
+#: production/models.py:79 sales/models.py:129
 msgid "pole model"
 msgstr "modèle de poteau"
 
@@ -1750,7 +1783,8 @@ msgstr "bon de commande"
 msgid "purchase orders"
 msgstr "bons de commande"
 
-#: catalogue/models.py:212 purchasing/models.py:115 stock/models.py:57
+#: catalogue/models.py:212 purchasing/models.py:115 sales/models.py:133
+#: stock/models.py:57
 msgid "quantity"
 msgstr "quantité"
 
@@ -1774,7 +1808,7 @@ msgstr "ligne de réception"
 msgid "receipt lines"
 msgstr "lignes de réception"
 
-#: templates/dashboard.html:41
+#: templates/dashboard.html:56
 msgid "receipt not yet validated"
 msgstr "réception non validée"
 
@@ -1782,7 +1816,7 @@ msgstr "réception non validée"
 msgid "recorded at"
 msgstr "enregistré le"
 
-#: purchasing/models.py:238 stock/models.py:60
+#: purchasing/models.py:238 sales/models.py:226 stock/models.py:60
 msgid "reference"
 msgstr "référence"
 
@@ -1807,7 +1841,8 @@ msgid "set"
 msgstr "lot / kit"
 
 #: production/models.py:186 production/models.py:86 purchasing/models.py:153
-#: purchasing/models.py:70 stock/models.py:89
+#: purchasing/models.py:70 sales/models.py:185 sales/models.py:67
+#: stock/models.py:89
 msgid "status"
 msgstr "statut"
 
@@ -1859,7 +1894,7 @@ msgstr "quantité système"
 msgid "target margin (%)"
 msgstr "marge cible (%)"
 
-#: core/models.py:34 purchasing/models.py:31
+#: core/models.py:34 purchasing/models.py:31 sales/models.py:29
 msgid "tax ID (NIU)"
 msgstr "NIU"
 
@@ -2048,7 +2083,7 @@ msgstr "Galvanisé"
 #: catalogue/views.py:102 templates/production/bom.html:42
 #: templates/production/order_detail.html:104
 #: templates/production/order_detail.html:113
-#: templates/production/pole_detail.html:17
+#: templates/production/pole_detail.html:18
 msgid "Galvanised, no paint"
 msgstr "Galvanisé, sans peinture"
 
@@ -2455,8 +2490,8 @@ msgstr ""
 
 #: templates/production/order_detail.html:83
 #: templates/production/order_detail.html:98
-#: templates/production/pole_detail.html:15
-#: templates/production/pole_stock.html:20
+#: templates/production/pole_detail.html:16
+#: templates/production/pole_stock.html:20 templates/sales/sale_detail.html:34
 msgid "Cost"
 msgstr "Coût"
 
@@ -2534,11 +2569,11 @@ msgstr "Modifier les taux horaires et les frais généraux"
 
 #: templates/production/bom.html:41 templates/production/order_detail.html:113
 #: templates/production/order_detail.html:69
-#: templates/production/pole_detail.html:15
+#: templates/production/pole_detail.html:16
 msgid "Coat"
 msgstr "Couche"
 
-#: templates/production/pole_detail.html:15
+#: templates/production/pole_detail.html:16
 msgid "Colour"
 msgstr "Couleur"
 
@@ -2594,7 +2629,8 @@ msgstr "Créer l'OF"
 msgid "Cutting"
 msgstr "Découpe"
 
-#: production/models.py:178
+#: production/models.py:178 templates/sales/sale_detail.html:33
+#: templates/sales/sale_detail.html:37
 msgid "Delivered"
 msgstr "Livré"
 
@@ -2635,7 +2671,7 @@ msgstr "Frais ajouté."
 msgid "Extra costs"
 msgstr "Frais directs"
 
-#: templates/production/pole_detail.html:12
+#: templates/production/pole_detail.html:13
 msgid "Failed"
 msgstr "Non conforme"
 
@@ -2707,7 +2743,7 @@ msgstr "Main-d'œuvre"
 msgid "Last issue"
 msgstr "Dernière sortie"
 
-#: templates/production/pole_detail.html:15
+#: templates/production/pole_detail.html:16
 msgid "Litres"
 msgstr "Litres"
 
@@ -2890,11 +2926,11 @@ msgstr "Les quantités de peinture ne peuvent pas être négatives."
 msgid "Paint used"
 msgstr "Peinture utilisée"
 
-#: templates/production/pole_detail.html:14
+#: templates/production/pole_detail.html:15
 msgid "Paint used on this pole"
 msgstr "Peinture utilisée sur ce poteau"
 
-#: templates/production/pole_detail.html:12
+#: templates/production/pole_detail.html:13
 msgid "Passed"
 msgstr "Conforme"
 
@@ -2937,7 +2973,8 @@ msgstr "Peinture prévue"
 msgid "Planned start"
 msgstr "Début prévu"
 
-#: production/forms.py:33 templates/production/order_list.html:10
+#: production/forms.py:33 sales/forms.py:29
+#: templates/production/order_list.html:10 templates/sales/sale_form.html:14
 msgid "Pole model"
 msgstr "Modèle de poteau"
 
@@ -2973,7 +3010,8 @@ msgstr ""
 msgid "Produced on"
 msgstr "Produit le"
 
-#: templates/production/pole_detail.html:15
+#: templates/production/pole_detail.html:16
+#: templates/sales/sale_detail.html:37
 msgid "Product"
 msgstr "Produit"
 
@@ -3036,7 +3074,7 @@ msgstr "Poteaux finis vers"
 msgid "Quality"
 msgstr "Qualité"
 
-#: templates/production/pole_detail.html:12
+#: templates/production/pole_detail.html:13
 msgid "Quality check"
 msgstr "Contrôle qualité"
 
@@ -3497,7 +3535,7 @@ msgstr "PNG ou JPG, 500 Ko maximum. Affiché sur les documents imprimés."
 msgid "Remove the logo"
 msgstr "Supprimer le logo"
 
-#: templates/base.html:72 templates/registration/login.html:20
+#: templates/base.html:75 templates/registration/login.html:20
 msgid ""
 "TEST COPY — demo data, reset at every update. Do not enter real data here."
 msgstr ""
@@ -3507,6 +3545,548 @@ msgstr ""
 #: core/forms.py:28
 msgid "The logo is too large (500 KB maximum)."
 msgstr "Le logo est trop lourd (500 Ko maximum)."
+
+#: templates/sales/delivery_detail.html:33
+#, python-format
+msgid "%(n)s pole(s) delivered"
+msgstr "%(n)s poteau(x) livré(s)"
+
+#: templates/sales/sale_detail.html:37
+msgid "Available now"
+msgstr "Disponible"
+
+#: templates/sales/delivery_detail.html:51
+msgid "Cancel delivery note"
+msgstr "Annuler le bon de livraison"
+
+#: templates/sales/delivery_detail.html:51
+msgid "Cancel this delivery note?"
+msgstr "Annuler ce bon de livraison ?"
+
+#: templates/sales/customer_list.html:7
+msgid "City"
+msgstr "Ville"
+
+#: templates/sales/sale_detail.html:11
+msgid "Close this order? The remaining quantities will not be delivered."
+msgstr ""
+"Clôturer cette commande ? Les quantités restantes ne seront pas livrées."
+
+#: templates/sales/sale_detail.html:9
+msgid "Confirm order"
+msgstr "Confirmer la commande"
+
+#: sales/forms.py:19 sales/views.py:39 templates/dashboard.html:36
+#: templates/sales/delivery_list.html:6 templates/sales/delivery_print.html:12
+#: templates/sales/sale_list.html:12 templates/sales/sale_print.html:11
+msgid "Customer"
+msgstr "Client"
+
+#: templates/sales/delivery_print.html:9 templates/sales/sale_detail.html:45
+msgid "Customer reference"
+msgstr "Référence client"
+
+#: templates/base.html:59 templates/sales/customer_list.html:2
+#: templates/sales/customer_list.html:3
+msgid "Customers"
+msgstr "Clients"
+
+#: templates/sales/delivery_print.html:8
+msgid "DELIVERY NOTE"
+msgstr "BON DE LIVRAISON"
+
+#: templates/sales/delivery_print.html:19
+msgid "Delivered by"
+msgstr "Livré par"
+
+#: templates/sales/customer_detail.html:11
+msgid "Delivered minus paid. Negative means a deposit was received."
+msgstr ""
+"Livré moins payé. Un montant négatif signifie qu'un acompte a été reçu."
+
+#: templates/production/pole_detail.html:12
+msgid "Delivered to"
+msgstr "Livré à"
+
+#: templates/sales/delivery_print.html:13 templates/sales/sale_detail.html:46
+msgid "Delivery address / site"
+msgstr "Adresse / chantier de livraison"
+
+#: templates/sales/delivery_detail.html:14
+msgid "Delivery date"
+msgstr "Date de livraison"
+
+#: templates/sales/delivery_detail.html:3
+msgid "Delivery note"
+msgstr "Bon de livraison"
+
+#: templates/base.html:58 templates/sales/delivery_list.html:2
+#: templates/sales/delivery_list.html:3 templates/sales/sale_detail.html:50
+msgid "Delivery notes"
+msgstr "Bons de livraison"
+
+#: templates/dashboard.html:36 templates/sales/sale_list.html:12
+#: templates/sales/sale_print.html:9
+msgid "Delivery planned"
+msgstr "Livraison prévue"
+
+#: templates/sales/delivery_detail.html:39
+msgid "In stock at this location"
+msgstr "En stock à cet emplacement"
+
+#: templates/sales/delivery_detail.html:14
+msgid "Items taken from"
+msgstr "Articles pris dans"
+
+#: templates/sales/sale_detail.html:34
+msgid "Margin on delivered goods"
+msgstr "Marge sur le livré"
+
+#: templates/sales/sale_detail.html:61
+msgid "Method"
+msgstr "Mode"
+
+#: templates/sales/customer_list.html:4
+msgid "New customer"
+msgstr "Nouveau client"
+
+#: templates/sales/customer_detail.html:7 templates/sales/sale_form.html:2
+#: templates/sales/sale_form.html:3 templates/sales/sale_list.html:4
+msgid "New sales order"
+msgstr "Nouvelle commande client"
+
+#: templates/sales/customer_list.html:9
+msgid "No customers yet."
+msgstr "Aucun client pour l'instant."
+
+#: templates/sales/delivery_list.html:8
+msgid "No delivery notes yet."
+msgstr "Aucun bon de livraison pour l'instant."
+
+#: templates/sales/sale_detail.html:56
+msgid "No payment yet."
+msgstr "Aucun paiement pour l'instant."
+
+#: templates/sales/delivery_detail.html:30
+msgid "No pole of this model is in stock with a passed quality check."
+msgstr "Aucun poteau de ce modèle en stock avec un contrôle qualité réussi."
+
+#: templates/sales/customer_detail.html:20
+msgid "No poles delivered yet."
+msgstr "Aucun poteau livré pour l'instant."
+
+#: templates/sales/customer_detail.html:16 templates/sales/sale_list.html:15
+msgid "No sales orders yet."
+msgstr "Aucune commande client pour l'instant."
+
+#: templates/sales/sale_detail.html:52
+msgid "Nothing delivered yet."
+msgstr "Rien de livré pour l'instant."
+
+#: templates/dashboard.html:38
+msgid "Nothing waiting to be delivered."
+msgstr "Rien en attente de livraison."
+
+#: templates/sales/sale_list.html:7
+msgid "Number or customer"
+msgstr "Numéro ou client"
+
+#: templates/sales/delivery_list.html:5
+msgid "Number, order or customer"
+msgstr "Numéro, commande ou client"
+
+#: templates/sales/sale_print.html:8
+msgid "ORDER CONFIRMATION"
+msgstr "CONFIRMATION DE COMMANDE"
+
+#: sales/forms.py:31 templates/sales/sale_form.html:14
+msgid "Or item (lamp, panel, kit…)"
+msgstr "Ou article (lampe, panneau, kit…)"
+
+#: templates/sales/sale_detail.html:31
+msgid "Order total"
+msgstr "Total de la commande"
+
+#: templates/sales/sale_detail.html:38
+msgid "Pole"
+msgstr "Poteau"
+
+#: templates/sales/customer_detail.html:17
+msgid "Poles delivered to this customer"
+msgstr "Poteaux livrés à ce client"
+
+#: templates/dashboard.html:31
+msgid "Poles ready to sell"
+msgstr "Poteaux prêts à vendre"
+
+#: templates/sales/sale_detail.html:26
+msgid "Prepare delivery note"
+msgstr "Préparer le bon de livraison"
+
+#: templates/sales/sale_form.html:9
+msgid ""
+"Prices are in FCFA. On each line choose a pole model (delivered by serial "
+"number) or an item such as a lamp, a panel or a kit (delivered by quantity)."
+msgstr ""
+"Prix en FCFA. Sur chaque ligne, choisissez un modèle de poteau (livré par "
+"numéro de série) ou un article comme une lampe, un panneau ou un kit (livré "
+"en quantité)."
+
+#: templates/sales/delivery_detail.html:37
+#: templates/sales/delivery_detail.html:41
+msgid "Quantity delivered"
+msgstr "Quantité livrée"
+
+#: templates/sales/sale_detail.html:23
+msgid "Ready to deliver?"
+msgstr "Prêt à livrer ?"
+
+#: templates/sales/delivery_detail.html:15
+msgid "Received by"
+msgstr "Reçu par"
+
+#: templates/sales/delivery_print.html:19
+msgid "Received in good condition by"
+msgstr "Reçu en bon état par"
+
+#: templates/sales/sale_detail.html:63
+msgid "Record payment or deposit"
+msgstr "Enregistrer un paiement ou un acompte"
+
+#: templates/base.html:56
+msgid "Sales & distribution"
+msgstr "Ventes et distribution"
+
+#: templates/dashboard.html:6 templates/sales/delivery_list.html:6
+#: templates/sales/delivery_print.html:9 templates/sales/sale_detail.html:3
+msgid "Sales order"
+msgstr "Commande client"
+
+#: templates/base.html:57 templates/sales/customer_detail.html:13
+#: templates/sales/sale_list.html:2 templates/sales/sale_list.html:3
+msgid "Sales orders"
+msgstr "Commandes clients"
+
+#: templates/dashboard.html:35
+msgid "Sales orders to deliver"
+msgstr "Commandes clients à livrer"
+
+#: templates/sales/delivery_detail.html:49
+msgid "Save draft"
+msgstr "Enregistrer le brouillon"
+
+#: templates/dashboard.html:32
+msgid "See finished poles"
+msgstr "Voir les poteaux finis"
+
+#: templates/sales/delivery_print.html:14
+msgid "Serial numbers"
+msgstr "Numéros de série"
+
+#: templates/sales/delivery_detail.html:24
+msgid "Still to deliver"
+msgstr "Reste à livrer"
+
+#: templates/sales/sale_detail.html:32 templates/sales/sale_list.html:12
+#: templates/sales/sale_print.html:16
+msgid "Still to pay"
+msgstr "Reste à payer"
+
+#: sales/forms.py:64 templates/sales/sale_detail.html:24
+msgid "Take lamps and items from"
+msgstr "Prendre les lampes et articles dans"
+
+#: templates/sales/delivery_detail.html:11
+msgid ""
+"Tick the poles that leave the yard, check the quantities of lamps and items,"
+" then validate. Stock only changes at validation."
+msgstr ""
+"Cochez les poteaux qui quittent le parc, vérifiez les quantités de lampes et"
+" d'articles, puis validez. Le stock ne change qu'à la validation."
+
+#: templates/sales/sale_form.html:14
+msgid "Unit price (FCFA)"
+msgstr "Prix unitaire (FCFA)"
+
+#: templates/sales/delivery_detail.html:50
+msgid "Validate delivery"
+msgstr "Valider la livraison"
+
+#: templates/sales/delivery_detail.html:50
+msgid ""
+"Validate this delivery? Stock will be updated and the poles marked as "
+"delivered."
+msgstr ""
+"Valider cette livraison ? Le stock sera mis à jour et les poteaux marqués "
+"comme livrés."
+
+#: templates/sales/delivery_detail.html:16
+#: templates/sales/delivery_print.html:17
+msgid "Vehicle / driver"
+msgstr "Véhicule / chauffeur"
+
+#: sales/apps.py:8
+msgid "Sales"
+msgstr "Ventes"
+
+#: sales/services.py:128
+#, python-format
+msgid ""
+"%(code)s: %(qty)s to deliver is more than the %(rem)s still to deliver on "
+"the order."
+msgstr ""
+"%(code)s : %(qty)s à livrer dépasse les %(rem)s restant à livrer sur la "
+"commande."
+
+#: sales/services.py:134
+#, python-format
+msgid "%(code)s: choose exactly one serial number for each pole delivered."
+msgstr "%(code)s : choisissez exactement un numéro de série par poteau livré."
+
+#: sales/views.py:199
+#, python-format
+msgid "%(code)s: enter a valid quantity."
+msgstr "%(code)s : saisissez une quantité valide."
+
+#: sales/services.py:82
+msgid ""
+"A draft delivery note already exists for this order. Validate or cancel it "
+"first."
+msgstr ""
+"Un bon de livraison brouillon existe déjà pour cette commande. Validez-le ou"
+" annulez-le d'abord."
+
+#: sales/services.py:47
+msgid "Add at least one line before confirming."
+msgstr "Ajoutez au moins une ligne avant de confirmer."
+
+#: sales/services.py:57
+msgid ""
+"An order that has been delivered, even partly, cannot be cancelled. Close it"
+" instead."
+msgstr ""
+"Une commande livrée, même en partie, ne peut pas être annulée. Clôturez-la à"
+" la place."
+
+#: sales/forms.py:46
+msgid "Choose a pole model or an item."
+msgstr "Choisissez un modèle de poteau ou un article."
+
+#: sales/forms.py:44
+msgid "Choose either a pole model or an item on each line, not both."
+msgstr ""
+"Choisissez soit un modèle de poteau, soit un article sur chaque ligne, pas "
+"les deux."
+
+#: sales/views.py:130
+msgid "Confirm the order before recording a payment."
+msgstr "Confirmez la commande avant d'enregistrer un paiement."
+
+#: sales/models.py:57
+msgid "Confirmed"
+msgstr "Confirmée"
+
+#: sales/views.py:37
+msgid "Customer saved."
+msgstr "Client enregistré."
+
+#: sales/views.py:180
+msgid "Delivery note cancelled."
+msgstr "Bon de livraison annulé."
+
+#: sales/views.py:214
+msgid "Delivery note saved."
+msgstr "Bon de livraison enregistré."
+
+#: sales/views.py:212
+msgid "Delivery validated: stock updated and poles marked as delivered."
+msgstr "Livraison validée : stock mis à jour et poteaux marqués comme livrés."
+
+#: sales/services.py:120
+msgid "Enter at least one quantity to deliver."
+msgstr "Saisissez au moins une quantité à livrer."
+
+#: sales/models.py:58
+msgid "Fully delivered"
+msgstr "Entièrement livrée"
+
+#: sales/services.py:104
+msgid "Only a draft delivery note can be cancelled."
+msgstr "Seul un bon de livraison brouillon peut être annulé."
+
+#: sales/services.py:45
+msgid "Only a draft order can be confirmed."
+msgstr "Seule une commande brouillon peut être confirmée."
+
+#: sales/services.py:70
+msgid "Only a partly delivered order can be closed."
+msgstr "Seule une commande partiellement livrée peut être clôturée."
+
+#: sales/views.py:121
+msgid "Order closed; the remaining quantities will not be delivered."
+msgstr "Commande clôturée ; les quantités restantes ne seront pas livrées."
+
+#: sales/views.py:112
+msgid "Order confirmed. You can now prepare a delivery note."
+msgstr ""
+"Commande confirmée. Vous pouvez maintenant préparer un bon de livraison."
+
+#: sales/models.py:57
+msgid "Partly delivered"
+msgstr "Partiellement livrée"
+
+#: sales/services.py:142
+#, python-format
+msgid "Pole %(sn)s failed the quality check and cannot be delivered."
+msgstr ""
+"Le poteau %(sn)s a échoué au contrôle qualité et ne peut pas être livré."
+
+#: sales/services.py:138
+#, python-format
+msgid "Pole %(sn)s is not a %(code)s."
+msgstr "Le poteau %(sn)s n'est pas un %(code)s."
+
+#: sales/services.py:140
+#, python-format
+msgid "Pole %(sn)s is not in stock any more."
+msgstr "Le poteau %(sn)s n'est plus en stock."
+
+#: sales/forms.py:51
+msgid "Poles are sold by whole units."
+msgstr "Les poteaux se vendent à l'unité entière."
+
+#: sales/views.py:87
+#, python-format
+msgid "Sales order %(n)s saved."
+msgstr "Commande client %(n)s enregistrée."
+
+#: sales/forms.py:103
+msgid "The amount must be greater than zero."
+msgstr "Le montant doit être supérieur à zéro."
+
+#: sales/forms.py:54
+msgid "The price cannot be negative."
+msgstr "Le prix ne peut pas être négatif."
+
+#: sales/services.py:114
+msgid "This delivery note is already validated or cancelled."
+msgstr "Ce bon de livraison est déjà validé ou annulé."
+
+#: sales/services.py:117 sales/services.py:80
+msgid "This order cannot be delivered in its current status."
+msgstr "Cette commande ne peut pas être livrée dans son statut actuel."
+
+#: sales/models.py:28
+msgid "city"
+msgstr "ville"
+
+#: sales/models.py:209
+msgid "cost of goods delivered (FCFA)"
+msgstr "coût des marchandises livrées (FCFA)"
+
+#: sales/models.py:35 sales/models.py:62
+msgid "customer"
+msgstr "client"
+
+#: sales/models.py:230
+msgid "customer payment"
+msgstr "paiement client"
+
+#: sales/models.py:231
+msgid "customer payments"
+msgstr "paiements clients"
+
+#: sales/models.py:65
+msgid "customer reference"
+msgstr "référence client"
+
+#: sales/models.py:36
+msgid "customers"
+msgstr "clients"
+
+#: sales/models.py:66
+msgid "delivery address / site"
+msgstr "adresse / chantier de livraison"
+
+#: sales/models.py:181
+msgid "delivery date"
+msgstr "date de livraison"
+
+#: sales/models.py:64
+msgid "delivery date planned"
+msgstr "date de livraison prévue"
+
+#: sales/models.py:212
+msgid "delivery line"
+msgstr "ligne de livraison"
+
+#: sales/models.py:213
+msgid "delivery lines"
+msgstr "lignes de livraison"
+
+#: sales/models.py:191
+msgid "delivery note"
+msgstr "bon de livraison"
+
+#: sales/models.py:192
+msgid "delivery notes"
+msgstr "bons de livraison"
+
+#: sales/models.py:131
+msgid "item (lamp, panel, kit…)"
+msgstr "article (lampe, panneau, kit…)"
+
+#: sales/models.py:182
+msgid "items taken from"
+msgstr "articles pris dans"
+
+#: sales/models.py:207
+msgid "poles (serial numbers)"
+msgstr "poteaux (numéros de série)"
+
+#: sales/models.py:206
+msgid "quantity delivered"
+msgstr "quantité livrée"
+
+#: sales/models.py:183
+msgid "received by"
+msgstr "reçu par"
+
+#: sales/models.py:180 sales/models.py:222 sales/models.py:73
+msgid "sales order"
+msgstr "commande client"
+
+#: sales/models.py:137
+msgid "sales order line"
+msgstr "ligne de commande client"
+
+#: sales/models.py:138
+msgid "sales order lines"
+msgstr "lignes de commande client"
+
+#: sales/models.py:74
+msgid "sales orders"
+msgstr "commandes clients"
+
+#: sales/models.py:134
+msgid "unit price (FCFA)"
+msgstr "prix unitaire (FCFA)"
+
+#: sales/models.py:184
+msgid "vehicle / driver"
+msgstr "véhicule / chauffeur"
+
+#: templates/sales/sale_detail.html:18
+msgid "Continue the delivery note"
+msgstr "Continuer le bon de livraison"
+
+#: templates/sales/sale_detail.html:17
+#, python-format
+msgid "Delivery note %(n)s is being prepared."
+msgstr "Le bon de livraison %(n)s est en préparation."
+
+#~ msgid "Coming next"
+#~ msgstr "Prochainement"
 
 #~ msgid "0 = last coat applied, 1 = paint 1, 2 = paint 2"
 #~ msgstr ""

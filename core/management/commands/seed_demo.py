@@ -207,6 +207,7 @@ class Command(BaseCommand):
             PoleModel.objects.filter(pk=pm.pk).update(height_m=D(pm.design_height_mm) / 1000)
 
         self._history(admin, op, items, today, mag, [pm8, pm10], {"solar": solar, "steel": steel, "hardware": hardware})
+        self._sales(admin, op, items, today, mag, [pm8, pm10])
 
         self.stdout.write(self.style.SUCCESS(
             "Demo data loaded. Log in with admin / admin123 (administrator) or magasin / magasin123 (operator)."))
@@ -285,3 +286,55 @@ class Command(BaseCommand):
                                   planned_start=today + timedelta(days=2))
             if rel:
                 prod.release(o)
+
+    # ------------------------------------------------------------------
+    def _sales(self, admin, op, items, today, mag, models):
+        """A few fictitious customers, orders, deliveries and payments."""
+        from production.models import FinishedPole
+        from sales import services as sal
+        from sales.models import Customer, CustomerPayment, SalesOrder
+
+        c1 = Customer.objects.create(name="Commune Démo de Bonabéri", city="Douala", contact_name="Service technique",
+                                     phone="+237 600 00 00 01")
+        c2 = Customer.objects.create(name="Entreprise BTP Démo", city="Yaoundé", phone="+237 600 00 00 02")
+        c3 = Customer.objects.create(name="Client particulier Démo", city="Kribi")
+        pm8, pm10 = models
+        lamp = items["LED-30"]
+
+        def order(customer, lines, days_ago, expected_in=7):
+            so = SalesOrder.objects.create(
+                number=DocumentSequence.next_number("CV", today - timedelta(days=days_ago)), customer=customer,
+                date=today - timedelta(days=days_ago), expected_date=today + timedelta(days=expected_in - days_ago),
+                created_by=admin)
+            for pm, item, q, price in lines:
+                so.lines.create(pole_model=pm, item=item, quantity=q, unit_price=price)
+            sal.confirm(so)
+            so.refresh_from_db()
+            return so
+
+        def in_stock(pm):
+            return FinishedPole.objects.filter(pole_model=pm, status="in_stock", qc_passed=True).count()
+
+        # Fully delivered and paid
+        so = order(c1, [(pm8, None, min(4, in_stock(pm8)), 650000), (None, lamp, 4, 55000)], 40)
+        d = sal.create_delivery(so, op, mag)
+        d.date, d.received_by, d.vehicle = today - timedelta(days=33), "M. Ekwalla", "Camion LT-123-AB"
+        d.save()
+        sal.validate_delivery(d, op)
+        CustomerPayment.objects.create(order=so, date=today - timedelta(days=30), amount=so.total, method="transfer",
+                                       reference="Virement mairie", created_by=admin)
+        # Partly delivered, deposit received
+        so = order(c2, [(pm10, None, min(3, in_stock(pm10)) + 1, 1150000)], 12)
+        d = sal.create_delivery(so, op, mag)
+        line = d.lines.get()
+        keep = list(line.poles.all())[:max(1, int(line.quantity) - 1)]
+        line.poles.set(keep)
+        line.quantity = len(keep)
+        line.save()
+        d.date = today - timedelta(days=5)
+        d.save()
+        sal.validate_delivery(d, op)
+        CustomerPayment.objects.create(order=so, date=today - timedelta(days=12), amount=so.total // 2,
+                                       method="cheque", reference="Acompte 50 %", created_by=admin)
+        # Confirmed, waiting for delivery
+        order(c3, [(pm8, None, 1, 690000), (None, lamp, 1, 58000)], 2)

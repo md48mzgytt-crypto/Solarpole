@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{{ delivery.number }}{% endblock %}
+{% block heading %}{% translate "Delivery note" %} {{ delivery.number }}{% endblock %}
+{% block subheading %}<div class="small text-muted"><a href="{% url 'sale_detail' delivery.order_id %}">{{ delivery.order.number }}</a> · {{ delivery.order.customer }} · {% include "partials/status.html" with status=delivery.status label=delivery.get_status_display %}</div>{% endblock %}
+{% block actions %}<a href="{% url 'delivery_print' delivery.pk %}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer"></i> {% translate "Print" %}</a>{% endblock %}
+{% block content %}
+<form method="post">{% csrf_token %}
+{% if editable %}
+<div class="card mb-3"><div class="card-body"><div class="row">
+  {% field form.date "col-md-2" %}{% field form.location "col-md-4" %}{% field form.received_by "col-md-3" %}{% field form.vehicle "col-md-3" %}{% field form.notes "col-12" %}
+</div><div class="helptext">{% translate "Tick the poles that leave the yard, check the quantities of lamps and items, then validate. Stock only changes at validation." %}</div></div></div>
+{% else %}
+<div class="card card-body mb-3 small">
+  <div>{% translate "Delivery date" %}: <strong>{{ delivery.date|date:"d/m/Y" }}</strong> · {% translate "Items taken from" %}: {{ delivery.location }}</div>
+  {% if delivery.received_by %}<div>{% translate "Received by" %}: {{ delivery.received_by }}</div>{% endif %}
+  {% if delivery.vehicle %}<div>{% translate "Vehicle / driver" %}: {{ delivery.vehicle }}</div>{% endif %}
+  {% if delivery.notes %}<div>{{ delivery.notes|linebreaksbr }}</div>{% endif %}
+</div>
+{% endif %}
+
+{% for r in rows %}
+<div class="card mb-3"><div class="card-header bg-white d-flex justify-content-between align-items-center">
+  <span class="fw-semibold">{% if r.so.is_pole %}<i class="bi bi-lamp text-warning"></i>{% else %}<i class="bi bi-lightbulb text-primary"></i>{% endif %} {{ r.so.product_code }} <span class="text-muted fw-normal">{{ r.so.product.name }}</span></span>
+  <span class="small text-muted">{% translate "Still to deliver" %}: {{ r.remaining|qty }}</span>
+</div><div class="card-body">
+{% if r.so.is_pole %}
+  {% if editable %}
+    {% for p, checked in r.choices %}
+      <label class="form-check form-check-inline sp-pole-pick border rounded px-3 py-2 me-2 mb-2"><input class="form-check-input me-1" type="checkbox" name="poles_{{ r.line.pk }}" value="{{ p.pk }}" {% if checked %}checked{% endif %}> {{ p.serial_no }} <span class="text-muted small">{{ p.produced_on|date:"d/m/Y" }}</span></label>
+    {% empty %}<div class="text-danger">{% translate "No pole of this model is in stock with a passed quality check." %}</div>{% endfor %}
+  {% else %}
+    {% for p in r.chosen %}<a href="{% url 'pole_detail' p.pk %}" class="badge text-bg-light border me-1">{{ p.serial_no }}</a>{% empty %}<span class="text-muted">—</span>{% endfor %}
+    <div class="small text-muted mt-1">{% blocktranslate with n=r.line.quantity|qty %}{{ n }} pole(s) delivered{% endblocktranslate %}</div>
+  {% endif %}
+{% else %}
+  {% if editable %}
+    <div class="d-flex align-items-center gap-2"><label for="qty_{{ r.line.pk }}">{% translate "Quantity delivered" %}</label>
+    <input id="qty_{{ r.line.pk }}" name="qty_{{ r.line.pk }}" value="{{ r.line.quantity|floatformat:'-3u' }}" inputmode="decimal" class="form-control form-control-sm text-end" style="max-width:140px">
+    <span class="small {% if r.available < r.line.quantity %}text-danger{% else %}text-muted{% endif %}">{% translate "In stock at this location" %}: {{ r.available|qty }}</span></div>
+  {% else %}
+    {% translate "Quantity delivered" %}: <strong>{{ r.line.quantity|qty }}</strong>
+  {% endif %}
+{% endif %}
+</div></div>
+{% endfor %}
+
+{% if editable %}
+<div class="d-flex flex-wrap gap-2">
+  <button name="save" class="btn btn-outline-primary">{% translate "Save draft" %}</button>
+  <button name="validate" class="btn btn-success" data-confirm="{% translate "Validate this delivery? Stock will be updated and the poles marked as delivered." %}" onclick="return confirm(this.dataset.confirm)"><i class="bi bi-check2-circle"></i> {% translate "Validate delivery" %}</button>
+  <button name="cancel" class="btn btn-link text-danger" data-confirm="{% translate "Cancel this delivery note?" %}" onclick="return confirm(this.dataset.confirm)">{% translate "Cancel delivery note" %}</button>
+</div>
+{% endif %}
+</form>
+{% endblock %}

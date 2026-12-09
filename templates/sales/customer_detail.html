@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{{ customer.name }}{% endblock %}
+{% block heading %}{{ customer.name }}{% endblock %}
+{% block subheading %}<div class="small text-muted">{{ customer.city }}{% if customer.phone %} · {{ customer.phone }}{% endif %}{% if customer.contact_name %} · {{ customer.contact_name }}{% endif %}</div>{% endblock %}
+{% block actions %}
+<a href="{% url 'customer_edit' customer.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> {% translate "Edit" %}</a>
+<a href="{% url 'sale_new' %}?customer={{ customer.pk }}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> {% translate "New sales order" %}</a>
+{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card kpi"><div class="card-body"><div class="label">{% translate "Balance due" %}</div><div class="value">{{ customer.balance_due|fcfa }} <small class="fs-6 text-muted">{{ currency }}</small></div><div class="small text-muted">{% translate "Delivered minus paid. Negative means a deposit was received." %}</div></div></div></div>
+</div>
+<div class="card mb-3"><div class="card-header bg-white fw-semibold">{% translate "Sales orders" %}</div>
+<table class="table table-sm mb-0"><thead><tr><th>{% translate "Number" %}</th><th>{% translate "Date" %}</th><th class="num">{% translate "Total" %}</th><th class="num">{% translate "Paid" %}</th><th>{% translate "Status" %}</th></tr></thead><tbody>
+{% for o in orders %}<tr><td><a href="{% url 'sale_detail' o.pk %}">{{ o.number }}</a></td><td>{{ o.date|date:"d/m/Y" }}</td><td class="num">{{ o.total|fcfa }}</td><td class="num">{{ o.paid|fcfa }}</td><td>{% include "partials/status.html" with status=o.status label=o.get_status_display %}</td></tr>
+{% empty %}<tr><td colspan="5" class="text-muted">{% translate "No sales orders yet." %}</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><div class="card-header bg-white fw-semibold">{% translate "Poles delivered to this customer" %}</div>
+<table class="table table-sm mb-0"><tbody>
+{% for p in poles %}<tr><td><a href="{% url 'pole_detail' p.pk %}">{{ p.serial_no }}</a></td><td>{{ p.pole_model.code }} <span class="text-muted">{{ p.pole_model.name }}</span></td></tr>
+{% empty %}<tr><td class="text-muted">{% translate "No poles delivered yet." %}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

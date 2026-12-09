@@ -3,6 +3,7 @@
 {% block heading %}{% translate "Dashboard" %}{% endblock %}
 {% block actions %}
 <a href="{% url 'movement_new' %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-plus-circle"></i> {% translate "Movement" %}</a>
+<a href="{% url 'sale_new' %}" class="btn btn-sm btn-outline-success"><i class="bi bi-bag-plus"></i> {% translate "Sales order" %}</a>
 <a href="{% url 'order_new' %}" class="btn btn-sm btn-primary"><i class="bi bi-cart-plus"></i> {% translate "Purchase order" %}</a>
 {% endblock %}
 {% block content %}
@@ -23,6 +24,20 @@
     <div class="d-flex align-items-center gap-2 mb-2"><span class="ico ico-orange"><i class="bi bi-wallet2"></i></span><div class="label">{% translate "Owed to suppliers" %}</div></div><div class="value">{{ payables|fcfa }} <small class="fs-6 text-muted">{{ currency }}</small></div>
     <a href="{% url 'invoice_list' %}?show=overdue" class="small {% if overdue %}text-danger{% endif %}">{% blocktranslate count n=overdue|length %}{{ n }} overdue invoice{% plural %}{{ n }} overdue invoices{% endblocktranslate %}</a>
   </div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="card kpi h-100"><div class="card-body">
+    <div class="d-flex align-items-center gap-2 mb-2"><span class="ico ico-amber"><i class="bi bi-lamp-fill"></i></span><div class="label">{% translate "Poles ready to sell" %}</div></div><div class="value">{{ poles_in_stock }}</div>
+    <a href="{% url 'pole_stock' %}" class="small">{% translate "See finished poles" %}</a>
+  </div></div></div>
+  <div class="col-md-9">
+    <div class="card h-100"><div class="card-header bg-white fw-semibold"><span class="ico ico-green me-2" style="width:24px;height:24px;font-size:.8rem"><i class="bi bi-truck-front-fill"></i></span> {% translate "Sales orders to deliver" %} <span class="badge text-bg-light border ms-1">{{ to_deliver_count }}</span></div>
+    <table class="table table-sm mb-0"><thead><tr><th>{% translate "Order" %}</th><th>{% translate "Customer" %}</th><th>{% translate "Delivery planned" %}</th><th>{% translate "Status" %}</th></tr></thead><tbody>
+    {% for o in to_deliver %}<tr><td><a href="{% url 'sale_detail' o.pk %}">{{ o.number }}</a></td><td>{{ o.customer }}</td><td>{{ o.expected_date|date:"d/m/Y"|default:"—" }}</td><td>{% include "partials/status.html" with status=o.status label=o.get_status_display %}</td></tr>
+    {% empty %}<tr><td colspan="4" class="text-muted">{% translate "Nothing waiting to be delivered." %}</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
 </div>
 
 <div class="row g-3">

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{% translate "Delivery notes" %}{% endblock %}
+{% block heading %}{% translate "Delivery notes" %}{% endblock %}
+{% block content %}
+<form class="row g-2 mb-3 no-print"><div class="col-md-5"><input name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="{% translate 'Number, order or customer' %}" aria-label="{% translate 'Search' %}"></div><div class="col-md-2"><button class="btn btn-sm btn-outline-secondary w-100">{% translate "Filter" %}</button></div></form>
+<div class="card"><table class="table table-sm table-hover mb-0"><thead><tr><th>{% translate "Number" %}</th><th>{% translate "Date" %}</th><th>{% translate "Sales order" %}</th><th>{% translate "Customer" %}</th><th class="num">{% translate "Value" %}</th><th>{% translate "Status" %}</th></tr></thead><tbody>
+{% for d in page %}<tr><td><a href="{% url 'delivery_detail' d.pk %}">{{ d.number }}</a></td><td>{{ d.date|date:"d/m/Y" }}</td><td><a href="{% url 'sale_detail' d.order_id %}">{{ d.order.number }}</a></td><td>{{ d.order.customer }}</td><td class="num">{{ d.total_value|fcfa }}</td><td>{% include "partials/status.html" with status=d.status label=d.get_status_display %}</td></tr>
+{% empty %}<tr><td colspan="6" class="text-muted p-3">{% translate "No delivery notes yet." %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "partials/pagination.html" %}
+{% endblock %}

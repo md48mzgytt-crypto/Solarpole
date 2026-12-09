@@ -53,11 +53,14 @@
   <a href="{% url 'pole_stock' %}" class="{% if url == 'pole_stock' or url == 'pole_detail' %}active{% endif %}"><span class="ico ico-amber"><i class="bi bi-lamp-fill"></i></span>{% translate "Finished poles" %}</a>
   {% if user_is_admin %}<a href="{% url 'cost_settings' %}" class="{% if url == 'cost_settings' %}active{% endif %}"><span class="ico ico-gray"><i class="bi bi-calculator-fill"></i></span>{% translate "Cost settings" %}</a>{% endif %}
 
+  <div class="section">{% translate "Sales & distribution" %}</div>
+  <a href="{% url 'sale_list' %}" class="{% if 'sale_' in url %}active{% endif %}"><span class="ico ico-green"><i class="bi bi-bag-check-fill"></i></span>{% translate "Sales orders" %}</a>
+  <a href="{% url 'delivery_list' %}" class="{% if 'delivery_' in url %}active{% endif %}"><span class="ico ico-teal"><i class="bi bi-truck-front-fill"></i></span>{% translate "Delivery notes" %}</a>
+  <a href="{% url 'customer_list' %}" class="{% if 'customer_' in url %}active{% endif %}"><span class="ico ico-pink"><i class="bi bi-person-badge-fill"></i></span>{% translate "Customers" %}</a>
+
+
   <div class="section">{% translate "Analytics" %}</div>
   <a href="{% url 'analytics' %}" class="{% if url == 'analytics' %}active{% endif %}"><span class="ico ico-purple"><i class="bi bi-bar-chart-line-fill"></i></span>{% translate "Analytics" %}</a>
-
-  <div class="section">{% translate "Coming next" %}</div>
-  <a class="soon"><span class="ico ico-gray"><i class="bi bi-cash-coin"></i></span>{% translate "Sales" %}</a>
 
   {% if user_is_admin %}
   <div class="section">{% translate "Administration" %}</div>

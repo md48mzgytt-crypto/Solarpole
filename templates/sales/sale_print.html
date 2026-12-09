@@ -1,0 +1,19 @@
+{% load i18n sp static %}<!DOCTYPE html><html><head><meta charset="utf-8"><title>{{ order.number }}</title>
+<link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}"><style>body{font-size:13px}</style></head>
+<body class="p-4" onload="window.print()">
+<div class="d-flex justify-content-between align-items-start">
+  <div>{% if company.has_logo %}<img src="{% url 'company_logo' %}?v={{ company.logo_version }}" style="max-height:70px" alt=""><br>{% endif %}
+    <strong>{{ company.company_name }}</strong><br>{{ company.address|linebreaksbr }}<br>{{ company.phone }} {{ company.email }}<br>
+    {% if company.niu %}NIU : {{ company.niu }}{% endif %} {% if company.rccm %}· RCCM : {{ company.rccm }}{% endif %}</div>
+  <div class="text-end"><h1 class="h4">{% translate "ORDER CONFIRMATION" %}</h1><div class="fs-5">{{ order.number }}</div><div>{% translate "Date" %} : {{ order.date|date:"d/m/Y" }}</div>
+    {% if order.expected_date %}<div>{% translate "Delivery planned" %} : {{ order.expected_date|date:"d/m/Y" }}</div>{% endif %}</div>
+</div>
+<div class="border rounded p-2 my-3 w-50 ms-auto"><strong>{% translate "Customer" %}</strong><br>{{ order.customer.name }}<br>{{ order.customer.address|linebreaksbr }}<br>{{ order.customer.phone }} {{ order.customer.email }}</div>
+<table class="table table-bordered table-sm"><thead class="table-light"><tr><th>{% translate "Code" %}</th><th>{% translate "Description" %}</th><th class="text-end">{% translate "Qty" %}</th><th class="text-end">{% translate "Unit price" %}</th><th class="text-end">{% translate "Amount" %}</th></tr></thead><tbody>
+{% for l in lines %}<tr><td>{{ l.product_code }}</td><td>{{ l.product.name }}</td><td class="text-end">{{ l.quantity|qty }}</td><td class="text-end">{{ l.unit_price|fcfa }}</td><td class="text-end">{{ l.amount|fcfa }}</td></tr>{% endfor %}
+</tbody><tfoot><tr><th colspan="4" class="text-end">{% translate "Total" %} FCFA</th><th class="text-end">{{ order.total|fcfa }}</th></tr>
+<tr><td colspan="4" class="text-end">{% translate "Paid" %}</td><td class="text-end">{{ order.paid|fcfa }}</td></tr>
+<tr><th colspan="4" class="text-end">{% translate "Still to pay" %}</th><th class="text-end">{{ order.balance|fcfa }}</th></tr></tfoot></table>
+{% if order.notes %}<p>{{ order.notes|linebreaksbr }}</p>{% endif %}
+<div class="row mt-5"><div class="col">{% translate "Issued by" %}: {{ order.created_by.get_full_name|default:order.created_by.username }}</div><div class="col text-end">{% translate "Signature and stamp" %}<br><br><br></div></div>
+</body></html>
