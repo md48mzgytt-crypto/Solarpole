@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{% if order %}{{ order.number }}{% else %}{% translate "New sales order" %}{% endif %}{% endblock %}
+{% block heading %}{% if order %}{% translate "Edit order" %} {{ order.number }}{% else %}{% translate "New sales order" %}{% endif %}{% endblock %}
+{% block content %}
+<form method="post">{% csrf_token %}{% include "partials/form_errors.html" %}
+<div class="card mb-3"><div class="card-body"><div class="row">
+  {% field form.customer "col-md-4" %}{% field form.date "col-md-2" %}{% field form.expected_date "col-md-3" %}{% field form.customer_ref "col-md-3" %}
+  {% field form.delivery_address "col-md-6" %}{% field form.notes "col-md-6" %}
+</div><div class="helptext">{% translate "Prices are in FCFA. On each line choose a pole model (delivered by serial number) or an item such as a lamp, a panel or a kit (delivered by quantity)." %}</div></div></div>
+
+<div class="card"><div class="card-header bg-white fw-semibold">{% translate "Lines" %}</div>
+{{ formset.management_form }}
+{% if formset.non_form_errors %}<div class="alert alert-danger m-2">{{ formset.non_form_errors }}</div>{% endif %}
+<div class="table-responsive"><table class="table table-sm mb-0 align-middle"><thead><tr><th>{% translate "Pole model" %}</th><th>{% translate "Or item (lamp, panel, kit…)" %}</th><th style="width:120px">{% translate "Quantity" %}</th><th style="width:160px">{% translate "Unit price (FCFA)" %}</th><th style="width:80px">{% translate "Delete" %}</th></tr></thead>
+<tbody id="lines">
+{% for f in formset %}<tr>{{ f.id }}
+<td>{% widget_with_class f.pole_model "form-select form-select-sm" %}{% for e in f.non_field_errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</td>
+<td>{% widget_with_class f.item "form-select form-select-sm" %}</td>
+<td>{% widget_with_class f.quantity "form-control form-control-sm text-end" %}{% for e in f.quantity.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</td>
+<td>{% widget_with_class f.unit_price "form-control form-control-sm text-end" %}{% for e in f.unit_price.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</td>
+<td class="text-center">{% if f.instance.pk %}{{ f.DELETE }}{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+<template id="empty-line"><tr>{% with f=formset.empty_form %}{{ f.id }}
+<td>{% widget_with_class f.pole_model "form-select form-select-sm" %}</td><td>{% widget_with_class f.item "form-select form-select-sm" %}</td><td>{% widget_with_class f.quantity "form-control form-control-sm text-end" %}</td><td>{% widget_with_class f.unit_price "form-control form-control-sm text-end" %}</td><td></td>{% endwith %}</tr></template>
+<div class="card-body py-2"><button type="button" class="btn btn-sm btn-outline-secondary" id="add-line"><i class="bi bi-plus"></i> {% translate "Add a line" %}</button></div>
+</div>
+<div class="mt-3"><button class="btn btn-primary">{% translate "Save order" %}</button>
+<a href="{% if order %}{% url 'sale_detail' order.pk %}{% else %}{% url 'sale_list' %}{% endif %}" class="btn btn-link">{% translate "Cancel" %}</a></div>
+</form>
+{% endblock %}
+{% block scripts %}<script>
+document.getElementById('add-line').addEventListener('click', function(){
+  const total = document.getElementById('id_lines-TOTAL_FORMS');
+  const html = document.getElementById('empty-line').innerHTML.replace(/__prefix__/g, total.value);
+  document.getElementById('lines').insertAdjacentHTML('beforeend', html);
+  total.value = parseInt(total.value) + 1;
+});
+</script>{% endblock %}

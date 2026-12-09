@@ -11,6 +11,8 @@ from django.views.decorators.http import require_POST
 
 from catalogue.models import Item
 from purchasing.models import PurchaseOrder, Receipt, SupplierInvoice, SupplierPayment
+from production.models import FinishedPole
+from sales.models import SalesOrder
 from stock.models import StockMovement
 
 from .forms import CompanySettingsForm
@@ -54,7 +56,12 @@ def dashboard(request):
     month_purchases = (StockMovement.objects.filter(kind="receipt", date__gte=month_start)
                        .aggregate(t=Sum(F("quantity") * F("unit_cost")))["t"] or ZERO)
 
+    poles_in_stock = FinishedPole.objects.filter(status=FinishedPole.IN_STOCK, qc_passed=True).count()
+    to_deliver = (SalesOrder.objects.filter(status__in=[SalesOrder.CONFIRMED, SalesOrder.PARTIAL])
+                  .select_related("customer").order_by("expected_date", "date"))
+
     return render(request, "dashboard.html", {
+        "poles_in_stock": poles_in_stock, "to_deliver": to_deliver[:8], "to_deliver_count": to_deliver.count(),
         "stock_value": stock_value, "item_count": len(items), "low_items": low[:10], "low_count": len(low),
         "open_orders": open_orders[:8], "open_order_count": open_orders.count(),
         "draft_receipts": draft_receipts, "payables": invoiced - paid, "overdue": overdue[:8],
@@ -100,7 +107,7 @@ def healthz(request):
 
 
 # Everything a full backup must contain (business data + users), in a portable JSON file.
-BACKUP_APPS = ["auth.user", "core", "catalogue", "stock", "purchasing", "production"]
+BACKUP_APPS = ["auth.user", "core", "catalogue", "stock", "purchasing", "production", "sales"]
 
 
 @admin_required

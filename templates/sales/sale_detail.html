@@ -1,0 +1,67 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{{ order.number }}{% endblock %}
+{% block heading %}{% translate "Sales order" %} {{ order.number }}{% endblock %}
+{% block subheading %}<div class="small text-muted"><a href="{% url 'customer_detail' order.customer_id %}">{{ order.customer }}</a> · {{ order.date|date:"d/m/Y" }} · {% include "partials/status.html" with status=order.status label=order.get_status_display %}</div>{% endblock %}
+{% block actions %}
+<a href="{% url 'sale_print' order.pk %}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer"></i> {% translate "Print" %}</a>
+{% if order.is_editable %}
+  <a href="{% url 'sale_edit' order.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> {% translate "Edit" %}</a>
+  <form method="post" action="{% url 'sale_action' order.pk 'confirm' %}">{% csrf_token %}<button class="btn btn-sm btn-primary"><i class="bi bi-check2-circle"></i> {% translate "Confirm order" %}</button></form>
+{% endif %}
+{% if order.status == "partial" %}<form method="post" action="{% url 'sale_action' order.pk 'close' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-warning" data-confirm="{% translate "Close this order? The remaining quantities will not be delivered." %}" onclick="return confirm(this.dataset.confirm)">{% translate "Close order" %}</button></form>{% endif %}
+{% if user_is_admin and order.status == "draft" or user_is_admin and order.status == "confirmed" %}<form method="post" action="{% url 'sale_action' order.pk 'cancel' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" data-confirm="{% translate "Cancel this order?" %}" onclick="return confirm(this.dataset.confirm)">{% translate "Cancel order" %}</button></form>{% endif %}
+{% endblock %}
+{% block content %}
+{% if order.can_deliver and open_delivery %}
+<div class="card mb-3 border-success"><div class="card-body py-2 d-flex flex-wrap align-items-center gap-2">
+  <i class="bi bi-truck text-success fs-5"></i><span>{% blocktranslate with n=open_delivery.number %}Delivery note {{ n }} is being prepared.{% endblocktranslate %}</span>
+  <a href="{% url 'delivery_detail' open_delivery.pk %}" class="btn btn-sm btn-success">{% translate "Continue the delivery note" %}</a>
+</div></div>
+{% elif order.can_deliver %}
+<div class="card mb-3 border-success"><div class="card-body py-2">
+<form method="post" action="{% url 'sale_action' order.pk 'deliver' %}" class="d-flex flex-wrap align-items-center gap-2">{% csrf_token %}
+  <i class="bi bi-truck text-success fs-5"></i><span>{% translate "Ready to deliver?" %}</span>
+  <label class="small text-muted" for="id_location">{% translate "Take lamps and items from" %}</label>
+  {{ deliver_form.location|add_class:"form-select form-select-sm w-auto" }}
+  <button class="btn btn-sm btn-success">{% translate "Prepare delivery note" %}</button>
+</form></div></div>
+{% endif %}
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="card kpi"><div class="card-body"><div class="label">{% translate "Order total" %}</div><div class="value">{{ order.total|fcfa }}</div></div></div></div>
+  <div class="col-md-3"><div class="card kpi"><div class="card-body"><div class="label">{% translate "Paid" %}</div><div class="value">{{ order.paid|fcfa }}</div><div class="small {% if order.balance > 0 %}text-danger{% else %}text-muted{% endif %}">{% translate "Still to pay" %}: {{ order.balance|fcfa }} {{ currency }}</div></div></div></div>
+  <div class="col-md-3"><div class="card kpi"><div class="card-body"><div class="label">{% translate "Delivered" %}</div><div class="value">{{ order.delivered_value|fcfa }}</div></div></div></div>
+  {% if user_is_admin %}<div class="col-md-3"><div class="card kpi"><div class="card-body"><div class="label">{% translate "Margin on delivered goods" %}</div><div class="value {% if order.margin < 0 %}text-danger{% endif %}">{{ order.margin|fcfa }}</div><div class="small text-muted">{% translate "Cost" %}: {{ order.delivered_cost|fcfa }} {{ currency }}</div></div></div></div>{% endif %}
+</div>
+
+<div class="card mb-3"><div class="table-responsive"><table class="table table-sm mb-0"><thead><tr><th>{% translate "Product" %}</th><th class="num">{% translate "Ordered" %}</th><th class="num">{% translate "Delivered" %}</th><th class="num">{% translate "Remaining" %}</th><th class="num">{% translate "Available now" %}</th><th class="num">{% translate "Unit price" %}</th><th class="num">{% translate "Amount" %}</th></tr></thead><tbody>
+{% for l in lines %}<tr><td>{% if l.is_pole %}<i class="bi bi-lamp text-warning" title="{% translate 'Pole' %}"></i>{% else %}<i class="bi bi-lightbulb text-primary" title="{% translate 'Item' %}"></i>{% endif %} {{ l.product_code }} <span class="text-muted">{{ l.product.name }}</span></td>
+<td class="num">{{ l.quantity|qty }}</td><td class="num">{{ l.delivered_qty|qty }}</td><td class="num">{{ l.remaining_qty|qty }}</td>
+<td class="num {% if l.in_stock < l.remaining_qty %}text-danger{% endif %}">{{ l.in_stock|qty }}</td>
+<td class="num">{{ l.unit_price|fcfa }}</td><td class="num">{{ l.amount|fcfa }}</td></tr>{% endfor %}
+<tr class="table-light fw-semibold"><td colspan="6">{% translate "Total" %} (FCFA)</td><td class="num">{{ order.total|fcfa }}</td></tr>
+</tbody></table></div></div>
+{% if order.delivery_address or order.notes or order.customer_ref %}<div class="card card-body mb-3 small">
+{% if order.customer_ref %}<div><strong>{% translate "Customer reference" %}:</strong> {{ order.customer_ref }}</div>{% endif %}
+{% if order.delivery_address %}<div><strong>{% translate "Delivery address / site" %}:</strong> {{ order.delivery_address|linebreaksbr }}</div>{% endif %}
+{% if order.notes %}<div>{{ order.notes|linebreaksbr }}</div>{% endif %}</div>{% endif %}
+
+<div class="row g-3">
+<div class="col-lg-6"><div class="card h-100"><div class="card-header bg-white fw-semibold">{% translate "Delivery notes" %}</div>
+<table class="table table-sm mb-0"><tbody>{% for d in deliveries %}<tr><td><a href="{% url 'delivery_detail' d.pk %}">{{ d.number }}</a></td><td>{{ d.date|date:"d/m/Y" }}</td><td class="num">{{ d.total_value|fcfa }}</td><td>{% include "partials/status.html" with status=d.status label=d.get_status_display %}</td></tr>
+{% empty %}<tr><td class="text-muted">{% translate "Nothing delivered yet." %}</td></tr>{% endfor %}</tbody></table></div></div>
+
+<div class="col-lg-6"><div class="card h-100"><div class="card-header bg-white fw-semibold">{% translate "Payments" %}</div>
+<table class="table table-sm mb-0"><tbody>{% for p in payments %}<tr><td>{{ p.date|date:"d/m/Y" }}</td><td>{{ p.get_method_display }}</td><td>{{ p.reference }}</td><td class="num">{{ p.amount|fcfa }}</td></tr>
+{% empty %}<tr><td class="text-muted">{% translate "No payment yet." %}</td></tr>{% endfor %}</tbody></table>
+{% if order.status != "draft" and order.status != "cancelled" %}
+<div class="card-body border-top"><form method="post" action="{% url 'sale_action' order.pk 'payment' %}" class="row g-2 align-items-end">{% csrf_token %}
+  <div class="col-6 col-md-3"><label class="form-label small" for="id_date">{% translate "Date" %}</label>{{ payment_form.date|add_class:"form-control form-control-sm" }}</div>
+  <div class="col-6 col-md-3"><label class="form-label small" for="id_amount">{% translate "Amount (FCFA)" %}</label>{{ payment_form.amount|add_class:"form-control form-control-sm text-end" }}</div>
+  <div class="col-6 col-md-3"><label class="form-label small" for="id_method">{% translate "Method" %}</label>{{ payment_form.method|add_class:"form-select form-select-sm" }}</div>
+  <div class="col-6 col-md-3"><label class="form-label small" for="id_reference">{% translate "Reference" %}</label>{{ payment_form.reference|add_class:"form-control form-control-sm" }}</div>
+  <div class="col-12"><button class="btn btn-sm btn-outline-primary"><i class="bi bi-cash-coin"></i> {% translate "Record payment or deposit" %}</button></div>
+</form></div>{% endif %}
+</div></div>
+</div>
+{% endblock %}
