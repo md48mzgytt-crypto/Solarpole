@@ -1,0 +1,74 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{{ series.name }}{% endblock %}
+{% block heading %}<a href="{% url 'lamp_catalogue' %}" class="text-decoration-none small me-1" aria-label="{% translate 'Lamp catalogue' %}"><i class="bi bi-chevron-left"></i></a>{{ series.name }}{% endblock %}
+{% block subheading %}<div class="small text-muted">{{ series.brand }} · {{ series.get_architecture_display }}{% if not series.is_active %} · <span class="text-danger">{% translate "not sold by us" %}</span>{% endif %}</div>{% endblock %}
+{% block actions %}
+<a href="{% url 'sale_new' %}" class="btn btn-sm btn-outline-success"><i class="bi bi-bag-plus"></i> {% translate "Sales order" %}</a>
+{% if user_is_admin %}
+  <a href="{% url 'lamp_photos' series.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-images"></i> {% translate "Photos" %}</a>
+  <a href="{% url 'lamp_edit' series.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> {% translate "Edit" %}</a>
+{% endif %}
+{% endblock %}
+{% block content %}
+<div class="card mb-3"><div class="card-body"><div class="row g-4 align-items-start">
+  <div class="col-lg-6">
+    <div class="sp-gallery-main">
+      {% if photos %}<img id="sp-main-photo" src="{% url 'lamp_photo' photos.0.pk %}" alt="{{ photos.0.caption|default:series.name }}">
+      {% else %}<div class="text-center text-muted py-5"><i class="bi bi-image fs-1"></i><div class="small">{% translate "No photo yet." %}</div>
+        {% if user_is_admin %}<div class="d-flex justify-content-center gap-2 mt-2">
+          {% if can_fetch %}<form method="post" action="{% url 'lamp_fetch_photos' series.pk %}">{% csrf_token %}<button class="btn btn-sm btn-primary"><i class="bi bi-cloud-download"></i> {% translate "Get the manufacturer's photos" %}</button></form>{% endif %}
+          <a href="{% url 'lamp_photos' series.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-camera"></i> {% translate "Add photos" %}</a></div>{% endif %}
+      </div>{% endif %}
+    </div>
+    {% if photos|length > 1 %}<div class="sp-gallery-thumbs mt-2" role="list">
+      {% for p in photos %}<button type="button" class="{% if forloop.first %}on{% endif %}" data-src="{% url 'lamp_photo' p.pk %}" aria-label="{{ p.caption|default:series.name }} {{ forloop.counter }}"><img src="{% url 'lamp_photo' p.pk %}" alt="" loading="lazy"></button>{% endfor %}
+    </div>{% endif %}
+  </div>
+  <div class="col-lg-6">
+    <h2 class="sp-lamp-title">{{ series.name }}</h2>
+    <span class="badge rounded-pill text-bg-light border mb-2">{{ series.get_architecture_display }}</span>
+    <p class="small text-muted mb-3">{{ series.architecture_help }}</p>
+    {% if series.summary %}<p>{{ series.summary|linebreaksbr }}</p>{% endif %}
+    {% if series.features %}<ul class="sp-checklist">{% for f in series.features %}<li><i class="bi bi-check-lg"></i>{{ f }}</li>{% endfor %}</ul>{% endif %}
+    {% if series.source_url %}<a href="{{ series.source_url }}" target="_blank" rel="noopener" class="small"><i class="bi bi-box-arrow-up-right"></i> {% translate "Manufacturer's page" %}</a>{% endif %}
+  </div>
+</div></div></div>
+
+<div class="card mb-3"><div class="card-header bg-white fw-semibold"><span class="ico ico-amber me-2" style="width:24px;height:24px;font-size:.8rem"><i class="bi bi-sliders"></i></span>{% translate "Configurations" %}</div>
+<div class="table-responsive"><table class="table table-sm mb-0 align-middle"><thead><tr>
+  <th>{% translate "Model" %}</th><th class="num">{% translate "Lamp power" %}</th><th class="num">{% translate "Luminous flux" %}</th><th>{% translate "Solar panel" %}</th><th class="num">{% translate "Battery" %}</th><th>{% translate "Mounting height" %}</th><th class="num">{% translate "Pole top" %}</th><th>{% translate "Autonomy (rainy days)" %}</th><th class="num">{% translate "In stock" %}</th>
+</tr></thead><tbody>
+{% for v in variants %}<tr>
+  <td class="fw-semibold text-nowrap">{{ v.model_code }}</td>
+  <td class="num">{% if v.led_power_w %}{{ v.led_power_w }} W{% else %}—{% endif %}</td>
+  <td class="num">{% if v.lumens %}{{ v.lumens|fcfa }} lm{% else %}—{% endif %}</td>
+  <td>{{ v.panel|default:"—" }}</td>
+  <td class="num">{% if v.battery_wh %}{{ v.battery_wh|fcfa }} Wh{% endif %} <span class="text-muted small">{{ v.battery_type }}</span></td>
+  <td>{{ v.mounting_height|default:"—" }}</td>
+  <td class="num">{% if v.pole_top_mm %}Ø{{ v.pole_top_mm }} mm{% else %}—{% endif %}</td>
+  <td>{{ v.autonomy|default:"—" }}</td>
+  <td class="num">{% if v.item %}<a href="{% url 'item_detail' v.item_id %}">{{ v.stock|qty }} {{ v.item.unit }}</a>{% else %}<span class="text-muted small">{% translate "not linked" %}</span>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="9" class="text-muted">{% translate "No configuration yet." %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% if user_is_admin %}<div class="card-body py-2 small text-muted border-top">{% translate "Link each configuration to its stock item (Edit) to see the quantity in stock here and sell it." %}</div>{% endif %}
+</div>
+
+<div class="row g-3">
+  {% if series.common_specs %}<div class="col-lg-6"><div class="card h-100"><div class="card-header bg-white fw-semibold">{% translate "Specifications for all configurations" %}</div>
+  <table class="table table-sm mb-0">{% for label, value in series.common_specs %}<tr><td class="text-muted">{{ label }}</td><td class="num">{{ value }}</td></tr>{% endfor %}</table></div></div>{% endif %}
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header bg-white fw-semibold">{% translate "Where to use it" %}</div><div class="card-body">
+    {% if series.applications %}<ul class="sp-checklist sp-checklist-1">{% for a in series.applications %}<li><i class="bi bi-geo-alt"></i>{{ a }}</li>{% endfor %}</ul>{% endif %}
+    <div class="fw-semibold small mt-2">{% translate "Recommended pole models" %}</div>
+    {% for p in poles %}<a href="{% url 'pole_model_edit' p.pk %}" class="badge text-bg-light border me-1">{{ p.code }}</a>{% empty %}<span class="small text-muted">{% translate "None chosen yet." %}</span>{% endfor %}
+  </div></div></div>
+</div>
+{% if user_is_admin and series.notes %}<div class="card card-body mt-3 small"><strong>{% translate "Internal notes" %}</strong>{{ series.notes|linebreaksbr }}</div>{% endif %}
+{% endblock %}
+{% block scripts %}<script>
+document.querySelectorAll('.sp-gallery-thumbs button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.getElementById('sp-main-photo').src = b.dataset.src;
+    document.querySelectorAll('.sp-gallery-thumbs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+  });
+});
+</script>{% endblock %}

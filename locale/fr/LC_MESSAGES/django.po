@@ -84,7 +84,7 @@ msgstr "Ajustement : ajouter une quantité"
 msgid "Adjustment: remove quantity"
 msgstr "Ajustement : retirer une quantité"
 
-#: templates/base.html:66
+#: templates/base.html:67
 msgid "Administration"
 msgstr "Administration"
 
@@ -92,7 +92,7 @@ msgstr "Administration"
 msgid "Administrator"
 msgstr "Administrateur"
 
-#: templates/production/order_list.html:7
+#: templates/lamps/catalogue.html:12 templates/production/order_list.html:7
 #: templates/purchasing/invoice_list.html:9
 msgid "All"
 msgstr "Toutes"
@@ -132,7 +132,7 @@ msgid "Amount (FCFA)"
 msgstr "Montant (FCFA)"
 
 #: templates/analytics/dashboard.html:2 templates/analytics/dashboard.html:3
-#: templates/base.html:62 templates/base.html:63
+#: templates/base.html:63 templates/base.html:64
 msgid "Analytics"
 msgstr "Analyses"
 
@@ -182,7 +182,7 @@ msgstr "CMUP"
 msgid "CMUP after"
 msgstr "CMUP après"
 
-#: templates/catalogue/item_form.html:19
+#: templates/catalogue/item_form.html:19 templates/lamps/form.html:33
 #: templates/production/order_form.html:14
 #: templates/purchasing/order_form.html:27 templates/sales/sale_form.html:28
 #: templates/simple_form.html:11
@@ -227,7 +227,7 @@ msgstr "Catégorie"
 msgid "Category saved."
 msgstr "Catégorie enregistrée."
 
-#: templates/base.html:94 templates/registration/password_change_form.html:2
+#: templates/base.html:95 templates/registration/password_change_form.html:2
 #: templates/registration/password_change_form.html:3
 msgid "Change password"
 msgstr "Changer le mot de passe"
@@ -267,7 +267,7 @@ msgstr "Soldée"
 msgid "Code"
 msgstr "Code"
 
-#: core/models.py:50 templates/base.html:67 templates/core/settings.html:2
+#: core/models.py:50 templates/base.html:68 templates/core/settings.html:2
 #: templates/core/settings.html:3
 msgid "Company settings"
 msgstr "Paramètres société"
@@ -393,8 +393,8 @@ msgid "Due date"
 msgstr "Date d'échéance"
 
 #: templates/catalogue/category_list.html:8
-#: templates/catalogue/item_detail.html:7
-#: templates/purchasing/invoice_detail.html:5
+#: templates/catalogue/item_detail.html:7 templates/lamps/detail.html:9
+#: templates/lamps/form.html:3 templates/purchasing/invoice_detail.html:5
 #: templates/purchasing/order_detail.html:8
 #: templates/purchasing/supplier_detail.html:5
 #: templates/sales/customer_detail.html:6 templates/sales/sale_detail.html:8
@@ -414,7 +414,7 @@ msgstr "Modifier la commande"
 msgid "Email"
 msgstr "E-mail"
 
-#: config/settings.py:117
+#: config/settings.py:118
 msgid "English"
 msgstr "Anglais"
 
@@ -462,7 +462,7 @@ msgstr ""
 msgid "Freight"
 msgstr "Fret"
 
-#: config/settings.py:117
+#: config/settings.py:118
 msgid "French"
 msgstr "Français"
 
@@ -511,7 +511,7 @@ msgstr "Inventaire"
 msgid "Inventory count sheet"
 msgstr "Fiche de comptage d'inventaire"
 
-#: templates/base.html:42 templates/stock/inventory_list.html:2
+#: templates/base.html:43 templates/stock/inventory_list.html:2
 #: templates/stock/inventory_list.html:3
 msgid "Inventory counts"
 msgstr "Inventaires"
@@ -625,7 +625,7 @@ msgstr "Emplacement"
 msgid "Location saved."
 msgstr "Emplacement enregistré."
 
-#: templates/base.html:43 templates/stock/location_list.html:2
+#: templates/base.html:44 templates/stock/location_list.html:2
 #: templates/stock/location_list.html:3
 msgid "Locations"
 msgstr "Emplacements"
@@ -634,7 +634,7 @@ msgstr "Emplacements"
 msgid "Log in"
 msgstr "Se connecter"
 
-#: templates/base.html:95
+#: templates/base.html:96
 msgid "Log out"
 msgstr "Se déconnecter"
 
@@ -671,7 +671,7 @@ msgstr "Mouvement"
 msgid "Movement recorded."
 msgstr "Mouvement enregistré."
 
-#: templates/base.html:40
+#: templates/base.html:41
 msgid "Movements"
 msgstr "Mouvements"
 
@@ -718,7 +718,7 @@ msgstr "Nouvel emplacement"
 msgid "New model"
 msgstr "Nouveau modèle"
 
-#: templates/base.html:41 templates/stock/movement_list.html:4
+#: templates/base.html:42 templates/stock/movement_list.html:4
 msgid "New movement"
 msgstr "Nouveau mouvement"
 
@@ -879,7 +879,7 @@ msgid "Operator"
 msgstr "Opérateur"
 
 #: templates/dashboard.html:36 templates/dashboard.html:53
-#: templates/production/order_detail.html:98
+#: templates/lamps/form.html:18 templates/production/order_detail.html:98
 #: templates/production/pole_stock.html:20
 #: templates/purchasing/invoice_list.html:11
 #: templates/purchasing/receipt_detail.html:4
@@ -986,7 +986,7 @@ msgstr ""
 "pas été compté. À la validation par un administrateur, les écarts sont "
 "passés en ajustements d'inventaire."
 
-#: production/apps.py:8 templates/base.html:51
+#: production/apps.py:8 templates/base.html:52
 msgid "Production"
 msgstr "Production"
 
@@ -1011,7 +1011,7 @@ msgstr "Bon de commande"
 msgid "Purchase order %(n)s saved."
 msgstr "Bon de commande %(n)s enregistré."
 
-#: templates/base.html:46 templates/purchasing/order_list.html:2
+#: templates/base.html:47 templates/purchasing/order_list.html:2
 #: templates/purchasing/order_list.html:3
 #: templates/purchasing/supplier_detail.html:19
 msgid "Purchase orders"
@@ -1036,7 +1036,7 @@ msgstr ""
 msgid "Purchases this month"
 msgstr "Achats du mois"
 
-#: templates/base.html:45
+#: templates/base.html:46
 msgid "Purchasing"
 msgstr "Achats"
 
@@ -1091,7 +1091,7 @@ msgstr ""
 msgid "Receipt validated: stock and average costs updated."
 msgstr "Réception validée : stock et CMUP mis à jour."
 
-#: templates/base.html:47 templates/purchasing/order_detail.html:30
+#: templates/base.html:48 templates/purchasing/order_detail.html:30
 msgid "Receipts"
 msgstr "Réceptions"
 
@@ -1140,6 +1140,7 @@ msgstr "Retour fournisseur"
 
 #: templates/catalogue/item_form.html:18
 #: templates/catalogue/pole_designer.html:11 templates/core/settings.html:10
+#: templates/lamps/form.html:32 templates/lamps/photos.html:20
 #: templates/production/bom.html:26
 #: templates/registration/password_change_form.html:8
 #: templates/simple_form.html:10
@@ -1215,12 +1216,12 @@ msgstr "Statut"
 msgid "Still expected"
 msgstr "Encore attendu"
 
-#: templates/analytics/dashboard.html:40 templates/base.html:38
+#: templates/analytics/dashboard.html:40 templates/base.html:39
 #: templates/catalogue/item_list.html:18 templates/dashboard.html:46
 msgid "Stock"
 msgstr "Stock"
 
-#: templates/base.html:39 templates/stock/by_location.html:2
+#: templates/base.html:40 templates/stock/by_location.html:2
 #: templates/stock/by_location.html:3
 msgid "Stock by location"
 msgstr "Stock par emplacement"
@@ -1266,7 +1267,7 @@ msgstr "Facture fournisseur"
 msgid "Supplier invoice saved."
 msgstr "Facture fournisseur enregistrée."
 
-#: templates/base.html:48 templates/purchasing/invoice_list.html:2
+#: templates/base.html:49 templates/purchasing/invoice_list.html:2
 #: templates/purchasing/invoice_list.html:3
 #: templates/purchasing/supplier_detail.html:22
 msgid "Supplier invoices"
@@ -1276,7 +1277,7 @@ msgstr "Factures fournisseurs"
 msgid "Supplier saved."
 msgstr "Fournisseur enregistré."
 
-#: templates/base.html:49 templates/purchasing/supplier_list.html:2
+#: templates/base.html:50 templates/purchasing/supplier_list.html:2
 #: templates/purchasing/supplier_list.html:3
 msgid "Suppliers"
 msgstr "Fournisseurs"
@@ -1385,7 +1386,7 @@ msgstr "Transfert sortant"
 msgid "Transit / handling"
 msgstr "Transit / manutention"
 
-#: templates/catalogue/item_detail.html:32
+#: templates/catalogue/item_detail.html:32 templates/lamps/catalogue.html:11
 #: templates/stock/location_list.html:6 templates/stock/movement_list.html:12
 msgid "Type"
 msgstr "Type"
@@ -1439,7 +1440,7 @@ msgstr "Utilisateur"
 msgid "Username"
 msgstr "Identifiant"
 
-#: templates/base.html:68
+#: templates/base.html:69
 msgid "Users"
 msgstr "Utilisateurs"
 
@@ -1514,7 +1515,7 @@ msgid "category"
 msgstr "catégorie"
 
 #: catalogue/models.py:18 catalogue/models.py:30 catalogue/models.py:97
-#: stock/models.py:17
+#: lamps/models.py:34 stock/models.py:17
 msgid "code"
 msgstr "code"
 
@@ -1698,7 +1699,8 @@ msgstr "mètre"
 msgid "minimum stock"
 msgstr "stock minimum"
 
-#: purchasing/models.py:23 sales/models.py:24 stock/models.py:18
+#: lamps/models.py:35 purchasing/models.py:23 sales/models.py:24
+#: stock/models.py:18
 msgid "name"
 msgstr "nom"
 
@@ -1726,7 +1728,8 @@ msgstr "notes"
 msgid "number"
 msgstr "numéro"
 
-#: catalogue/models.py:19
+#: catalogue/models.py:19 lamps/models.py:126 lamps/models.py:147
+#: lamps/models.py:51
 msgid "order"
 msgstr "ordre"
 
@@ -1906,7 +1909,7 @@ msgstr "RCCM"
 msgid "transit / handling (FCFA)"
 msgstr "transit / manutention (FCFA)"
 
-#: stock/models.py:19 stock/models.py:54
+#: lamps/models.py:37 stock/models.py:19 stock/models.py:54
 msgid "type"
 msgstr "type"
 
@@ -2513,7 +2516,7 @@ msgstr "Coût réel par poteau"
 msgid "Actual labour hours (whole order)"
 msgstr "Heures de main-d'œuvre réelles (tout l'OF)"
 
-#: templates/production/order_detail.html:54
+#: templates/lamps/photos.html:10 templates/production/order_detail.html:54
 msgid "Add"
 msgstr "Ajouter"
 
@@ -2613,7 +2616,7 @@ msgstr "Coût par modèle de poteau"
 msgid "Cost per pole: actual and standard"
 msgstr "Coût par poteau : réel et standard"
 
-#: production/views.py:45 templates/base.html:54
+#: production/views.py:45 templates/base.html:55
 msgid "Cost settings"
 msgstr "Paramètres de coûts"
 
@@ -2679,7 +2682,7 @@ msgstr "Non conforme"
 msgid "Failed quality check"
 msgstr "Non conformes au contrôle"
 
-#: templates/base.html:53 templates/production/order_detail.html:82
+#: templates/base.html:54 templates/production/order_detail.html:82
 #: templates/production/pole_stock.html:2
 #: templates/production/pole_stock.html:3
 msgid "Finished poles"
@@ -2716,7 +2719,7 @@ msgstr ""
 msgid "In progress"
 msgstr "En cours"
 
-#: production/models.py:178
+#: production/models.py:178 templates/lamps/detail.html:39
 msgid "In stock"
 msgstr "En stock"
 
@@ -2791,6 +2794,7 @@ msgid "Missing in stock"
 msgstr "Manquant en stock"
 
 #: analytics/views.py:254 templates/analytics/dashboard.html:29
+#: templates/lamps/detail.html:39 templates/lamps/form.html:18
 #: templates/production/pole_stock.html:20
 msgid "Model"
 msgstr "Modèle"
@@ -3043,7 +3047,7 @@ msgstr "Ordre de fabrication %(n)s créé."
 msgid "Production order cancelled."
 msgstr "Ordre de fabrication annulé."
 
-#: templates/base.html:52 templates/production/order_list.html:2
+#: templates/base.html:53 templates/production/order_list.html:2
 #: templates/production/order_list.html:3
 msgid "Production orders"
 msgstr "Ordres de fabrication"
@@ -3535,7 +3539,7 @@ msgstr "PNG ou JPG, 500 Ko maximum. Affiché sur les documents imprimés."
 msgid "Remove the logo"
 msgstr "Supprimer le logo"
 
-#: templates/base.html:75 templates/registration/login.html:20
+#: templates/base.html:76 templates/registration/login.html:20
 msgid ""
 "TEST COPY — demo data, reset at every update. Do not enter real data here."
 msgstr ""
@@ -3586,7 +3590,7 @@ msgstr "Client"
 msgid "Customer reference"
 msgstr "Référence client"
 
-#: templates/base.html:59 templates/sales/customer_list.html:2
+#: templates/base.html:60 templates/sales/customer_list.html:2
 #: templates/sales/customer_list.html:3
 msgid "Customers"
 msgstr "Clients"
@@ -3620,7 +3624,7 @@ msgstr "Date de livraison"
 msgid "Delivery note"
 msgstr "Bon de livraison"
 
-#: templates/base.html:58 templates/sales/delivery_list.html:2
+#: templates/base.html:59 templates/sales/delivery_list.html:2
 #: templates/sales/delivery_list.html:3 templates/sales/sale_detail.html:50
 msgid "Delivery notes"
 msgstr "Bons de livraison"
@@ -3753,16 +3757,17 @@ msgstr "Reçu en bon état par"
 msgid "Record payment or deposit"
 msgstr "Enregistrer un paiement ou un acompte"
 
-#: templates/base.html:56
+#: templates/base.html:57
 msgid "Sales & distribution"
 msgstr "Ventes et distribution"
 
-#: templates/dashboard.html:6 templates/sales/delivery_list.html:6
-#: templates/sales/delivery_print.html:9 templates/sales/sale_detail.html:3
+#: templates/dashboard.html:6 templates/lamps/detail.html:6
+#: templates/sales/delivery_list.html:6 templates/sales/delivery_print.html:9
+#: templates/sales/sale_detail.html:3
 msgid "Sales order"
 msgstr "Commande client"
 
-#: templates/base.html:57 templates/sales/customer_detail.html:13
+#: templates/base.html:58 templates/sales/customer_detail.html:13
 #: templates/sales/sale_list.html:2 templates/sales/sale_list.html:3
 msgid "Sales orders"
 msgstr "Commandes clients"
@@ -4084,6 +4089,421 @@ msgstr "Continuer le bon de livraison"
 #, python-format
 msgid "Delivery note %(n)s is being prepared."
 msgstr "Le bon de livraison %(n)s est en préparation."
+
+#: templates/lamps/catalogue.html:30
+#, python-format
+msgid "%(n)s configuration"
+msgid_plural "%(n)s configurations"
+msgstr[0] "%(n)s configuration"
+msgstr[1] "%(n)s configurations"
+
+#: lamps/views.py:92
+#, python-format
+msgid "%(n)s file(s) could not be read as a picture (use JPEG, PNG or WebP)."
+msgstr ""
+"%(n)s fichier(s) illisible(s) comme image (utilisez JPEG, PNG ou WebP)."
+
+#: lamps/views.py:90
+#, python-format
+msgid "%(n)s photo(s) added."
+msgstr "%(n)s photo(s) ajoutée(s)."
+
+#: lamps/views.py:131
+#, python-format
+msgid ""
+"%(n)s photo(s) could not be downloaded. Check the internet connection or add"
+" them by hand."
+msgstr ""
+"%(n)s photo(s) n'ont pas pu être téléchargée(s). Vérifiez la connexion "
+"internet ou ajoutez-les à la main."
+
+#: lamps/views.py:129
+#, python-format
+msgid "%(n)s photo(s) downloaded from the manufacturer's website."
+msgstr "%(n)s photo(s) téléchargée(s) depuis le site du fabricant."
+
+#: templates/lamps/catalogue.html:6
+#, python-format
+msgid "Add %(n)s RoadSmart series"
+msgid_plural "Add %(n)s RoadSmart series"
+msgstr[0] "Ajouter %(n)s série RoadSmart"
+msgstr[1] "Ajouter %(n)s séries RoadSmart"
+
+#: templates/lamps/detail.html:20
+msgid "Add photos"
+msgstr "Ajouter des photos"
+
+#: lamps/models.py:24
+msgid "All in one"
+msgstr "Tout-en-un"
+
+#: lamps/models.py:25
+msgid "All in two"
+msgstr "Tout-en-deux"
+
+#: lamps/views.py:134
+msgid "All the manufacturer's photos are already here."
+msgstr "Toutes les photos du fabricant sont déjà là."
+
+#: templates/lamps/detail.html:39 templates/lamps/form.html:18
+msgid "Autonomy (rainy days)"
+msgstr "Autonomie (jours de pluie)"
+
+#: templates/lamps/detail.html:39
+msgid "Battery"
+msgstr "Batterie"
+
+#: templates/lamps/form.html:18
+msgid "Battery (Wh)"
+msgstr "Batterie (Wh)"
+
+#: lamps/forms.py:38 templates/lamps/photos.html:20
+#: templates/lamps/photos.html:9
+msgid "Caption"
+msgstr "Légende"
+
+#: lamps/views.py:95
+msgid "Choose at least one photo."
+msgstr "Choisissez au moins une photo."
+
+#: templates/lamps/detail.html:37 templates/lamps/form.html:15
+msgid "Configurations"
+msgstr "Configurations"
+
+#: templates/lamps/detail.html:19
+msgid "Get the manufacturer's photos"
+msgstr "Récupérer les photos du fabricant"
+
+#: templates/lamps/photos.html:23
+msgid "Hide"
+msgstr "Masquer"
+
+#: templates/lamps/detail.html:65
+msgid "Internal notes"
+msgstr "Notes internes"
+
+#: lamps/apps.py:8 templates/base.html:37 templates/lamps/catalogue.html:2
+#: templates/lamps/catalogue.html:3 templates/lamps/detail.html:3
+msgid "Lamp catalogue"
+msgstr "Catalogue des lampadaires"
+
+#: templates/lamps/detail.html:39
+msgid "Lamp power"
+msgstr "Puissance lampe"
+
+#: templates/lamps/form.html:18
+msgid "Lamp power (W)"
+msgstr "Puissance lampe (W)"
+
+#: lamps/views.py:69
+msgid "Lamp saved."
+msgstr "Lampadaire enregistré."
+
+#: templates/lamps/detail.html:53
+msgid ""
+"Link each configuration to its stock item (Edit) to see the quantity in "
+"stock here and sell it."
+msgstr ""
+"Reliez chaque configuration à son article de stock (Modifier) pour voir ici "
+"la quantité en stock et la vendre."
+
+#: templates/lamps/catalogue.html:40
+msgid "Load the RoadSmart catalogue"
+msgstr "Charger le catalogue RoadSmart"
+
+#: templates/lamps/detail.html:39
+msgid "Luminous flux"
+msgstr "Flux lumineux"
+
+#: templates/lamps/form.html:18
+msgid "Luminous flux (lm)"
+msgstr "Flux lumineux (lm)"
+
+#: templates/lamps/photos.html:22
+msgid "Main photo"
+msgstr "Photo principale"
+
+#: templates/lamps/detail.html:33
+msgid "Manufacturer's page"
+msgstr "Page du fabricant"
+
+#: templates/lamps/detail.html:39 templates/lamps/form.html:18
+msgid "Mounting height"
+msgstr "Hauteur de pose"
+
+#: templates/lamps/catalogue.html:7 templates/lamps/form.html:2
+#: templates/lamps/form.html:3
+msgid "New lamp"
+msgstr "Nouveau lampadaire"
+
+#: templates/lamps/detail.html:51
+msgid "No configuration yet."
+msgstr "Aucune configuration pour l'instant."
+
+#: templates/lamps/catalogue.html:39
+msgid "No lamps in the catalogue yet."
+msgstr "Aucun lampadaire dans le catalogue pour l'instant."
+
+#: templates/lamps/detail.html:17 templates/lamps/photos.html:28
+msgid "No photo yet."
+msgstr "Pas encore de photo."
+
+#: templates/lamps/detail.html:62
+msgid "None chosen yet."
+msgstr "Aucun choisi pour l'instant."
+
+#: templates/lamps/catalogue.html:16
+msgid "Only models we sell"
+msgstr "Seulement les modèles que nous vendons"
+
+#: lamps/models.py:31
+msgid "Panel, battery and lamp are three separate parts, linked by cable."
+msgstr ""
+"Panneau, batterie et lampe sont trois éléments séparés, reliés par câble."
+
+#: lamps/models.py:29
+msgid ""
+"Panel, battery, controller and LED in a single unit on top of the pole."
+msgstr ""
+"Panneau, batterie, contrôleur et LED dans un seul bloc en haut du poteau."
+
+#: templates/lamps/detail.html:8 templates/lamps/photos.html:2
+#: templates/lamps/photos.html:3
+msgid "Photos"
+msgstr "Photos"
+
+#: templates/lamps/photos.html:7
+msgid "Photos (from the iPad photo library, the camera or a file)"
+msgstr "Photos (photothèque de l'iPad, appareil photo ou fichier)"
+
+#: templates/lamps/photos.html:12
+msgid ""
+"Photos are reduced automatically (maximum 1600 pixels) and kept in the "
+"database. Use the manufacturer's official pictures or your own photos."
+msgstr ""
+"Les photos sont réduites automatiquement (1600 pixels maximum) et gardées "
+"dans la base de données. Utilisez les images officielles du fabricant ou vos"
+" propres photos."
+
+#: templates/lamps/detail.html:39
+msgid "Pole top"
+msgstr "Sommet du poteau"
+
+#: templates/lamps/form.html:18
+msgid "Pole top (mm)"
+msgstr "Sommet du poteau (mm)"
+
+#: lamps/forms.py:10 templates/lamps/detail.html:61
+msgid "Recommended pole models"
+msgstr "Modèles de poteaux conseillés"
+
+#: lamps/views.py:118
+#, python-format
+msgid ""
+"RoadSmart catalogue loaded: %(s)s new series, %(v)s new configurations."
+msgstr ""
+"Catalogue RoadSmart chargé : %(s)s nouvelle(s) série(s), %(v)s nouvelle(s) "
+"configuration(s)."
+
+#: templates/lamps/photos.html:23
+msgid "Show"
+msgstr "Afficher"
+
+#: templates/lamps/catalogue.html:16
+msgid "Show models we don't sell"
+msgstr "Afficher les modèles que nous ne vendons pas"
+
+#: templates/lamps/detail.html:39 templates/lamps/form.html:18
+msgid "Solar panel"
+msgstr "Panneau solaire"
+
+#: lamps/models.py:30
+msgid ""
+"Solar panel on its own bracket; battery and controller inside the lamp body."
+msgstr ""
+"Panneau solaire sur son propre support ; batterie et contrôleur dans le "
+"corps de la lampe."
+
+#: templates/lamps/catalogue.html:4
+msgid "Solar street lights we sell, with photos and configurations"
+msgstr ""
+"Les lampadaires solaires que nous vendons, avec photos et configurations"
+
+#: templates/lamps/detail.html:57
+msgid "Specifications for all configurations"
+msgstr "Caractéristiques communes à toutes les configurations"
+
+#: lamps/models.py:26
+msgid "Split (all in three)"
+msgstr "Séparé (tout-en-trois)"
+
+#: lamps/forms.py:26 templates/lamps/form.html:18
+msgid "Stock item"
+msgstr "Article de stock"
+
+#: lamps/models.py:125
+msgid "The item used in stock, purchases and sales for this lamp."
+msgstr "L'article utilisé en stock, achats et ventes pour ce lampadaire."
+
+#: templates/lamps/detail.html:59
+msgid "Where to use it"
+msgstr "Où l'utiliser"
+
+#: lamps/models.py:43
+msgid "applications (English), one per line"
+msgstr "applications (anglais), une par ligne"
+
+#: lamps/models.py:42
+msgid "applications (French), one per line"
+msgstr "applications (français), une par ligne"
+
+#: lamps/models.py:122
+msgid "autonomy (rainy days)"
+msgstr "autonomie (jours de pluie)"
+
+#: lamps/models.py:118
+msgid "battery (Wh)"
+msgstr "batterie (Wh)"
+
+#: lamps/models.py:119
+msgid "battery type"
+msgstr "type de batterie"
+
+#: lamps/models.py:36
+msgid "brand"
+msgstr "marque"
+
+#: lamps/models.py:145
+msgid "caption"
+msgstr "légende"
+
+#: lamps/models.py:139
+msgid "configuration"
+msgstr "configuration"
+
+#: lamps/models.py:39
+msgid "description (English)"
+msgstr "description (anglais)"
+
+#: lamps/models.py:38
+msgid "description (French)"
+msgstr "description (français)"
+
+#: lamps/models.py:117
+msgid "e.g. 120 W / 18 V"
+msgstr "ex. 120 W / 18 V"
+
+#: lamps/models.py:122
+msgid "e.g. 5–7"
+msgstr "ex. 5–7"
+
+#: lamps/models.py:120
+msgid "e.g. 8–10 m"
+msgstr "ex. 8–10 m"
+
+#: lamps/models.py:148
+msgid "hidden"
+msgstr "masquée"
+
+#: lamps/models.py:53
+msgid "internal notes"
+msgstr "notes internes"
+
+#: lamps/models.py:41
+msgid "key features (English), one per line"
+msgstr "points forts (anglais), un par ligne"
+
+#: lamps/models.py:40
+msgid "key features (French), one per line"
+msgstr "points forts (français), un par ligne"
+
+#: lamps/models.py:129
+msgid "lamp configuration"
+msgstr "configuration de lampadaire"
+
+#: lamps/models.py:130
+msgid "lamp configurations"
+msgstr "configurations de lampadaire"
+
+#: lamps/models.py:152
+msgid "lamp photo"
+msgstr "photo de lampadaire"
+
+#: lamps/models.py:153
+msgid "lamp photos"
+msgstr "photos de lampadaire"
+
+#: lamps/models.py:115
+msgid "lamp power (W)"
+msgstr "puissance lampe (W)"
+
+#: lamps/models.py:56 lamps/models.py:57
+msgid "lamp series"
+msgstr "série de lampadaires"
+
+#: lamps/models.py:116
+msgid "luminous flux (lm)"
+msgstr "flux lumineux (lm)"
+
+#: templates/lamps/photos.html:25
+msgid "manufacturer"
+msgstr "fabricant"
+
+#: lamps/models.py:48
+msgid "manufacturer page"
+msgstr "page du fabricant"
+
+#: lamps/models.py:114
+msgid "model"
+msgstr "modèle"
+
+#: lamps/models.py:120
+msgid "mounting height"
+msgstr "hauteur de pose"
+
+#: templates/lamps/detail.html:50
+msgid "not linked"
+msgstr "non relié"
+
+#: templates/lamps/detail.html:4
+msgid "not sold by us"
+msgstr "non vendu par nous"
+
+#: lamps/models.py:121
+msgid "pole top diameter (mm)"
+msgstr "diamètre du sommet de poteau (mm)"
+
+#: lamps/models.py:49
+msgid "recommended pole models"
+msgstr "modèles de poteaux conseillés"
+
+#: lamps/models.py:117
+msgid "solar panel"
+msgstr "panneau solaire"
+
+#: lamps/models.py:52
+msgid "sold by us"
+msgstr "vendu par nous"
+
+#: lamps/models.py:146
+msgid "source"
+msgstr "source"
+
+#: lamps/models.py:46
+msgid ""
+"specifications for all configurations (English), one 'label: value' per line"
+msgstr ""
+"caractéristiques communes (anglais), une « libellé : valeur » par ligne"
+
+#: lamps/models.py:44
+msgid ""
+"specifications for all configurations (French), one 'label: value' per line"
+msgstr ""
+"caractéristiques communes (français), une « libellé : valeur » par ligne"
+
+#: lamps/models.py:123
+msgid "stock item"
+msgstr "article de stock"
 
 #~ msgid "Coming next"
 #~ msgstr "Prochainement"
