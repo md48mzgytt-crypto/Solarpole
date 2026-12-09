@@ -208,6 +208,8 @@ class Command(BaseCommand):
 
         self._history(admin, op, items, today, mag, [pm8, pm10], {"solar": solar, "steel": steel, "hardware": hardware})
         self._sales(admin, op, items, today, mag, [pm8, pm10])
+        from lamps.services import load_catalogue
+        load_catalogue()  # RoadSmart lamp pages (photos are fetched from the lamp page by an administrator)
 
         self.stdout.write(self.style.SUCCESS(
             "Demo data loaded. Log in with admin / admin123 (administrator) or magasin / magasin123 (operator)."))

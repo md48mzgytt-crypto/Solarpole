@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{% translate "Lamp catalogue" %}{% endblock %}
+{% block heading %}{% translate "Lamp catalogue" %}{% endblock %}
+{% block subheading %}<div class="small text-muted">{% translate "Solar street lights we sell, with photos and configurations" %}</div>{% endblock %}
+{% block actions %}{% if user_is_admin %}
+  {% if missing_count %}<form method="post" action="{% url 'lamp_load_catalogue' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-primary"><i class="bi bi-cloud-download"></i> {% blocktranslate count n=missing_count %}Add {{ n }} RoadSmart series{% plural %}Add {{ n }} RoadSmart series{% endblocktranslate %}</button></form>{% endif %}
+  <a href="{% url 'lamp_new' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> {% translate "New lamp" %}</a>
+{% endif %}{% endblock %}
+{% block content %}
+<form class="d-flex flex-wrap gap-2 mb-3 no-print" role="search">
+  <div class="segmented sp-seg-lg" role="group" aria-label="{% translate 'Type' %}">
+    <button name="type" value="" class="{% if not kind %}on{% endif %}">{% translate "All" %}</button>
+    {% for v, l in types %}<button name="type" value="{{ v }}" class="{% if kind == v %}on{% endif %}">{{ l }}</button>{% endfor %}
+  </div>
+  <input type="hidden" name="show" value="{{ show }}">
+  {% if user_is_admin %}<a class="btn btn-sm btn-link ms-auto" href="?type={{ kind }}&show={% if show == 'sold' %}all{% else %}sold{% endif %}">{% if show == 'sold' %}{% translate "Show models we don't sell" %}{% else %}{% translate "Only models we sell" %}{% endif %}</a>{% endif %}
+</form>
+
+{% for g in groups %}
+<h2 class="h6 text-uppercase text-muted mt-4 mb-1">{{ g.label }}</h2>
+<p class="small text-muted mb-2">{{ g.help }}</p>
+<div class="row g-3">
+  {% for s in g.series %}
+  <div class="col-6 col-md-4 col-xl-3">
+    <a href="{% url 'lamp_detail' s.pk %}" class="card h-100 text-decoration-none text-reset sp-lamp-card {% if not s.is_active %}opacity-50{% endif %}">
+      <div class="sp-lamp-thumb">{% with p=s.photos.all|first %}{% if p %}<img src="{% url 'lamp_photo' p.pk %}" alt="{{ s.name }}" loading="lazy">{% else %}<i class="bi bi-lamp text-muted"></i>{% endif %}{% endwith %}</div>
+      <div class="card-body">
+        <div class="small text-muted">{{ s.brand }} · {{ s.code }}</div>
+        <div class="fw-semibold">{{ s.name }}</div>
+        <div class="small text-muted">{{ s.lumen_range }}{% if s.variants.all %} · {% blocktranslate count n=s.variants.all|length %}{{ n }} configuration{% plural %}{{ n }} configurations{% endblocktranslate %}{% endif %}</div>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% empty %}
+<div class="card card-body text-center text-muted py-5">
+  <i class="bi bi-lamp fs-1 mb-2"></i>
+  <p class="mb-2">{% translate "No lamps in the catalogue yet." %}</p>
+  {% if user_is_admin and missing_count %}<form method="post" action="{% url 'lamp_load_catalogue' %}">{% csrf_token %}<button class="btn btn-primary"><i class="bi bi-cloud-download"></i> {% translate "Load the RoadSmart catalogue" %}</button></form>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}

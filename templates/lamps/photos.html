@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{% translate "Photos" %} · {{ series.name }}{% endblock %}
+{% block heading %}<a href="{% url 'lamp_detail' series.pk %}" class="text-decoration-none small me-1" aria-label="{{ series.name }}"><i class="bi bi-chevron-left"></i></a>{% translate "Photos" %} · {{ series.name }}{% endblock %}
+{% block content %}
+<div class="card mb-3"><div class="card-body">
+<form method="post" enctype="multipart/form-data" class="row g-2 align-items-end">{% csrf_token %}
+  <div class="col-md-5"><label class="form-label" for="id_photos">{% translate "Photos (from the iPad photo library, the camera or a file)" %}</label>
+    <input type="file" id="id_photos" name="photos" accept="image/*" multiple class="form-control"></div>
+  <div class="col-md-4"><label class="form-label" for="id_caption">{% translate "Caption" %}</label>{{ form.caption|add_class:"form-control" }}</div>
+  <div class="col-md-3"><button name="upload" class="btn btn-primary w-100"><i class="bi bi-upload"></i> {% translate "Add" %}</button></div>
+</form>
+<div class="helptext mt-2">{% translate "Photos are reduced automatically (maximum 1600 pixels) and kept in the database. Use the manufacturer's official pictures or your own photos." %}</div>
+</div></div>
+<div class="row g-3">
+{% for p in photos %}
+<div class="col-6 col-md-4 col-xl-3"><div class="card h-100 {% if p.is_hidden %}opacity-50{% endif %}">
+  <div class="sp-lamp-thumb"><img src="{% url 'lamp_photo' p.pk %}" alt="{{ p.caption }}" loading="lazy"></div>
+  <div class="card-body small">
+    <form method="post" class="d-flex gap-1 mb-2">{% csrf_token %}<input type="hidden" name="photo" value="{{ p.pk }}">
+      <input name="caption" value="{{ p.caption }}" class="form-control form-control-sm" aria-label="{% translate 'Caption' %}"><button class="btn btn-sm btn-outline-secondary" aria-label="{% translate 'Save' %}"><i class="bi bi-check-lg"></i></button></form>
+    <div class="d-flex gap-1">
+      <form method="post">{% csrf_token %}<input type="hidden" name="photo" value="{{ p.pk }}"><button name="first" class="btn btn-sm btn-outline-primary"{% if forloop.first %} disabled{% endif %}>{% translate "Main photo" %}</button></form>
+      <form method="post">{% csrf_token %}<input type="hidden" name="photo" value="{{ p.pk }}"><button name="toggle" class="btn btn-sm btn-outline-secondary">{% if p.is_hidden %}{% translate "Show" %}{% else %}{% translate "Hide" %}{% endif %}</button></form>
+    </div>
+    <div class="text-muted mt-1">{{ p.width }} × {{ p.height }}{% if p.source_url %} · {% translate "manufacturer" %}{% endif %}</div>
+  </div>
+</div></div>
+{% empty %}<div class="col-12 text-muted">{% translate "No photo yet." %}</div>{% endfor %}
+</div>
+{% endblock %}

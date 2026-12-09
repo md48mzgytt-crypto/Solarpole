@@ -107,7 +107,7 @@ def healthz(request):
 
 
 # Everything a full backup must contain (business data + users), in a portable JSON file.
-BACKUP_APPS = ["auth.user", "core", "catalogue", "stock", "purchasing", "production", "sales"]
+BACKUP_APPS = ["auth.user", "core", "catalogue", "stock", "purchasing", "production", "sales", "lamps"]
 
 
 @admin_required
