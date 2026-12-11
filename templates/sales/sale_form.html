@@ -10,10 +10,10 @@
        data-new="{% translate 'New customer: will be added to your customer list when you save the order.' %}"></div>
   {% field form.delivery_address "col-md-5" %}{% field form.customer_ref "col-md-3" %}{% field form.notes "col-md-4" %}
   <datalist id="customer-list">{% for c in customers %}<option value="{{ c.name }}" data-address="{{ c.address }}" data-phone="{{ c.phone }}"></option>{% endfor %}</datalist>
-</div><div class="helptext">{% translate "Prices are in FCFA. On each line choose a pole model (delivered by serial number) or an item such as a lamp, a panel or a kit (delivered by quantity)." %}</div></div></div>
+</div><div class="helptext">{% translate "Prices are in FCFA. On each line type a pole model (delivered by serial number) or an item such as a lamp, a panel or a kit (delivered by quantity): suggestions appear as you type. A new pole model name is added to your pole models." %}</div></div></div>
 
 <div class="card"><div class="card-header bg-white fw-semibold">{% translate "Lines" %}</div>
-{% if no_pole_models or no_items %}<div class="alert alert-warning m-2 mb-0">
+{% if no_items %}<div class="alert alert-warning m-2 mb-0">
   {% if no_pole_models and no_items %}{% translate "There are no pole models and no items yet, so the lists on each line are empty. Add what you sell first:" %}
   {% elif no_pole_models %}{% translate "There are no pole models yet, so the Pole model list is empty." %}
   {% else %}{% translate "There are no items yet, so the Item list is empty. To sell lamps, panels or kits, add them as items first." %}{% endif %}
@@ -23,18 +23,20 @@
   </div>{% else %}<div class="mt-1">{% translate "Ask an administrator to add them." %}</div>{% endif %}
 </div>{% endif %}
 {{ formset.management_form }}
+<datalist id="pole-list">{% for p in pole_models %}<option value="{{ p.code }} — {{ p.name }}"></option>{% endfor %}</datalist>
+<datalist id="item-list">{% for i in items %}<option value="{{ i.code }} — {{ i.name }}">{{ i.category.name }}</option>{% endfor %}</datalist>
 {% if formset.non_form_errors %}<div class="alert alert-danger m-2">{{ formset.non_form_errors }}</div>{% endif %}
 <div class="table-responsive"><table class="table table-sm mb-0 align-middle"><thead><tr><th>{% translate "Pole model" %}</th><th>{% translate "Or item (lamp, panel, kit…)" %}</th><th style="width:120px">{% translate "Quantity" %}</th><th style="width:160px">{% translate "Unit price (FCFA)" %}</th><th style="width:80px">{% translate "Delete" %}</th></tr></thead>
 <tbody id="lines">
 {% for f in formset %}<tr>{{ f.id }}
-<td>{% widget_with_class f.pole_model "form-select form-select-sm" %}{% for e in f.non_field_errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</td>
-<td>{% widget_with_class f.item "form-select form-select-sm" %}</td>
+<td>{% widget_with_class f.pole_model "form-control form-control-sm" %}{% for e in f.pole_model.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}{% for e in f.non_field_errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</td>
+<td>{% widget_with_class f.item "form-control form-control-sm" %}{% for e in f.item.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</td>
 <td>{% widget_with_class f.quantity "form-control form-control-sm text-end" %}{% for e in f.quantity.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</td>
 <td>{% widget_with_class f.unit_price "form-control form-control-sm text-end" %}{% for e in f.unit_price.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</td>
 <td class="text-center">{% if f.instance.pk %}{{ f.DELETE }}{% endif %}</td></tr>{% endfor %}
 </tbody></table></div>
 <template id="empty-line"><tr>{% with f=formset.empty_form %}{{ f.id }}
-<td>{% widget_with_class f.pole_model "form-select form-select-sm" %}</td><td>{% widget_with_class f.item "form-select form-select-sm" %}</td><td>{% widget_with_class f.quantity "form-control form-control-sm text-end" %}</td><td>{% widget_with_class f.unit_price "form-control form-control-sm text-end" %}</td><td></td>{% endwith %}</tr></template>
+<td>{% widget_with_class f.pole_model "form-control form-control-sm" %}</td><td>{% widget_with_class f.item "form-control form-control-sm" %}</td><td>{% widget_with_class f.quantity "form-control form-control-sm text-end" %}</td><td>{% widget_with_class f.unit_price "form-control form-control-sm text-end" %}</td><td></td>{% endwith %}</tr></template>
 <div class="card-body py-2"><button type="button" class="btn btn-sm btn-outline-secondary" id="add-line"><i class="bi bi-plus"></i> {% translate "Add a line" %}</button></div>
 </div>
 <div class="mt-3"><button class="btn btn-primary">{% translate "Save order" %}</button>

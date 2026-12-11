@@ -68,7 +68,7 @@ msgstr "Actif"
 msgid "Active items"
 msgstr "Articles actifs"
 
-#: templates/purchasing/order_form.html:24 templates/sales/sale_form.html:38
+#: templates/purchasing/order_form.html:24 templates/sales/sale_form.html:40
 msgid "Add a line"
 msgstr "Ajouter une ligne"
 
@@ -184,7 +184,7 @@ msgstr "CMUP après"
 
 #: templates/catalogue/item_form.html:19 templates/lamps/form.html:33
 #: templates/production/order_form.html:14
-#: templates/purchasing/order_form.html:27 templates/sales/sale_form.html:41
+#: templates/purchasing/order_form.html:27 templates/sales/sale_form.html:43
 #: templates/simple_form.html:11
 msgid "Cancel"
 msgstr "Annuler"
@@ -350,7 +350,7 @@ msgstr "Date"
 msgid "Default supplier"
 msgstr "Fournisseur par défaut"
 
-#: templates/purchasing/order_form.html:14 templates/sales/sale_form.html:27
+#: templates/purchasing/order_form.html:14 templates/sales/sale_form.html:29
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -875,7 +875,7 @@ msgstr "Opérateur"
 msgid "Order"
 msgstr "Commande"
 
-#: purchasing/views.py:115 sales/views.py:135
+#: purchasing/views.py:115 sales/views.py:139
 msgid "Order cancelled."
 msgstr "Commande annulée."
 
@@ -936,7 +936,7 @@ msgstr "Reçue partiellement"
 msgid "Password"
 msgstr "Mot de passe"
 
-#: purchasing/views.py:238 sales/views.py:153
+#: purchasing/views.py:238 sales/views.py:157
 msgid "Payment recorded."
 msgstr "Règlement enregistré."
 
@@ -1039,12 +1039,12 @@ msgstr "Les quantités ne peuvent pas être négatives."
 
 #: analytics/views.py:254 analytics/views.py:262 production/forms.py:44
 #: stock/forms.py:36 templates/production/order_list.html:10
-#: templates/purchasing/order_form.html:14 templates/sales/sale_form.html:27
+#: templates/purchasing/order_form.html:14 templates/sales/sale_form.html:29
 #: templates/stock/by_location.html:11 templates/stock/movement_list.html:12
 msgid "Quantity"
 msgstr "Quantité"
 
-#: production/services.py:70 sales/forms.py:108 stock/services.py:51
+#: production/services.py:70 sales/forms.py:161 stock/services.py:51
 #: stock/services.py:82
 msgid "Quantity must be greater than zero."
 msgstr "La quantité doit être supérieure à zéro."
@@ -1143,7 +1143,7 @@ msgstr "Enregistrer et calculer les coûts"
 msgid "Save counts"
 msgstr "Enregistrer les comptages"
 
-#: templates/purchasing/order_form.html:26 templates/sales/sale_form.html:40
+#: templates/purchasing/order_form.html:26 templates/sales/sale_form.html:42
 msgid "Save order"
 msgstr "Enregistrer la commande"
 
@@ -1303,7 +1303,7 @@ msgstr ""
 "sur les devis et factures."
 
 #: catalogue/views.py:118 core/permissions.py:16 core/permissions.py:26
-#: purchasing/views.py:111 sales/views.py:132
+#: purchasing/views.py:111 sales/views.py:136
 msgid "This action is reserved for administrators."
 msgstr "Cette action est réservée aux administrateurs."
 
@@ -2965,8 +2965,8 @@ msgstr "Peinture prévue"
 msgid "Planned start"
 msgstr "Début prévu"
 
-#: production/forms.py:33 sales/forms.py:88
-#: templates/production/order_list.html:10 templates/sales/sale_form.html:27
+#: production/forms.py:33 sales/forms.py:111
+#: templates/production/order_list.html:10 templates/sales/sale_form.html:29
 msgid "Pole model"
 msgstr "Modèle de poteau"
 
@@ -3683,7 +3683,7 @@ msgstr "Numéro, commande ou client"
 msgid "ORDER CONFIRMATION"
 msgstr "CONFIRMATION DE COMMANDE"
 
-#: sales/forms.py:90 templates/sales/sale_form.html:27
+#: sales/forms.py:114 templates/sales/sale_form.html:29
 msgid "Or item (lamp, panel, kit…)"
 msgstr "Ou article (lampe, panneau, kit…)"
 
@@ -3706,15 +3706,6 @@ msgstr "Poteaux prêts à vendre"
 #: templates/sales/sale_detail.html:26
 msgid "Prepare delivery note"
 msgstr "Préparer le bon de livraison"
-
-#: templates/sales/sale_form.html:13
-msgid ""
-"Prices are in FCFA. On each line choose a pole model (delivered by serial "
-"number) or an item such as a lamp, a panel or a kit (delivered by quantity)."
-msgstr ""
-"Prix en FCFA. Sur chaque ligne, choisissez un modèle de poteau (livré par "
-"numéro de série) ou un article comme une lampe, un panneau ou un kit (livré "
-"en quantité)."
 
 #: templates/sales/delivery_detail.html:37
 #: templates/sales/delivery_detail.html:41
@@ -3777,7 +3768,7 @@ msgstr "Reste à livrer"
 msgid "Still to pay"
 msgstr "Reste à payer"
 
-#: sales/forms.py:123 templates/sales/sale_detail.html:24
+#: sales/forms.py:189 templates/sales/sale_detail.html:24
 msgid "Take lamps and items from"
 msgstr "Prendre les lampes et articles dans"
 
@@ -3789,7 +3780,7 @@ msgstr ""
 "Cochez les poteaux qui quittent le parc, vérifiez les quantités de lampes et"
 " d'articles, puis validez. Le stock ne change qu'à la validation."
 
-#: templates/sales/sale_form.html:27
+#: templates/sales/sale_form.html:29
 msgid "Unit price (FCFA)"
 msgstr "Prix unitaire (FCFA)"
 
@@ -3828,7 +3819,7 @@ msgstr ""
 msgid "%(code)s: choose exactly one serial number for each pole delivered."
 msgstr "%(code)s : choisissez exactement un numéro de série par poteau livré."
 
-#: sales/views.py:216
+#: sales/views.py:220
 #, python-format
 msgid "%(code)s: enter a valid quantity."
 msgstr "%(code)s : saisissez une quantité valide."
@@ -3853,17 +3844,17 @@ msgstr ""
 "Une commande livrée, même en partie, ne peut pas être annulée. Clôturez-la à"
 " la place."
 
-#: sales/forms.py:105
+#: sales/forms.py:158
 msgid "Choose a pole model or an item."
 msgstr "Choisissez un modèle de poteau ou un article."
 
-#: sales/forms.py:103
+#: sales/forms.py:156
 msgid "Choose either a pole model or an item on each line, not both."
 msgstr ""
 "Choisissez soit un modèle de poteau, soit un article sur chaque ligne, pas "
 "les deux."
 
-#: sales/views.py:147
+#: sales/views.py:151
 msgid "Confirm the order before recording a payment."
 msgstr "Confirmez la commande avant d'enregistrer un paiement."
 
@@ -3875,15 +3866,15 @@ msgstr "Confirmée"
 msgid "Customer saved."
 msgstr "Client enregistré."
 
-#: sales/views.py:197
+#: sales/views.py:201
 msgid "Delivery note cancelled."
 msgstr "Bon de livraison annulé."
 
-#: sales/views.py:231
+#: sales/views.py:235
 msgid "Delivery note saved."
 msgstr "Bon de livraison enregistré."
 
-#: sales/views.py:229
+#: sales/views.py:233
 msgid "Delivery validated: stock updated and poles marked as delivered."
 msgstr "Livraison validée : stock mis à jour et poteaux marqués comme livrés."
 
@@ -3907,11 +3898,11 @@ msgstr "Seule une commande brouillon peut être confirmée."
 msgid "Only a partly delivered order can be closed."
 msgstr "Seule une commande partiellement livrée peut être clôturée."
 
-#: sales/views.py:138
+#: sales/views.py:142
 msgid "Order closed; the remaining quantities will not be delivered."
 msgstr "Commande clôturée ; les quantités restantes ne seront pas livrées."
 
-#: sales/views.py:129
+#: sales/views.py:133
 msgid "Order confirmed. You can now prepare a delivery note."
 msgstr ""
 "Commande confirmée. Vous pouvez maintenant préparer un bon de livraison."
@@ -3936,20 +3927,20 @@ msgstr "Le poteau %(sn)s n'est pas un %(code)s."
 msgid "Pole %(sn)s is not in stock any more."
 msgstr "Le poteau %(sn)s n'est plus en stock."
 
-#: sales/forms.py:110
+#: sales/forms.py:163
 msgid "Poles are sold by whole units."
 msgstr "Les poteaux se vendent à l'unité entière."
 
-#: sales/views.py:96
+#: sales/views.py:98
 #, python-format
 msgid "Sales order %(n)s saved."
 msgstr "Commande client %(n)s enregistrée."
 
-#: sales/forms.py:162
+#: sales/forms.py:228
 msgid "The amount must be greater than zero."
 msgstr "Le montant doit être supérieur à zéro."
 
-#: sales/forms.py:113
+#: sales/forms.py:166
 msgid "The price cannot be negative."
 msgstr "Le prix ne peut pas être négatif."
 
@@ -4077,18 +4068,18 @@ msgid_plural "%(n)s configurations"
 msgstr[0] "%(n)s configuration"
 msgstr[1] "%(n)s configurations"
 
-#: lamps/views.py:96
+#: lamps/views.py:97
 #, python-format
 msgid "%(n)s file(s) could not be read as a picture (use JPEG, PNG or WebP)."
 msgstr ""
 "%(n)s fichier(s) illisible(s) comme image (utilisez JPEG, PNG ou WebP)."
 
-#: lamps/views.py:94
+#: lamps/views.py:95
 #, python-format
 msgid "%(n)s photo(s) added."
 msgstr "%(n)s photo(s) ajoutée(s)."
 
-#: lamps/views.py:145
+#: lamps/views.py:146
 #, python-format
 msgid ""
 "%(n)s photo(s) could not be downloaded. Check the internet connection or add"
@@ -4097,7 +4088,7 @@ msgstr ""
 "%(n)s photo(s) n'ont pas pu être téléchargée(s). Vérifiez la connexion "
 "internet ou ajoutez-les à la main."
 
-#: lamps/views.py:143
+#: lamps/views.py:144
 #, python-format
 msgid "%(n)s photo(s) downloaded from the manufacturer's website."
 msgstr "%(n)s photo(s) téléchargée(s) depuis le site du fabricant."
@@ -4121,7 +4112,7 @@ msgstr "Tout-en-un"
 msgid "All in two"
 msgstr "Tout-en-deux"
 
-#: lamps/views.py:148
+#: lamps/views.py:149
 msgid "All the manufacturer's photos are already here."
 msgstr "Toutes les photos du fabricant sont déjà là."
 
@@ -4142,7 +4133,7 @@ msgstr "Batterie (Wh)"
 msgid "Caption"
 msgstr "Légende"
 
-#: lamps/views.py:99
+#: lamps/views.py:100
 msgid "Choose at least one photo."
 msgstr "Choisissez au moins une photo."
 
@@ -4175,7 +4166,7 @@ msgstr "Puissance lampe"
 msgid "Lamp power (W)"
 msgstr "Puissance lampe (W)"
 
-#: lamps/views.py:73
+#: lamps/views.py:74
 msgid "Lamp saved."
 msgstr "Lampadaire enregistré."
 
@@ -4276,7 +4267,7 @@ msgstr "Sommet du poteau (mm)"
 msgid "Recommended pole models"
 msgstr "Modèles de poteaux conseillés"
 
-#: lamps/views.py:122
+#: lamps/views.py:123
 #, python-format
 msgid ""
 "RoadSmart catalogue loaded: %(s)s new series, %(v)s new configurations."
@@ -4584,7 +4575,7 @@ msgid "Existing customer: address and phone filled in from the customer list."
 msgstr ""
 "Client existant : adresse et téléphone repris de la liste des clients."
 
-#: sales/views.py:98
+#: sales/views.py:100
 #, python-format
 msgid "New customer %(name)s added to your customer list."
 msgstr "Nouveau client %(name)s ajouté à votre liste de clients."
@@ -4643,18 +4634,47 @@ msgstr ""
 " pu joindre le site RoadSmart, réessayez ou ajoutez vos propres photos sur "
 "la page du lampadaire."
 
-#: lamps/views.py:133
+#: lamps/views.py:134
 msgid "The photos are already being downloaded. Refresh the page in a minute."
 msgstr ""
 "Les photos sont déjà en cours de téléchargement. Actualisez la page dans une"
 " minute."
 
-#: lamps/views.py:131
+#: lamps/views.py:132
 msgid ""
 "Downloading the manufacturer's photos. Refresh the page in a minute or two."
 msgstr ""
 "Téléchargement des photos du fabricant. Actualisez la page dans une ou deux "
 "minutes."
+
+#: templates/sales/sale_form.html:13
+msgid ""
+"Prices are in FCFA. On each line type a pole model (delivered by serial "
+"number) or an item such as a lamp, a panel or a kit (delivered by quantity):"
+" suggestions appear as you type. A new pole model name is added to your pole"
+" models."
+msgstr ""
+"Prix en FCFA. Sur chaque ligne, tapez un modèle de poteau (livré par numéro "
+"de série) ou un article comme un lampadaire, un panneau ou un kit (livré en "
+"quantité) : des suggestions apparaissent pendant la frappe. Un nouveau nom "
+"de modèle de poteau est ajouté à vos modèles de poteaux."
+
+#: sales/forms.py:146
+#, python-format
+msgid ""
+"No item called “%(t)s”. Choose one of the suggestions, or add the item to "
+"the catalogue first."
+msgstr ""
+"Aucun article nommé « %(t)s ». Choisissez une des suggestions, ou ajoutez "
+"d'abord l'article au catalogue."
+
+#~ msgid ""
+#~ "Prices are in FCFA. On each line choose a pole model (delivered by serial "
+#~ "number) or an item such as a lamp, a panel or a kit (delivered by quantity)."
+#~ msgstr ""
+#~ "Prix en FCFA. Sur chaque ligne, choisissez un modèle de poteau (livré par "
+#~ "numéro de série) ou un article comme une lampe, un panneau ou un kit (livré "
+#~ "en quantité)."
 
 #~ msgid "Create a customer"
 #~ msgstr "Créer un client"

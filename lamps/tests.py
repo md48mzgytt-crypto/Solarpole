@@ -122,9 +122,9 @@ class LampViewTests(TestCase):
         photo.refresh_from_db()
         self.assertTrue(photo.is_hidden)
         self.assertIsNone(st2.cover)
-        # Link ST2-60 to a stock item: the page shows the quantity in stock
-        cat = Category.objects.create(code="LED", name_fr="LED")
-        item = Item.objects.create(code="ST2-60", name_fr="Lampadaire ST2-60", category=cat)
+        # ST2-60 got its own stock item when the catalogue was loaded: the page shows the quantity in stock
+        item = Item.objects.get(code="ST2-60")
+        self.assertEqual(LampVariant.objects.get(model_code="ST2-60").item, item)
         post_in(item=item, location=Location.objects.create(code="MAG", name="Magasin"), quantity=7, unit_cost=100000,
                 kind=MovementKind.OPENING, user=self.admin)
         v = LampVariant.objects.get(model_code="ST2-60")
@@ -143,6 +143,22 @@ class LampViewTests(TestCase):
         self.assertEqual(v.item, item)
         self.assertEqual(st2.variants.count(), 6)  # the empty extra row did not create anything
         self.assertContains(self.client.get(reverse("lamp_detail", args=[st2.pk])), "7 pc")
+
+
+class LampItemTests(TestCase):
+    def test_every_lamp_configuration_becomes_a_sellable_item(self):
+        cat = Category.objects.create(code="X", name_fr="X")
+        existing = Item.objects.create(code="ST2-60", name_fr="Mon nom", category=cat)
+        services.load_catalogue()
+        self.assertFalse(LampVariant.objects.filter(item__isnull=True).exists())
+        v = LampVariant.objects.get(model_code="ST2-60")
+        self.assertEqual(v.item, existing)  # an existing item with the same code is linked, not changed
+        existing.refresh_from_db()
+        self.assertEqual(existing.name_fr, "Mon nom")
+        other = LampVariant.objects.get(model_code="ST2-100").item
+        self.assertEqual(other.category.code, services.LAMP_CATEGORY)
+        self.assertIn("RoadSmart ST2-100", other.name_fr)
+        self.assertEqual(services.ensure_lamp_items(), 0)  # nothing left to do
 
 
 class AutoPhotoDownloadTests(TestCase):
