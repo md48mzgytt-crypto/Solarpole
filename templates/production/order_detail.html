@@ -30,10 +30,10 @@
 <form method="post" action="{% url 'production_action' order.pk 'start' %}">{% csrf_token %}
 {% endif %}
 <div class="card mb-3"><div class="card-header">{% translate "Materials" %} <span class="text-muted fw-normal small">— {% translate "from" %} {{ order.source_location }}</span></div>
-<table class="table table-sm mb-0 align-middle"><thead><tr><th>{% translate "Item" %}</th><th class="num">{% translate "Planned" %}</th>{% if order.status == "released" %}<th style="width:140px">{% translate "To issue" %}</th>{% else %}<th class="num">{% translate "Issued" %}</th><th class="num">{% translate "Value" %}</th>{% endif %}{% if order.status == "in_progress" %}<th style="width:190px">{% translate "Return to stock" %}</th>{% endif %}</tr></thead><tbody>
+<table class="table table-sm mb-0 align-middle"><thead><tr><th>{% translate "Item" %}</th><th class="num">{% translate "Planned" %}</th>{% if order.status == "released" %}<th style="width:140px">{% translate "To issue" %}</th>{% else %}<th class="num">{% translate "Issued" %}</th>{% if show_costs %}<th class="num">{% translate "Value" %}</th>{% endif %}{% endif %}{% if order.status == "in_progress" %}<th style="width:190px">{% translate "Return to stock" %}</th>{% endif %}</tr></thead><tbody>
 {% for m in materials %}<tr><td>{{ m.item.code }} <span class="text-muted">{{ m.item.name }}</span></td><td class="num">{{ m.planned_qty|qty }} {{ m.item.unit }}</td>
 {% if order.status == "released" %}<td><input name="issue_{{ m.pk }}" class="form-control form-control-sm text-end" type="number" step="any" min="0" value="{{ m.planned_qty|stringformat:'s' }}"></td>
-{% else %}<td class="num">{{ m.issued_qty|qty }}</td><td class="num">{{ m.issued_value|fcfa }}</td>{% endif %}
+{% else %}<td class="num">{{ m.issued_qty|qty }}</td>{% if show_costs %}<td class="num">{{ m.issued_value|fcfa }}</td>{% endif %}{% endif %}
 {% if order.status == "in_progress" %}<td>{% if m.issued_qty > 0 %}<form method="post" action="{% url 'production_action' order.pk 'return' %}" class="input-group input-group-sm">{% csrf_token %}<input type="hidden" name="material" value="{{ m.pk }}"><input name="quantity" type="number" step="any" min="0.001" class="form-control text-end" placeholder="0"><button class="btn btn-outline-secondary" title="{% translate 'Return to stock' %}"><i class="bi bi-arrow-return-left"></i></button></form>{% endif %}</td>{% endif %}
 </tr>{% endfor %}
 </tbody></table>
@@ -80,8 +80,8 @@
 
 {% if order.status == "completed" %}
 <div class="card mb-3"><div class="card-header">{% translate "Finished poles" %} <span class="text-muted fw-normal small">— {{ order.output_location }}</span></div>
-<table class="table table-sm mb-0"><thead><tr><th>{% translate "Serial number" %}</th><th class="num">{% translate "Cost" %}</th><th>{% translate "Paint used" %}</th><th>{% translate "Quality" %}</th><th>{% translate "Status" %}</th></tr></thead><tbody>
-{% for p in poles %}<tr><td><a href="{% url 'pole_detail' p.pk %}">{{ p.serial_no }}</a></td><td class="num">{{ p.unit_cost|fcfa }}</td>
+<table class="table table-sm mb-0"><thead><tr><th>{% translate "Serial number" %}</th>{% if show_costs %}<th class="num">{% translate "Cost" %}</th>{% endif %}<th>{% translate "Paint used" %}</th><th>{% translate "Quality" %}</th><th>{% translate "Status" %}</th></tr></thead><tbody>
+{% for p in poles %}<tr><td><a href="{% url 'pole_detail' p.pk %}">{{ p.serial_no }}</a></td>{% if show_costs %}<td class="num">{{ p.unit_cost|fcfa }}</td>{% endif %}
 <td>{% for u in p.paint_usage.all %}<span class="me-2"><span class="swatch" style="background:{{ u.color_hex }}"></span> {{ u.litres|qty }} L</span>{% empty %}<span class="text-muted">—</span>{% endfor %}</td>
 <td>{% if p.qc_passed %}<i class="bi bi-check-circle-fill" style="color:var(--ios-green)"></i>{% else %}<i class="bi bi-x-circle-fill" style="color:var(--ios-red)"></i>{% endif %}</td><td>{{ p.get_status_display }}</td></tr>{% endfor %}
 </tbody></table></div>
@@ -90,7 +90,7 @@
 
 <div class="col-xl-4">
 {% if order.status == "completed" %}
-<div class="card mb-3"><div class="card-body">
+{% if show_costs %}<div class="card mb-3"><div class="card-body">
   <div class="kpi"><div class="label">{% translate "Actual cost per pole" %}</div><div class="value">{{ order.unit_cost|fcfa }} <small class="fs-6 text-muted">{{ currency }}</small></div></div>
   <div class="small text-muted">{% translate "Standard" %}: {{ order.std_unit_cost|fcfa }}
   {% if order.variance_pct is not None %} · <span class="{% if order.variance_pct > 0 %}text-danger{% else %}text-success{% endif %} fw-semibold">{% if order.variance_pct > 0 %}+{% endif %}{{ order.variance_pct|floatformat:1 }} %</span>{% endif %}</div>
@@ -98,14 +98,14 @@
 <table class="table table-sm mb-0"><thead><tr><th>{% translate "Cost" %}</th><th class="num">{% translate "Order" %}</th><th class="num">{% translate "Per pole" %}</th></tr></thead><tbody>
 {% for label, total, per in cost_rows %}<tr><td>{{ label }}</td><td class="num">{{ total|fcfa }}</td><td class="num">{{ per|fcfa }}</td></tr>{% endfor %}
 <tr class="table-light fw-semibold"><td>{% translate "Total" %}</td><td class="num">{{ order.total_cost|fcfa }}</td><td class="num">{{ order.unit_cost|fcfa }}</td></tr>
-</tbody></table></div>
+</tbody></table></div>{% endif %}
 <div class="card mb-3"><div class="card-header">{% translate "Paint" %}</div><table class="table table-sm mb-0"><thead><tr><th></th><th class="num">{% translate "Planned" %}</th><th class="num">{% translate "Used" %}</th><th class="num">{% translate "Per pole" %}</th></tr></thead><tbody>
 {% for p, per in paint_per_pole %}<tr><td><span class="swatch" style="background:{{ p.color_hex }}"></span> {{ p.coat }} · {{ p.color_label }}</td><td class="num">{{ p.planned_litres|qty }}</td><td class="num">{{ p.actual_litres|qty }}</td><td class="num fw-semibold">{{ per|qty }} L</td></tr>
 {% empty %}<tr><td class="text-muted">{% translate "Galvanised, no paint" %}</td></tr>{% endfor %}</tbody></table></div>
 <div class="card"><div class="card-header">{% translate "Labour" %}</div><table class="table table-sm mb-0"><tbody>
 {% for l in labour %}<tr><td>{{ l.get_workstation_display }}</td><td class="num">{{ l.actual_hours|qty }} h</td><td class="num text-muted">{% translate "planned" %} {{ l.planned_hours|qty }}</td></tr>{% endfor %}</tbody></table></div>
 {% else %}
-{% if sc %}<div class="card mb-3"><div class="card-header">{% translate "Standard cost" %}</div><table class="table table-sm mb-0">
+{% if sc and show_costs %}<div class="card mb-3"><div class="card-header">{% translate "Standard cost" %}</div><table class="table table-sm mb-0">
   <tr><td>{% translate "Per pole" %}</td><td class="num fw-semibold">{{ sc.total|fcfa }}</td></tr>
   <tr><td class="text-muted">{% translate "Materials" %} / {% translate "Paint" %} / {% translate "Labour" %} / {% translate "Overhead" %}</td><td class="num small text-muted">{{ sc.materials|fcfa }} / {{ sc.paint|fcfa }} / {{ sc.labour|fcfa }} / {{ sc.overhead|fcfa }}</td></tr>
 </table></div>{% endif %}

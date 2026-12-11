@@ -4,10 +4,12 @@ from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
+from catalogue.models import Item, PoleModel
 from core.models import DocumentSequence, is_admin
 from core.views import search_q
 from production.models import FinishedPole
@@ -35,8 +37,15 @@ def customer_edit(request, pk=None):
     if request.method == "POST" and form.is_valid():
         obj = form.save()
         messages.success(request, _("Customer saved."))
+        if request.GET.get("for") == "sale" and not pk:
+            # Created from the "New sales order" page: go back to it with this customer chosen.
+            return redirect(f"{reverse('sale_new')}?customer={obj.pk}")
         return redirect("customer_detail", pk=obj.pk)
-    return render(request, "simple_form.html", {"form": form, "title": _("Customer"), "back": "customer_list"})
+    from_sale = request.GET.get("for") == "sale"
+    return render(request, "simple_form.html", {
+        "form": form, "title": _("New customer") if not pk else _("Customer"),
+        "back": "sale_new" if from_sale else "customer_list",
+    })
 
 
 def customer_detail(request, pk):
@@ -73,6 +82,8 @@ def sale_edit(request, pk=None):
     customer = Customer.objects.filter(pk=request.GET.get("customer") or 0).first()
     if customer:
         initial["customer"] = customer
+    from lamps.services import ensure_catalogue
+    ensure_catalogue()  # every RoadSmart lamp of the catalogue can be chosen on a line
     form = SalesOrderForm(request.POST or None, instance=order, initial=initial)
     formset = SOLineFormSet(request.POST or None, instance=order or SalesOrder())
     if request.method == "POST" and form.is_valid() and formset.is_valid():
@@ -85,8 +96,18 @@ def sale_edit(request, pk=None):
             formset.instance = order
             formset.save()
         messages.success(request, _("Sales order %(n)s saved.") % {"n": order.number})
+        if getattr(form, "customer_created", False):
+            messages.success(request, _("New customer %(name)s added to your customer list.")
+                             % {"name": order.customer.name})
         return redirect("sale_detail", pk=order.pk)
-    return render(request, "sales/sale_form.html", {"form": form, "formset": formset, "order": order})
+    return render(request, "sales/sale_form.html", {
+        "form": form, "formset": formset, "order": order,
+        "customers": Customer.objects.filter(is_active=True).only("name", "address", "phone"),
+        "pole_models": PoleModel.objects.filter(is_active=True).order_by("code"),
+        "items": Item.objects.filter(is_active=True).select_related("category").order_by("category__sort_order", "code"),
+        "no_pole_models": not PoleModel.objects.filter(is_active=True).exists(),
+        "no_items": not Item.objects.filter(is_active=True).exists(),
+    })
 
 
 def sale_detail(request, pk):

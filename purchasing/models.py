@@ -138,7 +138,8 @@ class Receipt(models.Model):
 
     DRAFT = "draft"
     VALIDATED = "validated"
-    STATUS_CHOICES = [(DRAFT, _("Draft")), (VALIDATED, _("Validated"))]
+    CANCELLED = "cancelled"
+    STATUS_CHOICES = [(DRAFT, _("Draft")), (VALIDATED, _("Validated")), (CANCELLED, _("Cancelled"))]
 
     number = models.CharField(_("number"), max_length=30, unique=True)
     order = models.ForeignKey(PurchaseOrder, verbose_name=_("purchase order"), on_delete=models.PROTECT, related_name="receipts")

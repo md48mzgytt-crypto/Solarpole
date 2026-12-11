@@ -4,7 +4,7 @@ from django.contrib import messages
 from django.shortcuts import redirect
 from django.utils.translation import gettext as _
 
-from .models import is_admin
+from .models import can_see_costs, is_admin
 
 
 def admin_required(view):
@@ -26,3 +26,16 @@ class AdminRequiredMixin:
             messages.error(request, _("This action is reserved for administrators."))
             return redirect("dashboard")
         return super().dispatch(request, *args, **kwargs)
+
+
+def costs_required(view):
+    """Restricts a view to people allowed to see costs and amounts."""
+
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        if not can_see_costs(request.user):
+            messages.error(request, _("Costs and amounts are reserved for administrators."))
+            return redirect("dashboard")
+        return view(request, *args, **kwargs)
+
+    return wrapper

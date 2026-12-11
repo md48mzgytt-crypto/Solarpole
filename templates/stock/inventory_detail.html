@@ -6,12 +6,12 @@
 {% block content %}
 {% if editable %}<div class="alert alert-info small">{% translate "Print the count sheet, count the items physically, then enter the counted quantities. Leave a line empty if the item was not counted. When an administrator validates, differences are posted as inventory adjustments." %}</div>{% endif %}
 <form method="post">{% csrf_token %}{{ formset.management_form }}
-<div class="card"><table class="table table-sm mb-0 align-middle"><thead><tr><th>{% translate "Item" %}</th><th>{% translate "Unit" %}</th><th class="num">{% translate "System qty" %}</th><th style="width:140px">{% translate "Counted" %}</th><th class="num">{% translate "Difference" %}</th><th class="num">{% translate "Value" %}</th><th>{% translate "Reason" %}</th></tr></thead><tbody>
+<div class="card"><table class="table table-sm mb-0 align-middle"><thead><tr><th>{% translate "Item" %}</th><th>{% translate "Unit" %}</th><th class="num">{% translate "System qty" %}</th><th style="width:140px">{% translate "Counted" %}</th><th class="num">{% translate "Difference" %}</th>{% if show_costs %}<th class="num">{% translate "Value" %}</th>{% endif %}<th>{% translate "Reason" %}</th></tr></thead><tbody>
 {% for f in formset %}{% with l=f.instance %}
 <tr>{{ f.id }}<td>{{ l.item.code }} <span class="text-muted">{{ l.item.name }}</span></td><td>{{ l.item.unit }}</td><td class="num">{{ l.expected_qty|qty }}</td>
 <td>{% if editable %}{{ f.counted_qty|add_class:"form-control form-control-sm text-end" }}{% else %}{{ l.counted_qty|qty }}{% endif %}</td>
 <td class="num {% if l.difference < 0 %}text-danger{% elif l.difference > 0 %}text-success{% endif %}">{% if l.difference is not None %}{{ l.difference|qty }}{% endif %}</td>
-<td class="num">{% if l.difference_value is not None %}{{ l.difference_value|fcfa }}{% endif %}</td>
+{% if show_costs %}<td class="num">{% if l.difference_value is not None %}{{ l.difference_value|fcfa }}{% endif %}</td>{% endif %}
 <td>{% if editable %}{{ f.reason|add_class:"form-control form-control-sm" }}{% else %}{{ l.reason }}{% endif %}</td></tr>
 {% endwith %}{% endfor %}
 </tbody></table></div>

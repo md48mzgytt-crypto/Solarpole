@@ -15,15 +15,15 @@
   <div class="col-md-2"><button class="btn btn-sm btn-outline-secondary w-100"><i class="bi bi-search"></i> {% translate "Filter" %}</button></div>
 </form>
 <div class="card"><table class="table table-hover table-sm mb-0 align-middle">
-<thead><tr><th>{% translate "Code" %}</th><th>{% translate "Name" %}</th><th>{% translate "Category" %}</th><th class="num">{% translate "Stock" %}</th><th>{% translate "Unit" %}</th><th class="num">{% translate "Min." %}</th><th class="num">{% translate "CMUP" %}</th><th class="num">{% translate "Value" %}</th></tr></thead><tbody>
+<thead><tr><th>{% translate "Code" %}</th><th>{% translate "Name" %}</th><th>{% translate "Category" %}</th><th class="num">{% translate "Stock" %}</th><th>{% translate "Unit" %}</th><th class="num">{% translate "Min." %}</th>{% if show_costs %}<th class="num">{% translate "CMUP" %}</th><th class="num">{% translate "Value" %}</th>{% endif %}</tr></thead><tbody>
 {% for i in page %}
 <tr class="{% if not i.is_active %}text-muted{% endif %}">
   <td><a href="{% url 'item_detail' i.pk %}">{{ i.code }}</a></td><td>{{ i.name }}</td><td>{{ i.category.name }}</td>
   <td class="num {% if i.min_stock and i.stock < i.min_stock %}text-danger fw-semibold{% endif %}">{{ i.stock|qty }}</td>
-  <td>{{ i.unit }}</td><td class="num">{{ i.min_stock|qty }}</td><td class="num">{{ i.avg_cost|fcfa }}</td>
-  <td class="num">{% widthratio i.stock 1 i.avg_cost as v %}{{ v|fcfa }}</td>
+  <td>{{ i.unit }}</td><td class="num">{{ i.min_stock|qty }}</td>{% if show_costs %}<td class="num">{{ i.avg_cost|fcfa }}</td>
+  <td class="num">{% widthratio i.stock 1 i.avg_cost as v %}{{ v|fcfa }}</td>{% endif %}
 </tr>
-{% empty %}<tr><td colspan="8" class="text-muted p-3">{% translate "No items found." %}</td></tr>{% endfor %}
+{% empty %}<tr><td colspan="{% if show_costs %}8{% else %}6{% endif %}" class="text-muted p-3">{% translate "No items found." %}</td></tr>{% endfor %}
 </tbody></table></div>
 {% include "partials/pagination.html" %}
 {% endblock %}

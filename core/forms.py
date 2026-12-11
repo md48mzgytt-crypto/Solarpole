@@ -19,7 +19,8 @@ class CompanySettingsForm(forms.ModelForm):
 
     class Meta:
         model = CompanySettings
-        fields = ["company_name", "address", "phone", "email", "niu", "rccm", "allow_negative_stock"]
+        fields = ["company_name", "address", "phone", "email", "niu", "rccm", "allow_negative_stock",
+                  "operators_see_costs"]
         widgets = {"address": forms.Textarea(attrs={"rows": 3})}
 
     def clean_logo(self):

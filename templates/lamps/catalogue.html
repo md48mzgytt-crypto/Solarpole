@@ -7,6 +7,13 @@
   <a href="{% url 'lamp_new' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> {% translate "New lamp" %}</a>
 {% endif %}{% endblock %}
 {% block content %}
+{% if fetching %}<div class="alert alert-info d-flex align-items-center gap-2"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+  <div>{% translate "Downloading the real photos from the RoadSmart website. Refresh the page in a minute or two to see them." %}</div></div>
+{% elif no_photos %}<div class="alert alert-warning d-flex flex-wrap align-items-center gap-2"><i class="bi bi-images fs-5"></i>
+  <div class="flex-grow-1">{% blocktranslate count n=no_photos %}{{ n }} lamp has no photo yet.{% plural %}{{ n }} lamps have no photo yet.{% endblocktranslate %}
+  {% translate "The app downloads the manufacturer's photos by itself; if it could not reach the RoadSmart website, try again or add your own photos on the lamp's page." %}</div>
+  {% if user_is_admin %}<form method="post" action="{% url 'lamp_fetch_all_photos' %}">{% csrf_token %}<button class="btn btn-warning"><i class="bi bi-cloud-download"></i> {% translate "Get the RoadSmart photos" %}</button></form>{% endif %}
+</div>{% endif %}
 <form class="d-flex flex-wrap gap-2 mb-3 no-print" role="search">
   <div class="segmented sp-seg-lg" role="group" aria-label="{% translate 'Type' %}">
     <button name="type" value="" class="{% if not kind %}on{% endif %}">{% translate "All" %}</button>

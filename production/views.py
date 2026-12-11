@@ -237,8 +237,11 @@ def order_action(request, pk, action):
 # --- Finished poles ----------------------------------------------------------
 
 def pole_stock(request):
+    # Only poles that passed the quality check count as sellable stock; failed ones are shown apart.
+    ok = Q(qc_passed=True)
     summary = (FinishedPole.objects.filter(status=FinishedPole.IN_STOCK).values("pole_model__code", "pole_model__name_fr",
-               "pole_model_id").annotate(n=Count("id"), value=Sum("unit_cost")).order_by("pole_model__code"))
+               "pole_model_id").annotate(n=Count("id", filter=ok), failed=Count("id", filter=~ok),
+                                         value=Sum("unit_cost", filter=ok)).order_by("pole_model__code"))
     qs = FinishedPole.objects.select_related("pole_model", "order", "location").prefetch_related("paint_usage")
     status = request.GET.get("status", FinishedPole.IN_STOCK)
     if status:

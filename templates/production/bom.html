@@ -28,14 +28,14 @@
 </form>
 </div>
 <div class="col-xl-5">
-<div class="card mb-3"><div class="card-header">{% translate "Standard cost per pole" %}</div>
+{% if show_costs %}<div class="card mb-3"><div class="card-header">{% translate "Standard cost per pole" %}</div>
 <table class="table table-sm mb-0">
   <tr><td>{% translate "Materials (current CMUP)" %}</td><td class="num">{{ sc.materials|fcfa }}</td></tr>
   <tr><td>{% translate "Paint (from the drawing)" %}</td><td class="num">{{ sc.paint|fcfa }}</td></tr>
   <tr><td>{% translate "Labour" %}</td><td class="num">{{ sc.labour|fcfa }}</td></tr>
   <tr><td>{% translate "Overhead" %}</td><td class="num">{{ sc.overhead|fcfa }}</td></tr>
   <tr class="table-light fw-semibold"><td>{% translate "Total" %}</td><td class="num">{{ sc.total|fcfa }} {{ currency }}</td></tr>
-</table></div>
+</table></div>{% endif %}
 <div class="card mb-3"><div class="card-header">{% translate "Paint per pole (from the drawing)" %}</div>
 <table class="table table-sm mb-0"><tbody>
 {% for p in paint_plan %}<tr><td><span class="swatch" style="background:{{ p.color_hex }}"></span> {% translate "Coat" %} {{ p.coat }} · {{ p.label }}</td><td class="num">{{ p.litres|qty }} L</td><td class="small text-muted">{{ p.item.code|default:_("no stock item") }}</td></tr>
@@ -43,7 +43,7 @@
 </tbody></table></div>
 <div class="card"><div class="card-header">{% translate "Labour" %}</div>
 <table class="table table-sm mb-0"><tbody>
-{% for label, h, rate, cost in sc.hours %}<tr><td>{{ label }}</td><td class="num">{{ h|qty }} h</td><td class="num text-muted">× {{ rate|fcfa }}</td><td class="num">{{ cost|fcfa }}</td></tr>{% endfor %}
+{% for label, h, rate, cost in sc.hours %}<tr><td>{{ label }}</td><td class="num">{{ h|qty }} h</td>{% if show_costs %}<td class="num text-muted">× {{ rate|fcfa }}</td><td class="num">{{ cost|fcfa }}</td>{% endif %}</tr>{% endfor %}
 </tbody></table>
 {% if user_is_admin %}<div class="card-footer small"><a href="{% url 'cost_settings' %}">{% translate "Change hourly rates and overhead" %}</a></div>{% endif %}
 </div>

@@ -2,7 +2,8 @@ import io
 from unittest import mock
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.core.cache import cache
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from PIL import Image
 
@@ -71,6 +72,7 @@ class LampServiceTests(TestCase):
         self.assertEqual(s.visible_photos.first().source_url, urls[0])
 
 
+@override_settings(LAMP_PHOTO_AUTO_FETCH=False)
 class LampViewTests(TestCase):
     def setUp(self):
         self.admin = get_user_model().objects.create_user("boss", password="x")
@@ -120,9 +122,9 @@ class LampViewTests(TestCase):
         photo.refresh_from_db()
         self.assertTrue(photo.is_hidden)
         self.assertIsNone(st2.cover)
-        # Link ST2-60 to a stock item: the page shows the quantity in stock
-        cat = Category.objects.create(code="LED", name_fr="LED")
-        item = Item.objects.create(code="ST2-60", name_fr="Lampadaire ST2-60", category=cat)
+        # ST2-60 got its own stock item when the catalogue was loaded: the page shows the quantity in stock
+        item = Item.objects.get(code="ST2-60")
+        self.assertEqual(LampVariant.objects.get(model_code="ST2-60").item, item)
         post_in(item=item, location=Location.objects.create(code="MAG", name="Magasin"), quantity=7, unit_cost=100000,
                 kind=MovementKind.OPENING, user=self.admin)
         v = LampVariant.objects.get(model_code="ST2-60")
@@ -141,3 +143,62 @@ class LampViewTests(TestCase):
         self.assertEqual(v.item, item)
         self.assertEqual(st2.variants.count(), 6)  # the empty extra row did not create anything
         self.assertContains(self.client.get(reverse("lamp_detail", args=[st2.pk])), "7 pc")
+
+
+class LampItemTests(TestCase):
+    def test_every_lamp_configuration_becomes_a_sellable_item(self):
+        cat = Category.objects.create(code="X", name_fr="X")
+        existing = Item.objects.create(code="ST2-60", name_fr="Mon nom", category=cat)
+        services.load_catalogue()
+        self.assertFalse(LampVariant.objects.filter(item__isnull=True).exists())
+        v = LampVariant.objects.get(model_code="ST2-60")
+        self.assertEqual(v.item, existing)  # an existing item with the same code is linked, not changed
+        existing.refresh_from_db()
+        self.assertEqual(existing.name_fr, "Mon nom")
+        other = LampVariant.objects.get(model_code="ST2-100").item
+        self.assertEqual(other.category.code, services.LAMP_CATEGORY)
+        self.assertIn("RoadSmart ST2-100", other.name_fr)
+        self.assertEqual(services.ensure_lamp_items(), 0)  # nothing left to do
+
+
+class AutoPhotoDownloadTests(TestCase):
+    """Opening the catalogue downloads the real RoadSmart photos by itself (in the background)."""
+
+    def setUp(self):
+        cache.clear()
+        self.user = get_user_model().objects.create_user("op", password="x")
+        self.client.force_login(self.user)
+        services.load_catalogue()
+        self.calls = []
+
+        def fake_download(url):
+            self.calls.append(url)
+            return png_bytes((800, 600), "RGB")
+
+        patches = [mock.patch.object(services, "_download", fake_download),
+                   mock.patch.object(services, "run_in_background", lambda fn: fn())]
+        for p in patches:
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_catalogue_fetches_every_series_photos_once(self):
+        expected = sum(len(s.get("photos", [])) for s in SERIES)
+        self.client.get(reverse("lamp_catalogue"))
+        self.assertEqual(LampPhoto.objects.count(), expected)
+        self.assertEqual(services.series_missing_photos().count(), 0)
+        self.calls.clear()
+        self.client.get(reverse("lamp_catalogue"))
+        self.assertEqual(self.calls, [])  # nothing missing: nothing downloaded again
+
+    def test_automatic_try_at_most_every_six_hours(self):
+        with mock.patch.object(services, "fetch_all_manufacturer_photos", return_value=(0, 3)) as f:
+            self.client.get(reverse("lamp_catalogue"))
+            self.client.get(reverse("lamp_catalogue"))
+        self.assertEqual(f.call_count, 1)
+
+    def test_admin_button_retries(self):
+        UserProfile.objects.filter(user=self.user).update(role=UserProfile.ADMIN)
+        cache.add(services.AUTO_FETCH_KEY, 1)  # automatic try already used
+        r = self.client.post(reverse("lamp_fetch_all_photos"))
+        self.assertRedirects(r, reverse("lamp_catalogue"), fetch_redirect_response=False)
+        self.assertTrue(LampPhoto.objects.exists())

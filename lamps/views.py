@@ -15,6 +15,7 @@ from .roadsmart import SERIES as ROADSMART
 
 
 def lamp_catalogue(request):
+    services.ensure_catalogue()
     kind = request.GET.get("type", "")
     show = request.GET.get("show", "sold")
     qs = LampSeries.objects.prefetch_related("variants", Prefetch(
@@ -30,9 +31,13 @@ def lamp_catalogue(request):
             groups.append({"value": value, "label": label, "help": LampSeries.ARCHITECTURE_HELP[value],
                            "series": items})
     missing = {s["code"] for s in ROADSMART} - set(LampSeries.objects.values_list("code", flat=True))
+    no_photos = services.series_missing_photos().count()
+    if no_photos:
+        # Fetch the manufacturer's real photos by itself the first time the catalogue is opened.
+        services.start_photo_download(auto=True)
     return render(request, "lamps/catalogue.html", {
         "groups": groups, "kind": kind, "show": show, "types": LampSeries.ARCHITECTURE_CHOICES,
-        "missing_count": len(missing),
+        "missing_count": len(missing), "no_photos": no_photos, "fetching": services.fetch_is_running(),
     })
 
 
@@ -117,6 +122,16 @@ def lamp_load_catalogue(request):
     n_series, n_variants = services.load_catalogue()
     messages.success(request, _("RoadSmart catalogue loaded: %(s)s new series, %(v)s new configurations.")
                      % {"s": n_series, "v": n_variants})
+    return redirect("lamp_catalogue")
+
+
+@admin_required
+@require_POST
+def lamp_fetch_all_photos(request):
+    if services.start_photo_download():
+        messages.info(request, _("Downloading the manufacturer's photos. Refresh the page in a minute or two."))
+    else:
+        messages.info(request, _("The photos are already being downloaded. Refresh the page in a minute."))
     return redirect("lamp_catalogue")
 
 

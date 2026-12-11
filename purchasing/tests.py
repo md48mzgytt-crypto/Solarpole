@@ -93,3 +93,19 @@ class NumberingTests(TestCase):
         b = DocumentSequence.next_number("BC")
         self.assertTrue(a.endswith("-0001"))
         self.assertTrue(b.endswith("-0002"))
+
+
+class ReceiptCancelTests(ReceiptTests):
+    def test_draft_receipt_is_cancelled_not_deleted(self):
+        r = create_receipt_from_order(self.po, self.user, self.loc)
+        self.client.force_login(self.user)
+        resp = self.client.post(f"/purchasing/receipts/{r.pk}/", {"cancel": "1"})
+        self.assertEqual(resp.status_code, 302)
+        r.refresh_from_db()  # still there
+        self.assertEqual(r.status, Receipt.CANCELLED)
+        self.assertEqual(qty_on_hand(self.panel), 0)
+        with self.assertRaises(StockError):
+            validate_receipt(r, self.user)
+        # The goods can still be received on a new receipt.
+        r2 = create_receipt_from_order(self.po, self.user, self.loc)
+        self.assertEqual(r2.lines.get(item=self.panel).quantity, 10)

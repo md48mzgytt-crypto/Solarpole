@@ -5,7 +5,7 @@
 {% block actions %}
 <a href="{% url 'sale_new' %}" class="btn btn-sm btn-outline-success"><i class="bi bi-bag-plus"></i> {% translate "Sales order" %}</a>
 {% if user_is_admin %}
-  <a href="{% url 'lamp_photos' series.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-images"></i> {% translate "Photos" %}</a>
+  <a href="{% url 'lamp_photos' series.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-camera"></i> {% translate "Add or manage photos" %}</a>
   <a href="{% url 'lamp_edit' series.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> {% translate "Edit" %}</a>
 {% endif %}
 {% endblock %}
@@ -23,6 +23,7 @@
     {% if photos|length > 1 %}<div class="sp-gallery-thumbs mt-2" role="list">
       {% for p in photos %}<button type="button" class="{% if forloop.first %}on{% endif %}" data-src="{% url 'lamp_photo' p.pk %}" aria-label="{{ p.caption|default:series.name }} {{ forloop.counter }}"><img src="{% url 'lamp_photo' p.pk %}" alt="" loading="lazy"></button>{% endfor %}
     </div>{% endif %}
+    {% if photos and user_is_admin %}<div class="mt-2 small"><a href="{% url 'lamp_photos' series.pk %}"><i class="bi bi-camera"></i> {% translate "Add your own photos, for example a lamp you installed, photographed at night" %}</a></div>{% endif %}
   </div>
   <div class="col-lg-6">
     <h2 class="sp-lamp-title">{{ series.name }}</h2>
