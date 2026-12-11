@@ -94,10 +94,13 @@ def sale_edit(request, pk=None):
             formset.instance = order
             formset.save()
         messages.success(request, _("Sales order %(n)s saved.") % {"n": order.number})
+        if getattr(form, "customer_created", False):
+            messages.success(request, _("New customer %(name)s added to your customer list.")
+                             % {"name": order.customer.name})
         return redirect("sale_detail", pk=order.pk)
     return render(request, "sales/sale_form.html", {
         "form": form, "formset": formset, "order": order,
-        "no_customers": not Customer.objects.filter(is_active=True).exists(),
+        "customers": Customer.objects.filter(is_active=True).only("name", "address", "phone"),
         "no_pole_models": not PoleModel.objects.filter(is_active=True).exists(),
         "no_items": not Item.objects.filter(is_active=True).exists(),
     })

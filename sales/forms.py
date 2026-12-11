@@ -16,13 +16,72 @@ class CustomerForm(forms.ModelForm):
 
 
 class SalesOrderForm(forms.ModelForm):
-    customer = forms.ModelChoiceField(label=_("Customer"), queryset=Customer.objects.filter(is_active=True))
+    """The customer is typed by name: an existing customer is picked if the name matches, otherwise a new
+    customer is created when the order is saved."""
+
+    customer_name = forms.CharField(
+        label=_("Customer name"), max_length=200,
+        help_text=_("Start typing: existing customers are suggested. A new name creates a new customer."),
+        widget=forms.TextInput(attrs={"list": "customer-list", "autocomplete": "off", "autocapitalize": "words"}),
+    )
+    customer_phone = forms.CharField(label=_("Customer phone"), max_length=50, required=False)
 
     class Meta:
         model = SalesOrder
-        fields = ["customer", "date", "expected_date", "customer_ref", "delivery_address", "notes"]
+        fields = ["date", "expected_date", "customer_ref", "delivery_address", "notes"]
         widgets = {"date": DateInput(), "expected_date": DateInput(),
                    "delivery_address": forms.Textarea(attrs={"rows": 2}), "notes": forms.Textarea(attrs={"rows": 2})}
+
+    field_order = ["customer_name", "customer_phone", "date", "expected_date", "customer_ref",
+                   "delivery_address", "notes"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        customer = self.instance.customer if self.instance.customer_id else self.initial.get("customer")
+        if customer:
+            self.fields["customer_name"].initial = customer.name
+            self.fields["customer_phone"].initial = customer.phone
+            if not self.instance.pk and not self.initial.get("delivery_address"):
+                self.fields["delivery_address"].initial = customer.address
+
+    def clean_customer_name(self):
+        name = " ".join(self.cleaned_data["customer_name"].split())
+        if not name:
+            raise forms.ValidationError(_("Enter the customer's name."))
+        return name
+
+    @staticmethod
+    def find_customer(name):
+        return Customer.objects.filter(name__iexact=name).first()
+
+    def save(self, commit=True):
+        order = super().save(commit=False)
+        name = self.cleaned_data["customer_name"]
+        phone = self.cleaned_data.get("customer_phone", "").strip()
+        address = self.cleaned_data.get("delivery_address", "").strip()
+        customer = self.find_customer(name)
+        if customer is None:
+            customer = Customer.objects.create(name=name, phone=phone, address=address)
+            self.customer_created = True
+        else:
+            # Fill in details the customer record does not have yet; never overwrite what is there.
+            changed = []
+            if phone and not customer.phone:
+                customer.phone = phone
+                changed.append("phone")
+            if address and not customer.address:
+                customer.address = address
+                changed.append("address")
+            if not customer.is_active:
+                customer.is_active = True
+                changed.append("is_active")
+            if changed:
+                customer.save(update_fields=changed)
+            self.customer_created = False
+        order.customer = customer
+        if commit:
+            order.save()
+        return order
 
 
 class SalesOrderLineForm(forms.ModelForm):

@@ -181,7 +181,7 @@ class SalesViewTests(SalesTestBase):
 
     def test_create_order_and_deliver_through_screens(self):
         r = self.client.post(reverse("sale_new"), {
-            "customer": self.customer.pk, "date": "2026-12-09",
+            "customer_name": self.customer.name, "date": "2026-12-09",
             "lines-TOTAL_FORMS": "2", "lines-INITIAL_FORMS": "0", "lines-MIN_NUM_FORMS": "1", "lines-MAX_NUM_FORMS": "1000",
             "lines-0-pole_model": self.pm.pk, "lines-0-quantity": "1", "lines-0-unit_price": "450000",
             "lines-1-item": self.lamp.pk, "lines-1-quantity": "2", "lines-1-unit_price": "60000",
@@ -244,7 +244,7 @@ class SalesViewTests(SalesTestBase):
 
     def test_line_needs_exactly_one_product(self):
         r = self.client.post(reverse("sale_new"), {
-            "customer": self.customer.pk, "date": "2026-12-09",
+            "customer_name": self.customer.name, "date": "2026-12-09",
             "lines-TOTAL_FORMS": "1", "lines-INITIAL_FORMS": "0", "lines-MIN_NUM_FORMS": "1", "lines-MAX_NUM_FORMS": "1000",
             "lines-0-pole_model": self.pm.pk, "lines-0-item": self.lamp.pk, "lines-0-quantity": "1", "lines-0-unit_price": "1",
         })
@@ -261,15 +261,56 @@ class EmptyListsTests(TestCase):
 
     def test_hints_when_nothing_exists(self):
         r = self.client.get("/sales/new/")
-        self.assertTrue(r.context["no_customers"])
         self.assertTrue(r.context["no_pole_models"])
         self.assertTrue(r.context["no_items"])
-        self.assertContains(r, "/sales/customers/new/?for=sale")
+        self.assertContains(r, 'list="customer-list"')
 
-    def test_customer_created_from_order_comes_back_selected(self):
+    def test_customer_created_from_customer_page_comes_back_selected(self):
         r = self.client.post("/sales/customers/new/?for=sale", {"name": "Mairie de Douala", "is_active": "on"})
         c = Customer.objects.get(name="Mairie de Douala")
         self.assertRedirects(r, f"/sales/new/?customer={c.pk}", fetch_redirect_response=False)
         r = self.client.get(f"/sales/new/?customer={c.pk}")
-        self.assertFalse(r.context["no_customers"])
-        self.assertEqual(r.context["form"]["customer"].value(), c.pk)
+        self.assertEqual(r.context["form"]["customer_name"].value(), "Mairie de Douala")
+
+
+class TypedCustomerTests(SalesTestBase):
+    """The customer is typed by name on the order: existing ones are reused, new ones are created."""
+
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(self.user)
+
+    def post_order(self, **fields):
+        data = {"date": "2026-12-11", "lines-TOTAL_FORMS": "1", "lines-INITIAL_FORMS": "0",
+                "lines-MIN_NUM_FORMS": "1", "lines-MAX_NUM_FORMS": "1000",
+                "lines-0-item": self.lamp.pk, "lines-0-quantity": "1", "lines-0-unit_price": "60000"}
+        data.update(fields)
+        return self.client.post(reverse("sale_new"), data)
+
+    def test_new_name_creates_customer_with_address_and_phone(self):
+        self.post_order(customer_name="  Hôpital  Laquintinie ", customer_phone="699 00 00 00",
+                        delivery_address="Akwa, Douala")
+        c = Customer.objects.get(name="Hôpital Laquintinie")
+        self.assertEqual(c.address, "Akwa, Douala")
+        self.assertEqual(c.phone, "699 00 00 00")
+        self.assertEqual(SalesOrder.objects.get().customer, c)
+
+    def test_existing_name_any_case_reuses_customer(self):
+        self.customer.address = "Bonabéri"
+        self.customer.save()
+        self.post_order(customer_name=self.customer.name.upper(), delivery_address="Chantier Ndokoti")
+        self.assertEqual(Customer.objects.count(), 1)
+        self.customer.refresh_from_db()
+        self.assertEqual(self.customer.address, "Bonabéri")  # existing address never overwritten
+        so = SalesOrder.objects.get()
+        self.assertEqual(so.customer, self.customer)
+        self.assertEqual(so.delivery_address, "Chantier Ndokoti")
+
+    def test_name_required(self):
+        r = self.post_order(customer_name="   ")
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(SalesOrder.objects.exists())
+
+    def test_existing_customers_suggested(self):
+        r = self.client.get(reverse("sale_new"))
+        self.assertContains(r, f'<option value="{self.customer.name}"')
