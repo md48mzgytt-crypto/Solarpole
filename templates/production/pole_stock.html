@@ -6,22 +6,23 @@
 <div class="row g-3 mb-3">
 {% for s in summary %}<div class="col-sm-6 col-lg-3"><a class="card h-100" href="?model={{ s.pole_model_id }}"><div class="card-body">
   <div class="d-flex align-items-center gap-2 mb-2"><span class="ico ico-amber"><i class="bi bi-lightbulb-fill"></i></span><div class="label kpi"><span class="label">{{ s.pole_model__code }}</span></div></div>
-  <div class="kpi"><div class="value">{{ s.n }}</div></div><div class="small text-muted">{% translate "in stock" %} · {{ s.value|fcfa }} {{ currency }}</div>
+  <div class="kpi"><div class="value">{{ s.n }}</div></div><div class="small text-muted">{% translate "ready to sell" %}{% if show_costs %} · {{ s.value|default:0|fcfa }} {{ currency }}{% endif %}</div>
+  {% if s.failed %}<div class="small" style="color:var(--ios-red)"><i class="bi bi-x-circle-fill"></i> {% blocktranslate count n=s.failed %}{{ n }} failed the quality check (not for sale){% plural %}{{ n }} failed the quality check (not for sale){% endblocktranslate %}</div>{% endif %}
 </div></a></div>
 {% empty %}<div class="col-12"><div class="card card-body text-muted">{% translate "No finished poles in stock yet." %}</div></div>{% endfor %}
 </div>
-{% if summary %}<p class="small text-muted">{% translate "Total value of finished poles in stock" %}: <strong>{{ total|fcfa }} {{ currency }}</strong></p>{% endif %}
+{% if summary and show_costs %}<p class="small text-muted">{% translate "Total value of finished poles ready to sell" %}: <strong>{{ total|fcfa }} {{ currency }}</strong></p>{% endif %}
 <form class="row g-2 mb-3 no-print">
   <div class="col-md-4"><input name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="{% translate 'Serial number or order' %}"></div>
   <div class="col-md-3"><select name="model" class="form-select form-select-sm"><option value="">{% translate "All models" %}</option>{% for m in models %}<option value="{{ m.pk }}" {% if model == m.pk|stringformat:"s" %}selected{% endif %}>{{ m.code }}</option>{% endfor %}</select></div>
   <div class="col-md-3"><select name="status" class="form-select form-select-sm"><option value="">{% translate "All statuses" %}</option>{% for v, l in statuses %}<option value="{{ v }}" {% if status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
   <div class="col-md-2"><button class="btn btn-sm btn-outline-secondary w-100">{% translate "Filter" %}</button></div>
 </form>
-<div class="card"><table class="table table-sm table-hover mb-0"><thead><tr><th>{% translate "Serial number" %}</th><th>{% translate "Model" %}</th><th>{% translate "Produced on" %}</th><th>{% translate "Order" %}</th><th>{% translate "Location" %}</th><th class="num">{% translate "Cost" %}</th><th>{% translate "Paint used" %}</th><th>{% translate "Quality" %}</th></tr></thead><tbody>
-{% for p in page %}<tr><td><a href="{% url 'pole_detail' p.pk %}">{{ p.serial_no }}</a></td><td>{{ p.pole_model.code }}</td><td>{{ p.produced_on|date:"d/m/Y" }}</td><td><a href="{% url 'production_detail' p.order_id %}">{{ p.order.number }}</a></td><td>{{ p.location.code }}</td><td class="num">{{ p.unit_cost|fcfa }}</td>
+<div class="card"><table class="table table-sm table-hover mb-0"><thead><tr><th>{% translate "Serial number" %}</th><th>{% translate "Model" %}</th><th>{% translate "Produced on" %}</th><th>{% translate "Order" %}</th><th>{% translate "Location" %}</th>{% if show_costs %}<th class="num">{% translate "Cost" %}</th>{% endif %}<th>{% translate "Paint used" %}</th><th>{% translate "Quality" %}</th></tr></thead><tbody>
+{% for p in page %}<tr><td><a href="{% url 'pole_detail' p.pk %}">{{ p.serial_no }}</a></td><td>{{ p.pole_model.code }}</td><td>{{ p.produced_on|date:"d/m/Y" }}</td><td><a href="{% url 'production_detail' p.order_id %}">{{ p.order.number }}</a></td><td>{{ p.location.code }}</td>{% if show_costs %}<td class="num">{{ p.unit_cost|fcfa }}</td>{% endif %}
 <td>{% for u in p.paint_usage.all %}<span class="me-2 text-nowrap"><span class="swatch" style="background:{{ u.color_hex }}"></span> {{ u.litres|qty }} L</span>{% empty %}<span class="text-muted">{% translate "galvanised" %}</span>{% endfor %}</td>
 <td>{% if p.qc_passed %}<i class="bi bi-check-circle-fill" style="color:var(--ios-green)"></i>{% else %}<i class="bi bi-x-circle-fill" style="color:var(--ios-red)"></i>{% endif %}</td></tr>
-{% empty %}<tr><td colspan="8" class="text-muted p-3">{% translate "No poles found." %}</td></tr>{% endfor %}
+{% empty %}<tr><td colspan="{% if show_costs %}8{% else %}7{% endif %}" class="text-muted p-3">{% translate "No poles found." %}</td></tr>{% endfor %}
 </tbody></table></div>
 {% include "partials/pagination.html" %}
 {% endblock %}

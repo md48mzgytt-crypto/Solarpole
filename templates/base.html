@@ -46,7 +46,7 @@
   <div class="section">{% translate "Purchasing" %}</div>
   <a href="{% url 'order_list' %}" class="{% if 'order' in url %}active{% endif %}"><span class="ico ico-blue"><i class="bi bi-cart-fill"></i></span>{% translate "Purchase orders" %}</a>
   <a href="{% url 'receipt_list' %}" class="{% if 'receipt' in url %}active{% endif %}"><span class="ico ico-green"><i class="bi bi-truck"></i></span>{% translate "Receipts" %}</a>
-  <a href="{% url 'invoice_list' %}" class="{% if 'invoice' in url %}active{% endif %}"><span class="ico ico-orange"><i class="bi bi-receipt"></i></span>{% translate "Supplier invoices" %}</a>
+  {% if show_costs %}<a href="{% url 'invoice_list' %}" class="{% if 'invoice' in url %}active{% endif %}"><span class="ico ico-orange"><i class="bi bi-receipt"></i></span>{% translate "Supplier invoices" %}</a>{% endif %}
   <a href="{% url 'supplier_list' %}" class="{% if 'supplier' in url %}active{% endif %}"><span class="ico ico-indigo"><i class="bi bi-building-fill"></i></span>{% translate "Suppliers" %}</a>
 
   <div class="section">{% translate "Production" %}</div>
@@ -60,8 +60,10 @@
   <a href="{% url 'customer_list' %}" class="{% if 'customer_' in url %}active{% endif %}"><span class="ico ico-pink"><i class="bi bi-person-badge-fill"></i></span>{% translate "Customers" %}</a>
 
 
+  {% if show_costs %}
   <div class="section">{% translate "Analytics" %}</div>
   <a href="{% url 'analytics' %}" class="{% if url == 'analytics' %}active{% endif %}"><span class="ico ico-purple"><i class="bi bi-bar-chart-line-fill"></i></span>{% translate "Analytics" %}</a>
+  {% endif %}
 
   {% if user_is_admin %}
   <div class="section">{% translate "Administration" %}</div>

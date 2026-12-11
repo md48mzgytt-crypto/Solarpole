@@ -7,11 +7,11 @@
   <a href="?" class="btn btn-sm {% if not status %}btn-dark{% else %}btn-outline-secondary{% endif %}">{% translate "All" %}</a>
   {% for v, l in statuses %}<a href="?status={{ v }}" class="btn btn-sm {% if status == v %}btn-dark{% else %}btn-outline-secondary{% endif %}">{{ l }}{% for k, n in counts.items %}{% if k == v %} <span class="opacity-50">{{ n }}</span>{% endif %}{% endfor %}</a>{% endfor %}
 </div>
-<div class="card"><table class="table table-sm table-hover mb-0"><thead><tr><th>{% translate "Number" %}</th><th>{% translate "Pole model" %}</th><th class="num">{% translate "Quantity" %}</th><th>{% translate "Planned start" %}</th><th>{% translate "Completed on" %}</th><th class="num">{% translate "Standard / pole" %}</th><th class="num">{% translate "Actual / pole" %}</th><th>{% translate "Status" %}</th></tr></thead><tbody>
+<div class="card"><table class="table table-sm table-hover mb-0"><thead><tr><th>{% translate "Number" %}</th><th>{% translate "Pole model" %}</th><th class="num">{% translate "Quantity" %}</th><th>{% translate "Planned start" %}</th><th>{% translate "Completed on" %}</th>{% if show_costs %}<th class="num">{% translate "Standard / pole" %}</th><th class="num">{% translate "Actual / pole" %}</th>{% endif %}<th>{% translate "Status" %}</th></tr></thead><tbody>
 {% for o in page %}<tr><td><a href="{% url 'production_detail' o.pk %}">{{ o.number }}</a></td><td>{{ o.pole_model.code }}</td><td class="num">{% if o.status == "completed" %}{{ o.qty_produced }} / {% endif %}{{ o.quantity }}</td>
-<td>{{ o.planned_start|date:"d/m/Y" }}</td><td>{{ o.completed_on|date:"d/m/Y"|default:"—" }}</td><td class="num">{% if o.std_unit_cost %}{{ o.std_unit_cost|fcfa }}{% else %}—{% endif %}</td>
-<td class="num">{% if o.unit_cost %}{{ o.unit_cost|fcfa }}{% else %}—{% endif %}</td><td>{% include "production/status.html" with status=o.status label=o.get_status_display %}</td></tr>
-{% empty %}<tr><td colspan="8" class="text-muted p-3">{% translate "No production orders yet." %}</td></tr>{% endfor %}
+<td>{{ o.planned_start|date:"d/m/Y" }}</td><td>{{ o.completed_on|date:"d/m/Y"|default:"—" }}</td>{% if show_costs %}<td class="num">{% if o.std_unit_cost %}{{ o.std_unit_cost|fcfa }}{% else %}—{% endif %}</td>
+<td class="num">{% if o.unit_cost %}{{ o.unit_cost|fcfa }}{% else %}—{% endif %}</td>{% endif %}<td>{% include "production/status.html" with status=o.status label=o.get_status_display %}</td></tr>
+{% empty %}<tr><td colspan="{% if show_costs %}8{% else %}6{% endif %}" class="text-muted p-3">{% translate "No production orders yet." %}</td></tr>{% endfor %}
 </tbody></table></div>
 {% include "partials/pagination.html" %}
 {% endblock %}

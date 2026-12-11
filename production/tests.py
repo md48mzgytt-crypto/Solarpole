@@ -113,3 +113,21 @@ class ProductionTests(TestCase):
         plan = {p["coat"]: p["litres"] for p in self.pm.paint_plan()}
         self.assertGreater(plan[1], 0)
         self.assertEqual(plan[2], 0)
+
+
+class FailedQualityStockTests(ProductionTests):
+    def test_failed_poles_not_counted_as_ready_to_sell(self):
+        o = self.order(4)
+        release(o)
+        start(o, self.user)
+        o.refresh_from_db()
+        complete(o, self.user, qty_produced=4, actual_hours={l.pk: l.planned_hours for l in o.labour.all()},
+                 paint_litres={p.pk: p.planned_litres for p in o.paints.all()}, failed_qc=1)
+        self.assertEqual(FinishedPole.objects.filter(qc_passed=False).count(), 1)
+        self.client.force_login(self.user)
+        r = self.client.get("/production/poles/")
+        row = r.context["summary"][0]
+        self.assertEqual(row["n"], 3)
+        self.assertEqual(row["failed"], 1)
+        # The red "failed the quality check" line (checked without depending on the language).
+        self.assertContains(r, '<i class="bi bi-x-circle-fill"></i> 1 ')

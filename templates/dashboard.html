@@ -8,22 +8,22 @@
 {% endblock %}
 {% block content %}
 <div class="row g-3 mb-3">
-  <div class="col-md-3"><div class="card kpi"><div class="card-body">
+  {% if show_costs %}<div class="col-md-3"><div class="card kpi"><div class="card-body">
     <div class="d-flex align-items-center gap-2 mb-2"><span class="ico ico-teal"><i class="bi bi-boxes"></i></span><div class="label">{% translate "Stock value" %}</div></div><div class="value">{{ stock_value|fcfa }} <small class="fs-6 text-muted">{{ currency }}</small></div>
     <div class="small text-muted">{% blocktranslate count n=item_count %}{{ n }} active item{% plural %}{{ n }} active items{% endblocktranslate %}</div>
-  </div></div></div>
-  <div class="col-md-3"><div class="card kpi"><div class="card-body">
+  </div></div></div>{% endif %}
+  <div class="col-md-{% if show_costs %}3{% else %}6{% endif %}"><div class="card kpi"><div class="card-body">
     <div class="d-flex align-items-center gap-2 mb-2"><span class="ico ico-red"><i class="bi bi-exclamation-triangle-fill"></i></span><div class="label">{% translate "Items under minimum" %}</div></div><div class="value {% if low_count %}text-danger{% endif %}">{{ low_count }}</div>
     <a href="{% url 'item_list' %}?show=low" class="small">{% translate "See list" %}</a>
   </div></div></div>
-  <div class="col-md-3"><div class="card kpi"><div class="card-body">
+  <div class="col-md-{% if show_costs %}3{% else %}6{% endif %}"><div class="card kpi"><div class="card-body">
     <div class="d-flex align-items-center gap-2 mb-2"><span class="ico ico-blue"><i class="bi bi-cart-fill"></i></span><div class="label">{% translate "Open purchase orders" %}</div></div><div class="value">{{ open_order_count }}</div>
-    <div class="small text-muted">{% translate "Purchases this month" %}: {{ month_purchases|fcfa }} {{ currency }}</div>
+    {% if show_costs %}<div class="small text-muted">{% translate "Purchases this month" %}: {{ month_purchases|fcfa }} {{ currency }}</div>{% endif %}
   </div></div></div>
-  <div class="col-md-3"><div class="card kpi"><div class="card-body">
+  {% if show_costs %}<div class="col-md-3"><div class="card kpi"><div class="card-body">
     <div class="d-flex align-items-center gap-2 mb-2"><span class="ico ico-orange"><i class="bi bi-wallet2"></i></span><div class="label">{% translate "Owed to suppliers" %}</div></div><div class="value">{{ payables|fcfa }} <small class="fs-6 text-muted">{{ currency }}</small></div>
     <a href="{% url 'invoice_list' %}?show=overdue" class="small {% if overdue %}text-danger{% endif %}">{% blocktranslate count n=overdue|length %}{{ n }} overdue invoice{% plural %}{{ n }} overdue invoices{% endblocktranslate %}</a>
-  </div></div></div>
+  </div></div></div>{% endif %}
 </div>
 
 <div class="row g-3 mb-3">
@@ -56,7 +56,7 @@
     {% for r in draft_receipts %}<tr class="table-warning"><td colspan="4"><a href="{% url 'receipt_detail' r.pk %}">{{ r.number }}</a> — {% translate "receipt not yet validated" %} ({{ r.order.supplier }})</td></tr>{% endfor %}
     </tbody></table></div>
   </div>
-  <div class="col-lg-5">
+  {% if show_costs %}<div class="col-lg-5">
     <div class="card h-100"><div class="card-header bg-white fw-semibold"><span class="ico ico-purple me-2" style="width:24px;height:24px;font-size:.8rem"><i class="bi bi-pie-chart-fill"></i></span> {% translate "Stock value by category" %}</div>
     <div class="card-body">
     {% for name, value in by_category %}
@@ -64,8 +64,8 @@
       <div class="progress mb-2" style="height:6px"><div class="progress-bar" style="background:var(--ios-orange);width:{% widthratio value stock_value 100 %}%"></div></div>
     {% empty %}<p class="text-muted mb-0">{% translate "No stock yet." %}</p>{% endfor %}
     </div></div>
-  </div>
-  <div class="col-lg-7">
+  </div>{% endif %}
+  <div class="col-lg-{% if show_costs %}7{% else %}12{% endif %}">
     <div class="card h-100"><div class="card-header bg-white fw-semibold"><span class="ico ico-gray me-2" style="width:24px;height:24px;font-size:.8rem"><i class="bi bi-clock-history"></i></span> {% translate "Latest movements" %}</div>
     <table class="table table-sm mb-0"><tbody>
     {% for m in recent %}<tr><td>{{ m.date|date:"d/m/Y" }}</td><td>{{ m.get_kind_display }}</td><td><a href="{% url 'item_detail' m.item_id %}">{{ m.item.code }}</a></td><td>{{ m.location.code }}</td><td class="num {% if m.quantity < 0 %}text-danger{% else %}text-success{% endif %}">{{ m.quantity|qty }}</td></tr>
