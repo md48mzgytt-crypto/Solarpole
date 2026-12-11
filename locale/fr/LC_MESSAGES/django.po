@@ -92,7 +92,7 @@ msgstr "Administration"
 msgid "Administrator"
 msgstr "Administrateur"
 
-#: templates/lamps/catalogue.html:12 templates/production/order_list.html:7
+#: templates/lamps/catalogue.html:19 templates/production/order_list.html:7
 #: templates/purchasing/invoice_list.html:9
 msgid "All"
 msgstr "Toutes"
@@ -1374,7 +1374,7 @@ msgstr "Transfert sortant"
 msgid "Transit / handling"
 msgstr "Transit / manutention"
 
-#: templates/catalogue/item_detail.html:32 templates/lamps/catalogue.html:11
+#: templates/catalogue/item_detail.html:32 templates/lamps/catalogue.html:18
 #: templates/stock/location_list.html:6 templates/stock/movement_list.html:12
 msgid "Type"
 msgstr "Type"
@@ -2707,7 +2707,7 @@ msgstr ""
 msgid "In progress"
 msgstr "En cours"
 
-#: production/models.py:178 templates/lamps/detail.html:39
+#: production/models.py:178 templates/lamps/detail.html:40
 msgid "In stock"
 msgstr "En stock"
 
@@ -2782,7 +2782,7 @@ msgid "Missing in stock"
 msgstr "Manquant en stock"
 
 #: analytics/views.py:257 templates/analytics/dashboard.html:29
-#: templates/lamps/detail.html:39 templates/lamps/form.html:18
+#: templates/lamps/detail.html:40 templates/lamps/form.html:18
 #: templates/production/pole_stock.html:21
 msgid "Model"
 msgstr "Modèle"
@@ -4070,25 +4070,25 @@ msgstr "Continuer le bon de livraison"
 msgid "Delivery note %(n)s is being prepared."
 msgstr "Le bon de livraison %(n)s est en préparation."
 
-#: templates/lamps/catalogue.html:30
+#: templates/lamps/catalogue.html:37
 #, python-format
 msgid "%(n)s configuration"
 msgid_plural "%(n)s configurations"
 msgstr[0] "%(n)s configuration"
 msgstr[1] "%(n)s configurations"
 
-#: lamps/views.py:92
+#: lamps/views.py:96
 #, python-format
 msgid "%(n)s file(s) could not be read as a picture (use JPEG, PNG or WebP)."
 msgstr ""
 "%(n)s fichier(s) illisible(s) comme image (utilisez JPEG, PNG ou WebP)."
 
-#: lamps/views.py:90
+#: lamps/views.py:94
 #, python-format
 msgid "%(n)s photo(s) added."
 msgstr "%(n)s photo(s) ajoutée(s)."
 
-#: lamps/views.py:131
+#: lamps/views.py:145
 #, python-format
 msgid ""
 "%(n)s photo(s) could not be downloaded. Check the internet connection or add"
@@ -4097,7 +4097,7 @@ msgstr ""
 "%(n)s photo(s) n'ont pas pu être téléchargée(s). Vérifiez la connexion "
 "internet ou ajoutez-les à la main."
 
-#: lamps/views.py:129
+#: lamps/views.py:143
 #, python-format
 msgid "%(n)s photo(s) downloaded from the manufacturer's website."
 msgstr "%(n)s photo(s) téléchargée(s) depuis le site du fabricant."
@@ -4121,15 +4121,15 @@ msgstr "Tout-en-un"
 msgid "All in two"
 msgstr "Tout-en-deux"
 
-#: lamps/views.py:134
+#: lamps/views.py:148
 msgid "All the manufacturer's photos are already here."
 msgstr "Toutes les photos du fabricant sont déjà là."
 
-#: templates/lamps/detail.html:39 templates/lamps/form.html:18
+#: templates/lamps/detail.html:40 templates/lamps/form.html:18
 msgid "Autonomy (rainy days)"
 msgstr "Autonomie (jours de pluie)"
 
-#: templates/lamps/detail.html:39
+#: templates/lamps/detail.html:40
 msgid "Battery"
 msgstr "Batterie"
 
@@ -4142,11 +4142,11 @@ msgstr "Batterie (Wh)"
 msgid "Caption"
 msgstr "Légende"
 
-#: lamps/views.py:95
+#: lamps/views.py:99
 msgid "Choose at least one photo."
 msgstr "Choisissez au moins une photo."
 
-#: templates/lamps/detail.html:37 templates/lamps/form.html:15
+#: templates/lamps/detail.html:38 templates/lamps/form.html:15
 msgid "Configurations"
 msgstr "Configurations"
 
@@ -4158,7 +4158,7 @@ msgstr "Récupérer les photos du fabricant"
 msgid "Hide"
 msgstr "Masquer"
 
-#: templates/lamps/detail.html:65
+#: templates/lamps/detail.html:66
 msgid "Internal notes"
 msgstr "Notes internes"
 
@@ -4167,7 +4167,7 @@ msgstr "Notes internes"
 msgid "Lamp catalogue"
 msgstr "Catalogue des lampadaires"
 
-#: templates/lamps/detail.html:39
+#: templates/lamps/detail.html:40
 msgid "Lamp power"
 msgstr "Puissance lampe"
 
@@ -4175,11 +4175,11 @@ msgstr "Puissance lampe"
 msgid "Lamp power (W)"
 msgstr "Puissance lampe (W)"
 
-#: lamps/views.py:69
+#: lamps/views.py:73
 msgid "Lamp saved."
 msgstr "Lampadaire enregistré."
 
-#: templates/lamps/detail.html:53
+#: templates/lamps/detail.html:54
 msgid ""
 "Link each configuration to its stock item (Edit) to see the quantity in "
 "stock here and sell it."
@@ -4187,11 +4187,11 @@ msgstr ""
 "Reliez chaque configuration à son article de stock (Modifier) pour voir ici "
 "la quantité en stock et la vendre."
 
-#: templates/lamps/catalogue.html:40
+#: templates/lamps/catalogue.html:47
 msgid "Load the RoadSmart catalogue"
 msgstr "Charger le catalogue RoadSmart"
 
-#: templates/lamps/detail.html:39
+#: templates/lamps/detail.html:40
 msgid "Luminous flux"
 msgstr "Flux lumineux"
 
@@ -4203,11 +4203,11 @@ msgstr "Flux lumineux (lm)"
 msgid "Main photo"
 msgstr "Photo principale"
 
-#: templates/lamps/detail.html:33
+#: templates/lamps/detail.html:34
 msgid "Manufacturer's page"
 msgstr "Page du fabricant"
 
-#: templates/lamps/detail.html:39 templates/lamps/form.html:18
+#: templates/lamps/detail.html:40 templates/lamps/form.html:18
 msgid "Mounting height"
 msgstr "Hauteur de pose"
 
@@ -4216,11 +4216,11 @@ msgstr "Hauteur de pose"
 msgid "New lamp"
 msgstr "Nouveau lampadaire"
 
-#: templates/lamps/detail.html:51
+#: templates/lamps/detail.html:52
 msgid "No configuration yet."
 msgstr "Aucune configuration pour l'instant."
 
-#: templates/lamps/catalogue.html:39
+#: templates/lamps/catalogue.html:46
 msgid "No lamps in the catalogue yet."
 msgstr "Aucun lampadaire dans le catalogue pour l'instant."
 
@@ -4228,11 +4228,11 @@ msgstr "Aucun lampadaire dans le catalogue pour l'instant."
 msgid "No photo yet."
 msgstr "Pas encore de photo."
 
-#: templates/lamps/detail.html:62
+#: templates/lamps/detail.html:63
 msgid "None chosen yet."
 msgstr "Aucun choisi pour l'instant."
 
-#: templates/lamps/catalogue.html:16
+#: templates/lamps/catalogue.html:23
 msgid "Only models we sell"
 msgstr "Seulement les modèles que nous vendons"
 
@@ -4247,8 +4247,7 @@ msgid ""
 msgstr ""
 "Panneau, batterie, contrôleur et LED dans un seul bloc en haut du poteau."
 
-#: templates/lamps/detail.html:8 templates/lamps/photos.html:2
-#: templates/lamps/photos.html:3
+#: templates/lamps/photos.html:2 templates/lamps/photos.html:3
 msgid "Photos"
 msgstr "Photos"
 
@@ -4265,7 +4264,7 @@ msgstr ""
 "dans la base de données. Utilisez les images officielles du fabricant ou vos"
 " propres photos."
 
-#: templates/lamps/detail.html:39
+#: templates/lamps/detail.html:40
 msgid "Pole top"
 msgstr "Sommet du poteau"
 
@@ -4273,11 +4272,11 @@ msgstr "Sommet du poteau"
 msgid "Pole top (mm)"
 msgstr "Sommet du poteau (mm)"
 
-#: lamps/forms.py:10 templates/lamps/detail.html:61
+#: lamps/forms.py:10 templates/lamps/detail.html:62
 msgid "Recommended pole models"
 msgstr "Modèles de poteaux conseillés"
 
-#: lamps/views.py:118
+#: lamps/views.py:122
 #, python-format
 msgid ""
 "RoadSmart catalogue loaded: %(s)s new series, %(v)s new configurations."
@@ -4289,11 +4288,11 @@ msgstr ""
 msgid "Show"
 msgstr "Afficher"
 
-#: templates/lamps/catalogue.html:16
+#: templates/lamps/catalogue.html:23
 msgid "Show models we don't sell"
 msgstr "Afficher les modèles que nous ne vendons pas"
 
-#: templates/lamps/detail.html:39 templates/lamps/form.html:18
+#: templates/lamps/detail.html:40 templates/lamps/form.html:18
 msgid "Solar panel"
 msgstr "Panneau solaire"
 
@@ -4309,7 +4308,7 @@ msgid "Solar street lights we sell, with photos and configurations"
 msgstr ""
 "Les lampadaires solaires que nous vendons, avec photos et configurations"
 
-#: templates/lamps/detail.html:57
+#: templates/lamps/detail.html:58
 msgid "Specifications for all configurations"
 msgstr "Caractéristiques communes à toutes les configurations"
 
@@ -4325,7 +4324,7 @@ msgstr "Article de stock"
 msgid "The item used in stock, purchases and sales for this lamp."
 msgstr "L'article utilisé en stock, achats et ventes pour ce lampadaire."
 
-#: templates/lamps/detail.html:59
+#: templates/lamps/detail.html:60
 msgid "Where to use it"
 msgstr "Où l'utiliser"
 
@@ -4441,7 +4440,7 @@ msgstr "modèle"
 msgid "mounting height"
 msgstr "hauteur de pose"
 
-#: templates/lamps/detail.html:50
+#: templates/lamps/detail.html:51
 msgid "not linked"
 msgstr "non relié"
 
@@ -4604,6 +4603,58 @@ msgid ""
 msgstr ""
 "Commencez à taper : les clients existants sont proposés. Un nouveau nom crée"
 " un nouveau client."
+
+#: templates/lamps/catalogue.html:13
+#, python-format
+msgid "%(n)s lamp has no photo yet."
+msgid_plural "%(n)s lamps have no photo yet."
+msgstr[0] "%(n)s lampadaire n'a pas encore de photo."
+msgstr[1] "%(n)s lampadaires n'ont pas encore de photo."
+
+#: templates/lamps/detail.html:8
+msgid "Add or manage photos"
+msgstr "Ajouter ou gérer les photos"
+
+#: templates/lamps/detail.html:26
+msgid ""
+"Add your own photos, for example a lamp you installed, photographed at night"
+msgstr ""
+"Ajoutez vos propres photos, par exemple un lampadaire que vous avez "
+"installé, photographié de nuit"
+
+#: templates/lamps/catalogue.html:11
+msgid ""
+"Downloading the real photos from the RoadSmart website. Refresh the page in "
+"a minute or two to see them."
+msgstr ""
+"Téléchargement des vraies photos depuis le site RoadSmart. Actualisez la "
+"page dans une ou deux minutes pour les voir."
+
+#: templates/lamps/catalogue.html:15
+msgid "Get the RoadSmart photos"
+msgstr "Récupérer les photos RoadSmart"
+
+#: templates/lamps/catalogue.html:14
+msgid ""
+"The app downloads the manufacturer's photos by itself; if it could not reach"
+" the RoadSmart website, try again or add your own photos on the lamp's page."
+msgstr ""
+"L'application télécharge elle-même les photos du fabricant ; si elle n'a pas"
+" pu joindre le site RoadSmart, réessayez ou ajoutez vos propres photos sur "
+"la page du lampadaire."
+
+#: lamps/views.py:133
+msgid "The photos are already being downloaded. Refresh the page in a minute."
+msgstr ""
+"Les photos sont déjà en cours de téléchargement. Actualisez la page dans une"
+" minute."
+
+#: lamps/views.py:131
+msgid ""
+"Downloading the manufacturer's photos. Refresh the page in a minute or two."
+msgstr ""
+"Téléchargement des photos du fabricant. Actualisez la page dans une ou deux "
+"minutes."
 
 #~ msgid "Create a customer"
 #~ msgstr "Créer un client"
