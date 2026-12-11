@@ -9,6 +9,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from core.models import DocumentSequence, is_admin
+from core.permissions import costs_required
 from core.views import search_q
 from stock.services import StockError
 
@@ -148,9 +149,11 @@ def receipt_detail(request, pk):
     formset = ReceiptLineFormSet(request.POST or None, instance=receipt,
                                  queryset=receipt.lines.select_related("item", "po_line"))
     if request.method == "POST" and editable:
-        if "delete" in request.POST:
-            receipt.delete()
-            messages.success(request, _("Draft receipt deleted."))
+        if "cancel" in request.POST:
+            # Never delete: the draft is kept, marked cancelled, and moves no stock.
+            receipt.status = Receipt.CANCELLED
+            receipt.save(update_fields=["status"])
+            messages.success(request, _("Draft receipt cancelled. It is kept for the record and moves no stock."))
             return redirect("order_detail", pk=receipt.order_id)
         if form.is_valid() and formset.is_valid():
             form.save()
@@ -181,6 +184,7 @@ def receipt_detail(request, pk):
 
 # --- Supplier invoices & payments -----------------------------------------
 
+@costs_required
 def invoice_list(request):
     qs = SupplierInvoice.objects.select_related("supplier", "order").prefetch_related("payments")
     show = request.GET.get("show", "open")
@@ -193,6 +197,7 @@ def invoice_list(request):
     return render(request, "purchasing/invoice_list.html", {"invoices": invoices, "show": show, "total": total})
 
 
+@costs_required
 def invoice_edit(request, pk=None):
     obj = get_object_or_404(SupplierInvoice, pk=pk) if pk else None
     initial = {"date": timezone.localdate()}
@@ -217,6 +222,7 @@ def invoice_edit(request, pk=None):
     })
 
 
+@costs_required
 def invoice_detail(request, pk):
     inv = get_object_or_404(SupplierInvoice.objects.select_related("supplier", "order"), pk=pk)
     form = SupplierPaymentForm(request.POST or None,

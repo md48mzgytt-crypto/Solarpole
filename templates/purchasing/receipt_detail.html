@@ -42,7 +42,7 @@
 {% if editable %}<div class="mt-3">
   <button class="btn btn-outline-primary" name="save" value="1">{% translate "Save and calculate costs" %}</button>
   <button class="btn btn-success" name="validate" value="1" data-confirm="{% translate "Validate this receipt? Stock will be updated and the receipt locked." %}" onclick="return confirm(this.dataset.confirm)"><i class="bi bi-check2-circle"></i> {% translate "Validate receipt" %}</button>
-  <button class="btn btn-link text-danger" name="delete" value="1" data-confirm="{% translate "Delete this draft receipt?" %}" onclick="return confirm(this.dataset.confirm)">{% translate "Delete draft" %}</button>
+  <button class="btn btn-link text-danger" name="cancel" value="1" data-confirm="{% translate "Cancel this draft receipt? It will be kept for the record but will not move any stock." %}" onclick="return confirm(this.dataset.confirm)">{% translate "Cancel draft" %}</button>
 </div>{% endif %}
 </form>
 {% endblock %}

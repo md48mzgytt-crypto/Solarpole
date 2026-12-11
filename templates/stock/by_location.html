@@ -8,9 +8,9 @@
 </ul>
 <div class="card rounded-top-0">
 {% if location %}<div class="card-body pb-0"><h2 class="h6">{{ location }} · {{ location.get_kind_display }}</h2></div>{% endif %}
-<table class="table table-sm mb-0"><thead><tr><th>{% translate "Code" %}</th><th>{% translate "Item" %}</th><th>{% translate "Category" %}</th><th class="num">{% translate "Quantity" %}</th><th>{% translate "Unit" %}</th><th class="num">{% translate "CMUP" %}</th><th class="num">{% translate "Value" %}</th></tr></thead><tbody>
-{% for item, q, value in rows %}<tr><td><a href="{% url 'item_detail' item.pk %}?location={{ location.pk }}">{{ item.code }}</a></td><td>{{ item.name }}</td><td>{{ item.category.name }}</td><td class="num">{{ q|qty }}</td><td>{{ item.unit }}</td><td class="num">{{ item.avg_cost|fcfa }}</td><td class="num">{{ value|fcfa }}</td></tr>
-{% empty %}<tr><td colspan="7" class="text-muted p-3">{% translate "No stock in this location." %}</td></tr>{% endfor %}
-{% if rows %}<tr class="table-light fw-semibold"><td colspan="6">{% translate "Total value" %}</td><td class="num">{{ total|fcfa }} {{ currency }}</td></tr>{% endif %}
+<table class="table table-sm mb-0"><thead><tr><th>{% translate "Code" %}</th><th>{% translate "Item" %}</th><th>{% translate "Category" %}</th><th class="num">{% translate "Quantity" %}</th><th>{% translate "Unit" %}</th>{% if show_costs %}<th class="num">{% translate "CMUP" %}</th><th class="num">{% translate "Value" %}</th>{% endif %}</tr></thead><tbody>
+{% for item, q, value in rows %}<tr><td><a href="{% url 'item_detail' item.pk %}?location={{ location.pk }}">{{ item.code }}</a></td><td>{{ item.name }}</td><td>{{ item.category.name }}</td><td class="num">{{ q|qty }}</td><td>{{ item.unit }}</td>{% if show_costs %}<td class="num">{{ item.avg_cost|fcfa }}</td><td class="num">{{ value|fcfa }}</td>{% endif %}</tr>
+{% empty %}<tr><td colspan="{% if show_costs %}7{% else %}5{% endif %}" class="text-muted p-3">{% translate "No stock in this location." %}</td></tr>{% endfor %}
+{% if rows and show_costs %}<tr class="table-light fw-semibold"><td colspan="6">{% translate "Total value" %}</td><td class="num">{{ total|fcfa }} {{ currency }}</td></tr>{% endif %}
 </tbody></table></div>
 {% endblock %}

@@ -41,6 +41,10 @@ class CompanySettings(models.Model):
         _("allow negative stock"), default=False,
         help_text=_("Leave off: an issue larger than the stock available is refused."),
     )
+    operators_see_costs = models.BooleanField(
+        _("operators can see costs and amounts"), default=False,
+        help_text=_("Leave off: only administrators see costs, stock values, margins, supplier invoices and analytics."),
+    )
 
     class Meta:
         verbose_name = _("company settings")
@@ -103,3 +107,12 @@ class DocumentSequence(models.Model):
             seq.last_number += 1
             seq.save(update_fields=["last_number"])
         return f"{prefix}-{year}-{seq.last_number:04d}"
+
+
+def can_see_costs(user):
+    """Administrators always see costs; operators only when the company settings allow it."""
+    if is_admin(user):
+        return True
+    if not getattr(user, "is_authenticated", False):
+        return False
+    return CompanySettings.get().operators_see_costs

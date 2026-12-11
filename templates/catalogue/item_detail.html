@@ -10,8 +10,8 @@
 {% block content %}
 <div class="row g-3 mb-3">
   <div class="col-md-3"><div class="card kpi"><div class="card-body"><div class="label">{% translate "Total stock" %}</div><div class="value {% if item.below_min %}text-danger{% endif %}">{{ total_qty|qty }}</div><div class="small text-muted">{% translate "Minimum" %}: {{ item.min_stock|qty }}</div></div></div></div>
-  <div class="col-md-3"><div class="card kpi"><div class="card-body"><div class="label">{% translate "CMUP" %}</div><div class="value">{{ item.avg_cost|fcfa }}</div><div class="small text-muted">{{ currency }} / {{ item.unit }}</div></div></div></div>
-  <div class="col-md-3"><div class="card kpi"><div class="card-body"><div class="label">{% translate "Stock value" %}</div><div class="value">{{ item.stock_value|fcfa }}</div><div class="small text-muted">{{ currency }}</div></div></div></div>
+  {% if show_costs %}<div class="col-md-3"><div class="card kpi"><div class="card-body"><div class="label">{% translate "CMUP" %}</div><div class="value">{{ item.avg_cost|fcfa }}</div><div class="small text-muted">{{ currency }} / {{ item.unit }}</div></div></div></div>
+  <div class="col-md-3"><div class="card kpi"><div class="card-body"><div class="label">{% translate "Stock value" %}</div><div class="value">{{ item.stock_value|fcfa }}</div><div class="small text-muted">{{ currency }}</div></div></div></div>{% endif %}
   <div class="col-md-3"><div class="card"><div class="card-body small">
     <div class="fw-semibold mb-1">{% translate "By location" %}</div>
     {% for loc, q in by_location %}<div class="d-flex justify-content-between"><span>{{ loc.code }}</span><span>{{ q|qty }}</span></div>{% empty %}<span class="text-muted">—</span>{% endfor %}
@@ -29,14 +29,14 @@
       <button class="btn btn-sm btn-outline-secondary">{% translate "Filter" %}</button>
     </form>
   </div></div>
-<table class="table table-sm mb-0"><thead><tr><th>{% translate "Date" %}</th><th>{% translate "Type" %}</th><th>{% translate "Reference" %}</th><th>{% translate "Location" %}</th><th class="num">{% translate "In" %}</th><th class="num">{% translate "Out" %}</th><th class="num">{% translate "Balance" %}</th><th class="num">{% translate "Unit cost" %}</th><th class="num">{% translate "CMUP after" %}</th><th>{% translate "Lot / note" %}</th><th>{% translate "User" %}</th></tr></thead><tbody>
+<table class="table table-sm mb-0"><thead><tr><th>{% translate "Date" %}</th><th>{% translate "Type" %}</th><th>{% translate "Reference" %}</th><th>{% translate "Location" %}</th><th class="num">{% translate "In" %}</th><th class="num">{% translate "Out" %}</th><th class="num">{% translate "Balance" %}</th>{% if show_costs %}<th class="num">{% translate "Unit cost" %}</th><th class="num">{% translate "CMUP after" %}</th>{% endif %}<th>{% translate "Lot / note" %}</th><th>{% translate "User" %}</th></tr></thead><tbody>
 {% for m, bal in rows %}
 <tr><td>{{ m.date|date:"d/m/Y" }}</td><td>{{ m.get_kind_display }}</td><td>{{ m.reference }}</td><td>{{ m.location.code }}</td>
 <td class="num text-success">{% if m.quantity > 0 %}{{ m.quantity|qty }}{% endif %}</td>
 <td class="num text-danger">{% if m.quantity < 0 %}{{ m.quantity|qty|cut:"-" }}{% endif %}</td>
-<td class="num fw-semibold">{{ bal|qty }}</td><td class="num">{{ m.unit_cost|fcfa }}</td><td class="num">{{ m.avg_cost_after|fcfa }}</td>
+<td class="num fw-semibold">{{ bal|qty }}</td>{% if show_costs %}<td class="num">{{ m.unit_cost|fcfa }}</td><td class="num">{{ m.avg_cost_after|fcfa }}</td>{% endif %}
 <td class="small">{{ m.lot }}{% if m.lot and m.note %} · {% endif %}{{ m.note }}</td><td class="small">{{ m.user }}</td></tr>
-{% empty %}<tr><td colspan="11" class="text-muted p-3">{% translate "No movements for this item yet." %}</td></tr>{% endfor %}
-{% if rows %}<tr class="table-light"><td colspan="6">{% translate "Opening balance" %}</td><td class="num">{{ opening|qty }}</td><td colspan="4"></td></tr>{% endif %}
+{% empty %}<tr><td colspan="{% if show_costs %}11{% else %}9{% endif %}" class="text-muted p-3">{% translate "No movements for this item yet." %}</td></tr>{% endfor %}
+{% if rows %}<tr class="table-light"><td colspan="6">{% translate "Opening balance" %}</td><td class="num">{{ opening|qty }}</td><td colspan="{% if show_costs %}4{% else %}2{% endif %}"></td></tr>{% endif %}
 </tbody></table></div>
 {% endblock %}

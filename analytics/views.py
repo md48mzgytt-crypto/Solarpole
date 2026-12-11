@@ -14,6 +14,7 @@ from django.utils import dateformat, timezone
 from django.utils.translation import gettext as _, gettext_lazy as _l
 
 from catalogue.models import Item
+from core.permissions import costs_required
 from production.models import FinishedPole, PolePaintUsage, ProductionOrder
 from purchasing.models import ReceiptLine, SupplierPayment
 from stock.models import MovementKind, StockMovement
@@ -176,6 +177,7 @@ def _period(request):
     return n if n in dict(PERIODS) else 12
 
 
+@costs_required
 def dashboard(request):
     n = _period(request)
     data = compute(n)
@@ -207,6 +209,7 @@ def dashboard(request):
     return render(request, "analytics/dashboard.html", {"d": data, "chart": chart, "n": n, "periods": PERIODS})
 
 
+@costs_required
 def export_xlsx(request):
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill

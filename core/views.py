@@ -8,6 +8,7 @@ from django.shortcuts import redirect, render
 from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
+from django.utils.http import url_has_allowed_host_and_scheme
 
 from catalogue.models import Item
 from purchasing.models import PurchaseOrder, Receipt, SupplierInvoice, SupplierPayment
@@ -80,7 +81,11 @@ def set_language(request):
         request.user.profile.language = lang
         request.user.profile.save(update_fields=["language"])
     translation.activate(lang)
-    response = redirect(request.POST.get("next") or "dashboard")
+    target = request.POST.get("next") or ""
+    if not url_has_allowed_host_and_scheme(target, allowed_hosts={request.get_host()},
+                                           require_https=request.is_secure()):
+        target = "dashboard"
+    response = redirect(target)
     response.set_cookie("django_language", lang, max_age=365 * 24 * 3600)
     return response
 
