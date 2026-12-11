@@ -27,8 +27,58 @@ class PhotoError(Exception):
     pass
 
 
-@transaction.atomic
+LAMP_CATEGORY = "LAMP"
+ARCH_FR = {"all_in_one": "tout-en-un", "all_in_two": "tout-en-deux", "split": "séparé"}
+ARCH_EN = {"all_in_one": "all-in-one", "all_in_two": "all-in-two", "split": "split"}
+
+
+def ensure_catalogue():
+    """The RoadSmart catalogue is always there: loaded the first time it is needed, then every lamp
+    configuration has a stock item so it can be sold."""
+    if not LampSeries.objects.exists():
+        load_catalogue()
+    else:
+        ensure_lamp_items()
+
+
+def ensure_lamp_items():
+    """Makes every lamp configuration of the catalogue sellable: each one gets a stock item (created if
+    needed, or an existing item with the same code is linked). Never changes existing items.
+    Returns the number of configurations linked."""
+    from catalogue.models import Category, Item
+
+    todo = list(LampVariant.objects.filter(item__isnull=True).select_related("series"))
+    if not todo:
+        return 0
+    cat, _ = Category.objects.get_or_create(
+        code=LAMP_CATEGORY, defaults={"name_fr": "Lampadaires solaires", "name_en": "Solar street lights"})
+    linked = 0
+    with transaction.atomic():
+        for v in todo:
+            code = v.model_code[:30]
+            power = f" {v.led_power_w} W" if v.led_power_w else ""
+            lumens = f" {v.lumens} lm" if v.lumens else ""
+            arch = v.series.architecture
+            item, _ = Item.objects.get_or_create(code=code, defaults={
+                "category": cat,
+                "name_fr": f"Lampadaire {v.series.brand} {v.model_code} {ARCH_FR.get(arch, '')}{power}{lumens}".strip(),
+                "name_en": f"{v.series.brand} {v.model_code} {ARCH_EN.get(arch, '')} solar street light"
+                           f"{power}{lumens}".strip(),
+            })
+            v.item = item
+            v.save(update_fields=["item"])
+            linked += 1
+    return linked
+
+
 def load_catalogue(data=SERIES):
+    result = _load_catalogue(data)
+    ensure_lamp_items()
+    return result
+
+
+@transaction.atomic
+def _load_catalogue(data=SERIES):
     """Creates the series and configurations that are missing. Never changes or removes what exists,
     so prices, links and edits made in the program are kept. Returns (series created, configurations created)."""
     n_series = n_variants = 0

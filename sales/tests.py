@@ -183,8 +183,8 @@ class SalesViewTests(SalesTestBase):
         r = self.client.post(reverse("sale_new"), {
             "customer_name": self.customer.name, "date": "2026-12-09",
             "lines-TOTAL_FORMS": "2", "lines-INITIAL_FORMS": "0", "lines-MIN_NUM_FORMS": "1", "lines-MAX_NUM_FORMS": "1000",
-            "lines-0-pole_model": self.pm.pk, "lines-0-quantity": "1", "lines-0-unit_price": "450000",
-            "lines-1-item": self.lamp.pk, "lines-1-quantity": "2", "lines-1-unit_price": "60000",
+            "lines-0-pole_model": f"{self.pm.code} — {self.pm.name}", "lines-0-quantity": "1", "lines-0-unit_price": "450000",
+            "lines-1-item": self.lamp.code, "lines-1-quantity": "2", "lines-1-unit_price": "60000",
         })
         so = SalesOrder.objects.get()
         self.assertRedirects(r, reverse("sale_detail", args=[so.pk]))
@@ -246,7 +246,7 @@ class SalesViewTests(SalesTestBase):
         r = self.client.post(reverse("sale_new"), {
             "customer_name": self.customer.name, "date": "2026-12-09",
             "lines-TOTAL_FORMS": "1", "lines-INITIAL_FORMS": "0", "lines-MIN_NUM_FORMS": "1", "lines-MAX_NUM_FORMS": "1000",
-            "lines-0-pole_model": self.pm.pk, "lines-0-item": self.lamp.pk, "lines-0-quantity": "1", "lines-0-unit_price": "1",
+            "lines-0-pole_model": self.pm.code, "lines-0-item": self.lamp.code, "lines-0-quantity": "1", "lines-0-unit_price": "1",
         })
         self.assertEqual(r.status_code, 200)
         self.assertFalse(SalesOrder.objects.exists())
@@ -261,9 +261,10 @@ class EmptyListsTests(TestCase):
 
     def test_hints_when_nothing_exists(self):
         r = self.client.get("/sales/new/")
-        self.assertTrue(r.context["no_pole_models"])
-        self.assertTrue(r.context["no_items"])
         self.assertContains(r, 'list="customer-list"')
+        # The RoadSmart lamps are loaded and offered as items even on a new install.
+        self.assertFalse(r.context["no_items"])
+        self.assertContains(r, '<option value="ST2-60 — ')
 
     def test_customer_created_from_customer_page_comes_back_selected(self):
         r = self.client.post("/sales/customers/new/?for=sale", {"name": "Mairie de Douala", "is_active": "on"})
@@ -283,7 +284,7 @@ class TypedCustomerTests(SalesTestBase):
     def post_order(self, **fields):
         data = {"date": "2026-12-11", "lines-TOTAL_FORMS": "1", "lines-INITIAL_FORMS": "0",
                 "lines-MIN_NUM_FORMS": "1", "lines-MAX_NUM_FORMS": "1000",
-                "lines-0-item": self.lamp.pk, "lines-0-quantity": "1", "lines-0-unit_price": "60000"}
+                "lines-0-item": self.lamp.code, "lines-0-quantity": "1", "lines-0-unit_price": "60000"}
         data.update(fields)
         return self.client.post(reverse("sale_new"), data)
 
@@ -314,3 +315,51 @@ class TypedCustomerTests(SalesTestBase):
     def test_existing_customers_suggested(self):
         r = self.client.get(reverse("sale_new"))
         self.assertContains(r, f'<option value="{self.customer.name}"')
+
+
+class TypedProductTests(SalesTestBase):
+    """Pole models and items are typed on each line, with suggestions."""
+
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(self.user)
+
+    def post(self, **line):
+        data = {"customer_name": "Client", "date": "2026-12-11", "lines-TOTAL_FORMS": "2", "lines-INITIAL_FORMS": "0",
+                "lines-MIN_NUM_FORMS": "1", "lines-MAX_NUM_FORMS": "1000"}
+        data.update(line)
+        return self.client.post(reverse("sale_new"), data)
+
+    def test_pole_found_by_code_or_name_any_case(self):
+        self.post(**{"lines-0-pole_model": self.pm.name_fr.upper(), "lines-0-quantity": "2",
+                     "lines-0-unit_price": "500000"})
+        self.assertEqual(SalesOrder.objects.get().lines.get().pole_model, self.pm)
+
+    def test_new_pole_model_created_once(self):
+        n = PoleModel.objects.count()
+        self.post(**{"lines-0-pole_model": "Poteau conique 10 m", "lines-0-quantity": "1", "lines-0-unit_price": "1",
+                     "lines-1-pole_model": "poteau conique 10 m", "lines-1-quantity": "1", "lines-1-unit_price": "1"})
+        self.assertEqual(PoleModel.objects.count(), n + 1)
+        pm = PoleModel.objects.get(name_fr="Poteau conique 10 m")
+        self.assertEqual(pm.code, "POTEAU-CONIQUE-10-M")
+        self.assertEqual(SalesOrder.objects.get().lines.filter(pole_model=pm).count(), 2)
+
+    def test_unknown_item_refused_and_nothing_created(self):
+        self.client.get(reverse("sale_new"))  # loads the lamp catalogue first
+        n = Item.objects.count()
+        r = self.post(**{"lines-0-item": "Lampe inconnue", "lines-0-quantity": "1", "lines-0-unit_price": "1"})
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(SalesOrder.objects.exists())
+        self.assertEqual(Item.objects.count(), n)
+
+    def test_roadsmart_lamp_can_be_sold(self):
+        self.client.get(reverse("sale_new"))  # loads the catalogue and its items
+        self.post(**{"lines-0-item": "ST2-120 — anything", "lines-0-quantity": "3", "lines-0-unit_price": "300000"})
+        line = SalesOrder.objects.get().lines.get()
+        self.assertEqual(line.item.code, "ST2-120")
+
+    def test_edit_shows_typed_values(self):
+        so = self.make_order(confirm=False)
+        r = self.client.get(reverse("sale_edit", args=[so.pk]))
+        self.assertContains(r, f'value="{self.pm.code} — ')
+        self.assertContains(r, f'value="{self.lamp.code} — ')

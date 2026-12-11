@@ -84,15 +84,68 @@ class SalesOrderForm(forms.ModelForm):
         return order
 
 
+def product_label(obj):
+    return f"{obj.code} — {obj.name}"
+
+
+def find_by_text(model, text):
+    """Finds a pole model or item from what was typed: 'CODE — name' (a suggestion), the code or the name."""
+    code = text.split(" — ", 1)[0].strip()
+    return (model.objects.filter(code__iexact=code).first()
+            or model.objects.filter(name_fr__iexact=text).first()
+            or model.objects.filter(name_en__iexact=text).first())
+
+
+def new_pole_code(name):
+    base = "-".join("".join(ch if ch.isalnum() else " " for ch in name.upper()).split())[:26] or "POTEAU"
+    code, n = base, 2
+    while PoleModel.objects.filter(code=code).exists():
+        code, n = f"{base}-{n}", n + 1
+    return code
+
+
 class SalesOrderLineForm(forms.ModelForm):
-    pole_model = forms.ModelChoiceField(label=_("Pole model"), required=False,
-                                        queryset=PoleModel.objects.filter(is_active=True))
-    item = forms.ModelChoiceField(label=_("Or item (lamp, panel, kit…)"), required=False,
-                                  queryset=Item.objects.filter(is_active=True))
+    """Pole model and item are typed: suggestions come from the lists; a new pole model name creates the model."""
+
+    pole_model = forms.CharField(
+        label=_("Pole model"), required=False, max_length=200,
+        widget=forms.TextInput(attrs={"list": "pole-list", "autocomplete": "off"}))
+    item = forms.CharField(
+        label=_("Or item (lamp, panel, kit…)"), required=False, max_length=200,
+        widget=forms.TextInput(attrs={"list": "item-list", "autocomplete": "off"}))
 
     class Meta:
         model = SalesOrderLine
         fields = ["pole_model", "item", "quantity", "unit_price"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            if self.instance.pole_model_id:
+                self.initial["pole_model"] = product_label(self.instance.pole_model)
+            if self.instance.item_id:
+                self.initial["item"] = product_label(self.instance.item)
+
+    def clean_pole_model(self):
+        text = " ".join(self.cleaned_data.get("pole_model", "").split())
+        if not text:
+            return None
+        pole = find_by_text(PoleModel, text)
+        if pole is None:
+            # A new pole model, saved with the order; its drawing and costs can be completed later.
+            pole = PoleModel(name_fr=text, name_en=text)
+            self.new_pole = True
+        return pole
+
+    def clean_item(self):
+        text = " ".join(self.cleaned_data.get("item", "").split())
+        if not text:
+            return None
+        item = find_by_text(Item, text)
+        if item is None:
+            msg = _("No item called “%(t)s”. Choose one of the suggestions, or add the item to the catalogue first.")
+            raise forms.ValidationError(msg % {"t": text})
+        return item
 
     def clean(self):
         data = super().clean()
@@ -101,7 +154,7 @@ class SalesOrderLineForm(forms.ModelForm):
         pole, item = data.get("pole_model"), data.get("item")
         if pole and item:
             raise forms.ValidationError(_("Choose either a pole model or an item on each line, not both."))
-        if not pole and not item and (data.get("quantity") or data.get("unit_price")):
+        if not pole and not item and not self.errors.get("item") and (data.get("quantity") or data.get("unit_price")):
             raise forms.ValidationError(_("Choose a pole model or an item."))
         qty = data.get("quantity")
         if qty is not None and qty <= 0:
@@ -112,6 +165,19 @@ class SalesOrderLineForm(forms.ModelForm):
         if price is not None and price < 0:
             self.add_error("unit_price", _("The price cannot be negative."))
         return data
+
+    def save(self, commit=True):
+        pole = self.cleaned_data.get("pole_model")
+        if pole is not None and pole.pk is None:
+            # Two lines of the same order may type the same new name: create it only once.
+            same = PoleModel.objects.filter(name_fr__iexact=pole.name_fr).first()
+            if same:
+                pole = same
+            else:
+                pole.code = new_pole_code(pole.name_fr)
+                pole.save()
+            self.instance.pole_model = pole
+        return super().save(commit)
 
 
 SOLineFormSet = forms.inlineformset_factory(

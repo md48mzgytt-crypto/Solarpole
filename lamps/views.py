@@ -15,6 +15,7 @@ from .roadsmart import SERIES as ROADSMART
 
 
 def lamp_catalogue(request):
+    services.ensure_catalogue()
     kind = request.GET.get("type", "")
     show = request.GET.get("show", "sold")
     qs = LampSeries.objects.prefetch_related("variants", Prefetch(

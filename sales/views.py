@@ -82,6 +82,8 @@ def sale_edit(request, pk=None):
     customer = Customer.objects.filter(pk=request.GET.get("customer") or 0).first()
     if customer:
         initial["customer"] = customer
+    from lamps.services import ensure_catalogue
+    ensure_catalogue()  # every RoadSmart lamp of the catalogue can be chosen on a line
     form = SalesOrderForm(request.POST or None, instance=order, initial=initial)
     formset = SOLineFormSet(request.POST or None, instance=order or SalesOrder())
     if request.method == "POST" and form.is_valid() and formset.is_valid():
@@ -101,6 +103,8 @@ def sale_edit(request, pk=None):
     return render(request, "sales/sale_form.html", {
         "form": form, "formset": formset, "order": order,
         "customers": Customer.objects.filter(is_active=True).only("name", "address", "phone"),
+        "pole_models": PoleModel.objects.filter(is_active=True).order_by("code"),
+        "items": Item.objects.filter(is_active=True).select_related("category").order_by("category__sort_order", "code"),
         "no_pole_models": not PoleModel.objects.filter(is_active=True).exists(),
         "no_items": not Item.objects.filter(is_active=True).exists(),
     })
