@@ -36,6 +36,7 @@ urlpatterns = [
     path("lamps/", lmp.lamp_catalogue, name="lamp_catalogue"),
     path("lamps/new/", lmp.lamp_edit, name="lamp_new"),
     path("lamps/load-roadsmart/", lmp.lamp_load_catalogue, name="lamp_load_catalogue"),
+    path("lamps/fetch-photos/", lmp.lamp_fetch_all_photos, name="lamp_fetch_all_photos"),
     path("lamps/<int:pk>/", lmp.lamp_detail, name="lamp_detail"),
     path("lamps/<int:pk>/edit/", lmp.lamp_edit, name="lamp_edit"),
     path("lamps/<int:pk>/photos/", lmp.lamp_photos, name="lamp_photos"),
