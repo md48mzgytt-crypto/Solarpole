@@ -246,3 +246,21 @@ a.card:active { transform: scale(.98); }
 
 .sp-menu-btn { display: none !important; }
 @media (max-width: 1279.98px) { .sp-menu-btn { display: inline-flex !important; } }
+
+/* Lamp catalogue: product cards and product page */
+.sp-seg-lg button { padding: .5rem 1rem; font-size: .9rem; min-height: 40px; }
+.sp-lamp-thumb { aspect-ratio: 4 / 3; background: #f7f7f9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.sp-lamp-thumb img { width: 100%; height: 100%; object-fit: contain; padding: .5rem; }
+.sp-lamp-thumb .bi { font-size: 2.5rem; }
+.sp-gallery-main { background: #f7f7f9; border-radius: 16px; min-height: 260px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.sp-gallery-main img { width: 100%; max-height: 520px; object-fit: contain; }
+.sp-gallery-thumbs { display: flex; gap: .5rem; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: .25rem; }
+.sp-gallery-thumbs button { flex: 0 0 auto; width: 84px; height: 84px; border: 2px solid transparent; border-radius: 12px; background: #f7f7f9; padding: 2px; }
+.sp-gallery-thumbs button.on { border-color: var(--ios-blue); }
+.sp-gallery-thumbs img { width: 100%; height: 100%; object-fit: contain; }
+.sp-lamp-title { font-size: 2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.sp-checklist { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .5rem 1rem; }
+.sp-checklist-1 { grid-template-columns: 1fr; }
+.sp-checklist li { display: flex; gap: .5rem; align-items: flex-start; }
+.sp-checklist .bi { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 7px; background: rgba(0,122,255,.12); color: var(--ios-blue); display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; }
+.sp-pole-pick { min-height: 44px; }

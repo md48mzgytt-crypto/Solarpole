@@ -9,6 +9,7 @@
   <tr><td>{% translate "Production order" %}</td><td class="num"><a href="{% url 'production_detail' pole.order_id %}">{{ pole.order.number }}</a></td></tr>
   <tr><td>{% translate "Location" %}</td><td class="num">{{ pole.location }}</td></tr>
   <tr><td>{% translate "Actual cost" %}</td><td class="num fw-semibold">{{ pole.unit_cost|fcfa }} {{ currency }}</td></tr>
+  {% for dl in pole.delivery_lines.all %}{% if dl.delivery.status == "validated" %}<tr><td>{% translate "Delivered to" %}</td><td class="num"><a href="{% url 'customer_detail' dl.delivery.order.customer_id %}">{{ dl.delivery.order.customer }}</a> · <a href="{% url 'delivery_detail' dl.delivery_id %}">{{ dl.delivery.number }}</a> · {{ dl.delivery.date|date:"d/m/Y" }}</td></tr>{% endif %}{% endfor %}
   <tr><td>{% translate "Quality check" %}</td><td class="num">{% if pole.qc_passed %}<span class="badge text-bg-success">{% translate "Passed" %}</span>{% else %}<span class="badge text-bg-danger">{% translate "Failed" %}</span>{% endif %}</td></tr>
 </table></div></div>
 <div class="col-md-7"><div class="card"><div class="card-header"><span class="ico ico-purple me-2" style="width:24px;height:24px;font-size:.8rem"><i class="bi bi-palette-fill"></i></span>{% translate "Paint used on this pole" %}</div>
