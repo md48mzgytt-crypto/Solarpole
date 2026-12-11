@@ -3,12 +3,26 @@
 {% block heading %}{% if order %}{% translate "Edit order" %} {{ order.number }}{% else %}{% translate "New sales order" %}{% endif %}{% endblock %}
 {% block content %}
 <form method="post">{% csrf_token %}{% include "partials/form_errors.html" %}
+{% if no_customers %}<div class="alert alert-warning d-flex flex-wrap align-items-center gap-2">
+  <i class="bi bi-person-plus-fill fs-5"></i>
+  <div class="flex-grow-1">{% translate "There are no customers yet, so the Customer list is empty. Create your first customer: you will come straight back to this order." %}</div>
+  <a href="{% url 'customer_new' %}?for=sale" class="btn btn-warning">{% translate "Create a customer" %}</a>
+</div>{% endif %}
 <div class="card mb-3"><div class="card-body"><div class="row">
   {% field form.customer "col-md-4" %}{% field form.date "col-md-2" %}{% field form.expected_date "col-md-3" %}{% field form.customer_ref "col-md-3" %}
   {% field form.delivery_address "col-md-6" %}{% field form.notes "col-md-6" %}
-</div><div class="helptext">{% translate "Prices are in FCFA. On each line choose a pole model (delivered by serial number) or an item such as a lamp, a panel or a kit (delivered by quantity)." %}</div></div></div>
+</div>{% if not no_customers and not order %}<div class="mb-2"><a href="{% url 'customer_new' %}?for=sale" class="btn btn-sm btn-outline-primary"><i class="bi bi-person-plus"></i> {% translate "New customer" %}</a></div>{% endif %}<div class="helptext">{% translate "Prices are in FCFA. On each line choose a pole model (delivered by serial number) or an item such as a lamp, a panel or a kit (delivered by quantity)." %}</div></div></div>
 
 <div class="card"><div class="card-header bg-white fw-semibold">{% translate "Lines" %}</div>
+{% if no_pole_models or no_items %}<div class="alert alert-warning m-2 mb-0">
+  {% if no_pole_models and no_items %}{% translate "There are no pole models and no items yet, so the lists on each line are empty. Add what you sell first:" %}
+  {% elif no_pole_models %}{% translate "There are no pole models yet, so the Pole model list is empty." %}
+  {% else %}{% translate "There are no items yet, so the Item list is empty. To sell lamps, panels or kits, add them as items first." %}{% endif %}
+  {% if user_is_admin %}<div class="mt-2 d-flex flex-wrap gap-2">
+    {% if no_pole_models %}<a href="{% url 'pole_model_new' %}" class="btn btn-sm btn-warning"><i class="bi bi-lightbulb"></i> {% translate "Add a pole model" %}</a>{% endif %}
+    {% if no_items %}<a href="{% url 'item_new' %}" class="btn btn-sm btn-warning"><i class="bi bi-box-seam"></i> {% translate "Add an item" %}</a>{% endif %}
+  </div>{% else %}<div class="mt-1">{% translate "Ask an administrator to add them." %}</div>{% endif %}
+</div>{% endif %}
 {{ formset.management_form }}
 {% if formset.non_form_errors %}<div class="alert alert-danger m-2">{{ formset.non_form_errors }}</div>{% endif %}
 <div class="table-responsive"><table class="table table-sm mb-0 align-middle"><thead><tr><th>{% translate "Pole model" %}</th><th>{% translate "Or item (lamp, panel, kit…)" %}</th><th style="width:120px">{% translate "Quantity" %}</th><th style="width:160px">{% translate "Unit price (FCFA)" %}</th><th style="width:80px">{% translate "Delete" %}</th></tr></thead>

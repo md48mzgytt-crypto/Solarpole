@@ -250,3 +250,26 @@ class SalesViewTests(SalesTestBase):
         })
         self.assertEqual(r.status_code, 200)
         self.assertFalse(SalesOrder.objects.exists())
+
+
+class EmptyListsTests(TestCase):
+    """On a new install the order form explains why the lists are empty and how to fill them."""
+
+    def setUp(self):
+        self.user = get_user_model().objects.create_user("op", password="x")
+        self.client.force_login(self.user)
+
+    def test_hints_when_nothing_exists(self):
+        r = self.client.get("/sales/new/")
+        self.assertTrue(r.context["no_customers"])
+        self.assertTrue(r.context["no_pole_models"])
+        self.assertTrue(r.context["no_items"])
+        self.assertContains(r, "/sales/customers/new/?for=sale")
+
+    def test_customer_created_from_order_comes_back_selected(self):
+        r = self.client.post("/sales/customers/new/?for=sale", {"name": "Mairie de Douala", "is_active": "on"})
+        c = Customer.objects.get(name="Mairie de Douala")
+        self.assertRedirects(r, f"/sales/new/?customer={c.pk}", fetch_redirect_response=False)
+        r = self.client.get(f"/sales/new/?customer={c.pk}")
+        self.assertFalse(r.context["no_customers"])
+        self.assertEqual(r.context["form"]["customer"].value(), c.pk)
