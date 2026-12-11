@@ -129,4 +129,5 @@ class FailedQualityStockTests(ProductionTests):
         row = r.context["summary"][0]
         self.assertEqual(row["n"], 3)
         self.assertEqual(row["failed"], 1)
-        self.assertContains(r, "failed the quality check")
+        # The red "failed the quality check" line (checked without depending on the language).
+        self.assertContains(r, '<i class="bi bi-x-circle-fill"></i> 1 ')
