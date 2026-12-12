@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{% if imp %}{{ imp.number }}{% else %}{% translate "New pole import" %}{% endif %}{% endblock %}
+{% block heading %}{% if imp %}{% translate "Edit pole import" %} {{ imp.number }}{% else %}{% translate "New pole import" %}{% endif %}{% endblock %}
+{% block content %}
+{% if no_suppliers %}<div class="alert alert-warning">{% translate "There are no suppliers yet, so the Supplier list is empty. Add your Chinese supplier first:" %}
+  <a href="{% url 'supplier_new' %}" class="btn btn-sm btn-warning ms-2"><i class="bi bi-building"></i> {% translate "Add a supplier" %}</a></div>{% endif %}
+<form method="post">{% csrf_token %}{% include "partials/form_errors.html" %}
+<div class="card mb-3"><div class="card-body"><div class="row">
+  {% field form.supplier "col-md-4" %}{% field form.date "col-md-2" %}{% field form.container_ref "col-md-3" %}{% field form.location "col-md-3" %}
+  {% if form.currency %}{% field form.currency "col-md-2" %}{% field form.exchange_rate "col-md-3" %}{% field form.notes "col-md-7" %}{% else %}{% field form.notes "col-12" %}{% endif %}
+</div>{% if form.currency %}<div class="helptext">{% translate "Enter the FCFA value of one unit of the currency (for example one USDT). The cost of each pole is its price multiplied by this rate. Freight and customs are not added." %}</div>{% endif %}</div></div>
+
+<div class="card"><div class="card-header bg-white fw-semibold">{% translate "Poles ordered" %}</div>
+{{ formset.management_form }}
+<datalist id="pole-list">{% for p in pole_models %}<option value="{{ p.code }} — {{ p.name }}"></option>{% endfor %}</datalist>
+{% if formset.non_form_errors %}<div class="alert alert-danger m-2">{{ formset.non_form_errors }}</div>{% endif %}
+<div class="table-responsive"><table class="table table-sm mb-0 align-middle"><thead><tr><th>{% translate "Pole model" %}</th><th style="width:130px">{% translate "Number of poles" %}</th>{% if show_costs %}<th style="width:170px">{% translate "Price of one pole" %}</th>{% endif %}<th style="width:80px">{% translate "Delete" %}</th></tr></thead>
+<tbody id="lines">
+{% for f in formset %}<tr>{{ f.id }}
+<td>{% widget_with_class f.pole_model "form-control" %}{% for e in f.pole_model.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}{% for e in f.non_field_errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</td>
+<td>{% widget_with_class f.quantity "form-control text-end" %}{% for e in f.quantity.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</td>
+{% if show_costs %}<td>{% widget_with_class f.unit_price "form-control text-end" %}{% for e in f.unit_price.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</td>{% endif %}
+<td class="text-center">{% if f.instance.pk %}{{ f.DELETE }}{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+<template id="empty-line"><tr>{% with f=formset.empty_form %}{{ f.id }}
+<td>{% widget_with_class f.pole_model "form-control" %}</td><td>{% widget_with_class f.quantity "form-control text-end" %}</td>{% if show_costs %}<td>{% widget_with_class f.unit_price "form-control text-end" %}</td>{% endif %}<td></td>{% endwith %}</tr></template>
+<div class="card-body py-2"><button type="button" class="btn btn-outline-secondary" id="add-line"><i class="bi bi-plus"></i> {% translate "Add a line" %}</button>
+<div class="helptext mt-2">{% translate "Type the pole model: suggestions appear as you type. A new name is added to your pole models as an imported pole." %}</div></div>
+</div>
+<div class="mt-3"><button class="btn btn-primary btn-lg">{% translate "Save" %}</button>
+<a href="{% if imp %}{% url 'pole_import_detail' imp.pk %}{% else %}{% url 'pole_import_list' %}{% endif %}" class="btn btn-link">{% translate "Cancel" %}</a></div>
+</form>
+{% endblock %}
+{% block scripts %}<script>
+document.getElementById('add-line').addEventListener('click', function(){
+  const total = document.getElementById('id_lines-TOTAL_FORMS');
+  const html = document.getElementById('empty-line').innerHTML.replace(/__prefix__/g, total.value);
+  document.getElementById('lines').insertAdjacentHTML('beforeend', html);
+  total.value = parseInt(total.value) + 1;
+});
+</script>{% endblock %}

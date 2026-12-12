@@ -6,7 +6,7 @@
 <div class="card mb-3"><div class="card-body"><div class="row">
   {% field form.supplier "col-md-4" %}{% field form.date "col-md-2" %}{% field form.expected_date "col-md-2" %}{% field form.currency "col-md-2" %}{% field form.exchange_rate "col-md-2" %}
   {% field form.notes "col-12" %}
-</div><div class="helptext">{% translate "For FCFA orders the exchange rate is 1. For USD, EUR or CNY, enter the FCFA value of one unit; it can be corrected at receipt." %}</div></div></div>
+</div><div class="helptext">{% translate "For FCFA orders the exchange rate is 1. For USD, USDT, EUR or CNY, enter the FCFA value of one unit; it can be corrected at receipt." %}</div></div></div>
 
 <div class="card"><div class="card-header bg-white fw-semibold">{% translate "Lines" %}</div>
 {{ formset.management_form }}

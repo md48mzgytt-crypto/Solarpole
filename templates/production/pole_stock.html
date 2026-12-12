@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% load i18n sp %}
 {% block title %}{% translate "Finished poles" %}{% endblock %}
 {% block heading %}{% translate "Finished poles" %}{% endblock %}
+{% block actions %}<a href="{% url 'pole_import_new' %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-box-seam"></i> {% translate "Receive imported poles" %}</a>{% endblock %}
 {% block subheading %}<div class="text-muted small">{% translate "Each pole is tracked by serial number, with its actual cost and the paint used on it." %}</div>{% endblock %}
 {% block content %}
 <div class="row g-3 mb-3">
@@ -19,8 +20,8 @@
   <div class="col-md-2"><button class="btn btn-sm btn-outline-secondary w-100">{% translate "Filter" %}</button></div>
 </form>
 <div class="card"><table class="table table-sm table-hover mb-0"><thead><tr><th>{% translate "Serial number" %}</th><th>{% translate "Model" %}</th><th>{% translate "Produced on" %}</th><th>{% translate "Order" %}</th><th>{% translate "Location" %}</th>{% if show_costs %}<th class="num">{% translate "Cost" %}</th>{% endif %}<th>{% translate "Paint used" %}</th><th>{% translate "Quality" %}</th></tr></thead><tbody>
-{% for p in page %}<tr><td><a href="{% url 'pole_detail' p.pk %}">{{ p.serial_no }}</a></td><td>{{ p.pole_model.code }}</td><td>{{ p.produced_on|date:"d/m/Y" }}</td><td><a href="{% url 'production_detail' p.order_id %}">{{ p.order.number }}</a></td><td>{{ p.location.code }}</td>{% if show_costs %}<td class="num">{{ p.unit_cost|fcfa }}</td>{% endif %}
-<td>{% for u in p.paint_usage.all %}<span class="me-2 text-nowrap"><span class="swatch" style="background:{{ u.color_hex }}"></span> {{ u.litres|qty }} L</span>{% empty %}<span class="text-muted">{% translate "galvanised" %}</span>{% endfor %}</td>
+{% for p in page %}<tr><td><a href="{% url 'pole_detail' p.pk %}">{{ p.serial_no }}</a></td><td>{{ p.pole_model.code }}</td><td>{{ p.produced_on|date:"d/m/Y" }}</td><td>{% if p.order_id %}<a href="{% url 'production_detail' p.order_id %}">{{ p.order.number }}</a>{% elif p.pole_import_id %}<a href="{% url 'pole_import_detail' p.pole_import_id %}">{{ p.pole_import.number }}</a> <span class="badge text-bg-light border">{% translate "imported" %}</span>{% endif %}</td><td>{{ p.location.code }}</td>{% if show_costs %}<td class="num">{{ p.unit_cost|fcfa }}</td>{% endif %}
+<td>{% for u in p.paint_usage.all %}<span class="me-2 text-nowrap"><span class="swatch" style="background:{{ u.color_hex }}"></span> {{ u.litres|qty }} L</span>{% empty %}<span class="text-muted">{% if p.pole_import_id %}—{% else %}{% translate "galvanised" %}{% endif %}</span>{% endfor %}</td>
 <td>{% if p.qc_passed %}<i class="bi bi-check-circle-fill" style="color:var(--ios-green)"></i>{% else %}<i class="bi bi-x-circle-fill" style="color:var(--ios-red)"></i>{% endif %}</td></tr>
 {% empty %}<tr><td colspan="{% if show_costs %}8{% else %}7{% endif %}" class="text-muted p-3">{% translate "No poles found." %}</td></tr>{% endfor %}
 </tbody></table></div>
