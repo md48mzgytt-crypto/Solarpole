@@ -33,7 +33,9 @@ a { text-decoration: none; transition: color .2s; }
 @keyframes sp-rise { from { opacity: 0; transform: translateY(10px); } }
 
 /* Sidebar */
-.sp-sidebar { width: 248px; min-height: 100vh; position: fixed; top: 0; left: 0; overflow-y: auto; z-index: 1040;
+.sp-sidebar { width: 248px; position: fixed; top: 0; bottom: 0; left: 0; height: 100vh; height: 100dvh; z-index: 1040;
+  overflow-y: scroll; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y;
+  scrollbar-width: thin; scrollbar-color: rgba(60,60,67,.35) transparent;
   background: rgba(249,249,251,.85); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-right: 1px solid var(--ios-sep); padding: .5rem .6rem 2rem; transition: transform .45s var(--spring); }
 .sp-sidebar .brand { display: flex; gap: .7rem; align-items: center; font-weight: 700; font-size: 1.05rem; padding: .8rem .5rem 1rem; letter-spacing: -.02em; }
@@ -44,6 +46,10 @@ a { text-decoration: none; transition: color .2s; }
 .sp-sidebar a:hover { background: rgba(0,0,0,.045); }
 .sp-sidebar a:active { transform: scale(.97); }
 .sp-sidebar a.active { background: rgba(0,122,255,.12); color: var(--ios-blue); }
+/* Menu always scrolls (iPad): a visible scrollbar shows there is more below */
+.sp-sidebar::-webkit-scrollbar { width: 6px; -webkit-appearance: none; }
+.sp-sidebar::-webkit-scrollbar-thumb { background: rgba(60,60,67,.35); border-radius: 3px; }
+.sp-sidebar::-webkit-scrollbar-track { background: transparent; }
 .sp-sidebar a.soon { opacity: .45; pointer-events: none; }
 
 /* Rounded icon tiles (iOS Settings style) */
