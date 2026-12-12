@@ -19,7 +19,7 @@
   <p class="text-muted small text-center">{% if company.company_name %}{{ company.company_name }}{% else %}{% translate "Production and stock management" %}{% endif %}</p>
   {% if test_copy %}<div class="alert alert-warning py-2 small text-center">{% translate "TEST COPY — demo data, reset at every update. Do not enter real data here." %}<br>admin / admin123</div>{% endif %}
   <form method="post">{% csrf_token %}
-    {% if form.errors %}<div class="alert alert-danger py-2">{% translate "Incorrect username or password." %}</div>{% endif %}
+    {% if form.errors %}<div class="alert alert-danger py-2">{% if form.locked_minutes %}{% blocktranslate with minutes=form.locked_minutes %}Too many wrong passwords. This username is locked for {{ minutes }} minutes. Try again later, or ask an administrator to unlock it.{% endblocktranslate %}{% else %}{% translate "Incorrect username or password." %}{% endif %}</div>{% endif %}
     <div class="mb-3"><label class="form-label" for="id_username">{% translate "Username" %}</label><input id="id_username" name="username" value="{{ form.username.value|default:'' }}" class="form-control" autofocus required autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username"></div>
     <div class="mb-3"><label class="form-label" for="id_password">{% translate "Password" %}</label><input id="id_password" name="password" type="password" class="form-control" required autocomplete="current-password"></div>
     <input type="hidden" name="next" value="{{ next }}">

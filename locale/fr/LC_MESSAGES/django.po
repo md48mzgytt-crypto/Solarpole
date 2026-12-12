@@ -200,8 +200,8 @@ msgstr "Annuler la commande"
 msgid "Cancel this order?"
 msgstr "Annuler cette commande ?"
 
-#: production/models.py:75 purchasing/models.py:142 purchasing/models.py:59
-#: sales/models.py:177 sales/models.py:58
+#: core/models.py:158 production/models.py:75 purchasing/models.py:142
+#: purchasing/models.py:59 sales/models.py:177 sales/models.py:58
 msgid "Cancelled"
 msgstr "Annulée"
 
@@ -227,7 +227,7 @@ msgstr "Catégorie"
 msgid "Category saved."
 msgstr "Catégorie enregistrée."
 
-#: templates/base.html:97 templates/registration/password_change_form.html:2
+#: templates/base.html:98 templates/registration/password_change_form.html:2
 #: templates/registration/password_change_form.html:3
 msgid "Change password"
 msgstr "Changer le mot de passe"
@@ -334,6 +334,7 @@ msgid "Dashboard"
 msgstr "Tableau de bord"
 
 #: stock/forms.py:31 templates/catalogue/item_detail.html:32
+#: templates/core/activity_log.html:30
 #: templates/purchasing/invoice_list.html:11
 #: templates/purchasing/order_list.html:12
 #: templates/purchasing/order_print.html:8
@@ -402,7 +403,7 @@ msgstr "Modifier la commande"
 msgid "Email"
 msgstr "E-mail"
 
-#: config/settings.py:118
+#: config/settings.py:122
 msgid "English"
 msgstr "Anglais"
 
@@ -424,7 +425,7 @@ msgid "Expected"
 msgstr "Attendu"
 
 #: templates/catalogue/item_detail.html:29
-#: templates/catalogue/item_list.html:15
+#: templates/catalogue/item_list.html:15 templates/core/activity_log.html:27
 #: templates/production/pole_stock.html:19
 #: templates/purchasing/order_list.html:10
 #: templates/purchasing/supplier_list.html:6
@@ -450,11 +451,11 @@ msgstr ""
 msgid "Freight"
 msgstr "Fret"
 
-#: config/settings.py:118
+#: config/settings.py:122
 msgid "French"
 msgstr "Français"
 
-#: core/forms.py:48
+#: core/forms.py:49
 msgid "From"
 msgstr "Du"
 
@@ -622,7 +623,7 @@ msgstr "Emplacements"
 msgid "Log in"
 msgstr "Se connecter"
 
-#: templates/base.html:98
+#: templates/base.html:99
 msgid "Log out"
 msgstr "Se déconnecter"
 
@@ -1319,7 +1320,7 @@ msgstr "Cette commande ne peut pas être réceptionnée dans son statut actuel."
 msgid "This receipt is already validated."
 msgstr "Cette réception est déjà validée."
 
-#: core/forms.py:49
+#: core/forms.py:50
 msgid "To"
 msgstr "Au"
 
@@ -1419,7 +1420,7 @@ msgstr "Non réglées"
 msgid "Updated automatically at each receipt."
 msgstr "Mis à jour automatiquement à chaque réception."
 
-#: templates/catalogue/item_detail.html:32
+#: templates/catalogue/item_detail.html:32 templates/core/activity_log.html:30
 #: templates/stock/movement_list.html:12
 msgid "User"
 msgstr "Utilisateur"
@@ -1428,7 +1429,7 @@ msgstr "Utilisateur"
 msgid "Username"
 msgstr "Identifiant"
 
-#: templates/base.html:71
+#: templates/base.html:72
 msgid "Users"
 msgstr "Utilisateurs"
 
@@ -1539,7 +1540,7 @@ msgstr "devise"
 msgid "customs duties (FCFA)"
 msgstr "droits de douane (FCFA)"
 
-#: stock/models.py:53
+#: core/models.py:162 stock/models.py:53
 msgid "date"
 msgstr "date"
 
@@ -1917,7 +1918,7 @@ msgstr "prix unitaire"
 msgid "unit price (order currency)"
 msgstr "prix unitaire (devise de la commande)"
 
-#: stock/models.py:64
+#: core/models.py:163 core/models.py:165 stock/models.py:64
 msgid "user"
 msgstr "utilisateur"
 
@@ -3507,26 +3508,26 @@ msgstr ""
 msgid "Full backup of the data"
 msgstr "Sauvegarde complète des données"
 
-#: core/forms.py:16
+#: core/forms.py:17
 msgid "Logo"
 msgstr "Logo"
 
-#: core/forms.py:17
+#: core/forms.py:18
 msgid "PNG or JPG, at most 500 KB. Shown on printed documents."
 msgstr "PNG ou JPG, 500 Ko maximum. Affiché sur les documents imprimés."
 
-#: core/forms.py:18
+#: core/forms.py:19
 msgid "Remove the logo"
 msgstr "Supprimer le logo"
 
-#: templates/base.html:78 templates/registration/login.html:20
+#: templates/base.html:79 templates/registration/login.html:20
 msgid ""
 "TEST COPY — demo data, reset at every update. Do not enter real data here."
 msgstr ""
 "COPIE DE TEST — données de démonstration, remises à zéro à chaque mise à "
 "jour. Ne saisissez pas de vraies données ici."
 
-#: core/forms.py:29
+#: core/forms.py:30
 msgid "The logo is too large (500 KB maximum)."
 msgstr "Le logo est trop lourd (500 Ko maximum)."
 
@@ -4667,6 +4668,185 @@ msgid ""
 msgstr ""
 "Aucun article nommé « %(t)s ». Choisissez une des suggestions, ou ajoutez "
 "d'abord l'article au catalogue."
+
+#: templates/core/activity_log.html:30
+msgid "Action"
+msgstr "Action"
+
+#: templates/base.html:71 templates/core/activity_log.html:2
+#: templates/core/activity_log.html:3
+msgid "Activity log"
+msgstr "Journal d'activité"
+
+#: templates/core/activity_log.html:30
+msgid "Affected record"
+msgstr "Élément concerné"
+
+#: templates/core/activity_log.html:23
+msgid "All actions"
+msgstr "Toutes les actions"
+
+#: templates/core/activity_log.html:25
+msgid "All record types"
+msgstr "Tous les types"
+
+#: templates/core/activity_log.html:21
+msgid "All users"
+msgstr "Tous les utilisateurs"
+
+#: core/models.py:158
+msgid "Changed"
+msgstr "Modifié"
+
+#: core/models.py:158
+msgid "Created"
+msgstr "Créé"
+
+#: core/models.py:158
+msgid "Deleted"
+msgstr "Supprimé"
+
+#: templates/core/activity_log.html:30
+msgid "Details"
+msgstr "Détails"
+
+#: templates/core/activity_log.html:5
+msgid ""
+"Every creation, change and cancellation of stock, purchases, receipts, "
+"production, sales orders, payments and settings, with who did it and when. "
+"Entries cannot be changed or removed."
+msgstr ""
+"Chaque création, modification et annulation du stock, des achats, des "
+"réceptions, de la production, des commandes clients, des paiements et des "
+"paramètres, avec qui l'a fait et quand. Les lignes ne peuvent être ni "
+"modifiées ni supprimées."
+
+#: templates/core/activity_log.html:9
+msgid ""
+"Locked after 5 wrong passwords. They unlock by themselves after 15 minutes."
+msgstr ""
+"Bloqués après 5 mots de passe erronés. Ils se débloquent seuls après 15 "
+"minutes."
+
+#: templates/core/activity_log.html:8
+msgid "Locked usernames"
+msgstr "Identifiants bloqués"
+
+#: core/models.py:159
+msgid "Logged in"
+msgstr "Connexion"
+
+#: core/models.py:159
+msgid "Login locked"
+msgstr "Connexion bloquée"
+
+#: core/models.py:159
+msgid "Login unlocked"
+msgstr "Connexion débloquée"
+
+#: core/audit.py:193
+msgid "No"
+msgstr "Non"
+
+#: templates/core/activity_log.html:38
+msgid "Nothing recorded yet."
+msgstr "Rien n'est encore enregistré."
+
+#: templates/core/activity_log.html:20
+msgid "Record or user"
+msgstr "Élément ou utilisateur"
+
+#: templates/core/activity_log.html:34
+msgid "System"
+msgstr "Système"
+
+#: core/views.py:198
+#, python-format
+msgid "The username %(name)s can log in again."
+msgstr "L'identifiant %(name)s peut de nouveau se connecter."
+
+#: core/forms.py:74
+#, python-format
+msgid ""
+"Too many wrong passwords. This username is locked for %(minutes)s minutes."
+msgstr ""
+"Trop de mots de passe erronés. Cet identifiant est bloqué pendant "
+"%(minutes)s minutes."
+
+#: templates/registration/login.html:22
+#, python-format
+msgid ""
+"Too many wrong passwords. This username is locked for %(minutes)s minutes. "
+"Try again later, or ask an administrator to unlock it."
+msgstr ""
+"Trop de mots de passe erronés. Cet identifiant est bloqué pendant "
+"%(minutes)s minutes. Réessayez plus tard ou demandez à un administrateur de "
+"le débloquer."
+
+#: templates/core/activity_log.html:14
+msgid "Unlock"
+msgstr "Débloquer"
+
+#: core/audit.py:191
+msgid "Yes"
+msgstr "Oui"
+
+#: core/models.py:166
+msgid "action"
+msgstr "action"
+
+#: core/models.py:174
+msgid "activity log"
+msgstr "journal d'activité"
+
+#: core/models.py:173
+msgid "activity log entry"
+msgstr "ligne du journal d'activité"
+
+#: core/models.py:170
+msgid "changes"
+msgstr "modifications"
+
+#: core/models.py:132
+msgid "last address"
+msgstr "dernière adresse"
+
+#: core/models.py:130
+msgid "last wrong password"
+msgstr "dernier mot de passe erroné"
+
+#: core/models.py:131
+msgid "locked until"
+msgstr "bloqué jusqu'au"
+
+#: core/models.py:135
+msgid "login lock"
+msgstr "blocage de connexion"
+
+#: core/models.py:136
+msgid "login locks"
+msgstr "blocages de connexion"
+
+#: core/models.py:169
+msgid "record"
+msgstr "élément"
+
+#: core/models.py:167
+msgid "record type"
+msgstr "type d'élément"
+
+#: templates/core/activity_log.html:13
+#, python-format
+msgid "until %(until)s · address %(ip)s"
+msgstr "jusqu'au %(until)s · adresse %(ip)s"
+
+#: core/models.py:127
+msgid "username"
+msgstr "identifiant"
+
+#: core/models.py:128
+msgid "wrong passwords"
+msgstr "mots de passe erronés"
 
 #~ msgid ""
 #~ "Prices are in FCFA. On each line choose a pole model (delivered by serial "

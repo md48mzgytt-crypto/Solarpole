@@ -116,3 +116,63 @@ def can_see_costs(user):
     if not getattr(user, "is_authenticated", False):
         return False
     return CompanySettings.get().operators_see_costs
+
+
+class LoginLock(models.Model):
+    """Wrong-password counter per username. After too many failures the username is locked for a while.
+
+    Rows are never deleted: a successful login or an administrator's unlock simply resets the counter.
+    """
+
+    username = models.CharField(_("username"), max_length=150, unique=True)
+    failures = models.PositiveIntegerField(_("wrong passwords"), default=0)
+    first_failure = models.DateTimeField(null=True, blank=True)
+    last_failure = models.DateTimeField(_("last wrong password"), null=True, blank=True)
+    locked_until = models.DateTimeField(_("locked until"), null=True, blank=True)
+    last_ip = models.CharField(_("last address"), max_length=64, blank=True)
+
+    class Meta:
+        verbose_name = _("login lock")
+        verbose_name_plural = _("login locks")
+        ordering = ["-last_failure"]
+
+    def __str__(self):
+        return self.username
+
+    @property
+    def is_locked(self):
+        return bool(self.locked_until and self.locked_until > timezone.now())
+
+
+class AuditEntry(models.Model):
+    """One line of the activity log: who created, changed or cancelled what, and when. Never edited or deleted."""
+
+    CREATED = "created"
+    CHANGED = "changed"
+    CANCELLED = "cancelled"
+    DELETED = "deleted"
+    LOGIN = "login"
+    LOCKED = "locked"
+    UNLOCKED = "unlocked"
+    ACTION_CHOICES = [
+        (CREATED, _("Created")), (CHANGED, _("Changed")), (CANCELLED, _("Cancelled")), (DELETED, _("Deleted")),
+        (LOGIN, _("Logged in")), (LOCKED, _("Login locked")), (UNLOCKED, _("Login unlocked")),
+    ]
+
+    created_at = models.DateTimeField(_("date"), auto_now_add=True, db_index=True)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_("user"), on_delete=models.SET_NULL,
+                             null=True, blank=True, related_name="+")
+    username = models.CharField(_("user"), max_length=150, blank=True)
+    action = models.CharField(_("action"), max_length=12, choices=ACTION_CHOICES, db_index=True)
+    object_type = models.CharField(_("record type"), max_length=100, blank=True, db_index=True)
+    object_id = models.CharField(max_length=50, blank=True)
+    object_repr = models.CharField(_("record"), max_length=200, blank=True)
+    changes = models.JSONField(_("changes"), default=dict, blank=True)
+
+    class Meta:
+        verbose_name = _("activity log entry")
+        verbose_name_plural = _("activity log")
+        ordering = ["-created_at", "-pk"]
+
+    def __str__(self):
+        return f"{self.created_at:%d/%m/%Y %H:%M} {self.username} {self.action} {self.object_repr}"

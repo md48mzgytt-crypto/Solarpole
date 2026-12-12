@@ -65,6 +65,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "core.audit.CurrentUserMiddleware",
     "core.middleware.UserLanguageMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
@@ -100,6 +101,9 @@ DATABASES = {
 if DATABASES["default"]["ENGINE"].endswith("sqlite3"):
     DATABASES["default"]["CONN_MAX_AGE"] = 0
     DATABASES["default"]["OPTIONS"] = {"timeout": 20}
+
+# Login checks the password and refuses a username for 15 minutes after 5 wrong passwords (core/lockout.py).
+AUTHENTICATION_BACKENDS = ["core.backends.LockoutModelBackend"]
 
 # Online the login page is reachable from the internet: require proper passwords.
 AUTH_PASSWORD_VALIDATORS = [

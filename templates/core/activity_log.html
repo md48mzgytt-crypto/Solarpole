@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Activity log" %}{% endblock %}
+{% block heading %}{% translate "Activity log" %}{% endblock %}
+{% block content %}
+<p class="text-muted small">{% translate "Every creation, change and cancellation of stock, purchases, receipts, production, sales orders, payments and settings, with who did it and when. Entries cannot be changed or removed." %}</p>
+{% if locks %}
+<div class="card mb-3 border-warning"><div class="card-body">
+  <div class="fw-semibold mb-2"><i class="bi bi-lock-fill text-warning"></i> {% translate "Locked usernames" %}</div>
+  <p class="small text-muted mb-2">{% translate "Locked after 5 wrong passwords. They unlock by themselves after 15 minutes." %}</p>
+  {% for lock in locks %}
+  <form method="post" action="{% url 'unlock_login' lock.pk %}" class="d-flex flex-wrap align-items-center gap-2 py-1">{% csrf_token %}
+    <span class="fw-semibold">{{ lock.username }}</span>
+    <span class="small text-muted">{% blocktranslate with until=lock.locked_until|date:"d/m/Y H:i" ip=lock.last_ip|default:"—" %}until {{ until }} · address {{ ip }}{% endblocktranslate %}</span>
+    <button class="btn btn-sm btn-outline-primary ms-auto"><i class="bi bi-unlock-fill"></i> {% translate "Unlock" %}</button>
+  </form>
+  {% endfor %}
+</div></div>
+{% endif %}
+<form class="row g-2 mb-3 no-print">
+  <div class="col-md-3"><input name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="{% translate 'Record or user' %}"></div>
+  <div class="col-md-2"><select name="user" class="form-select form-select-sm"><option value="">{% translate "All users" %}</option>
+    {% for u in users %}<option value="{{ u }}" {% if who == u %}selected{% endif %}>{{ u }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><select name="action" class="form-select form-select-sm"><option value="">{% translate "All actions" %}</option>
+    {% for v, l in actions %}<option value="{{ v }}" {% if action == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><select name="type" class="form-select form-select-sm"><option value="">{% translate "All record types" %}</option>
+    {% for v, l in types %}<option value="{{ v }}" {% if kind == v %}selected{% endif %}>{{ l|capfirst }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><button class="btn btn-sm btn-outline-secondary w-100">{% translate "Filter" %}</button></div>
+</form>
+<div class="card"><div class="table-responsive"><table class="table table-sm mb-0 align-top"><thead><tr>
+  <th>{% translate "Date" %}</th><th>{% translate "User" %}</th><th>{% translate "Action" %}</th><th>{% translate "Affected record" %}</th><th>{% translate "Details" %}</th>
+</tr></thead><tbody>
+{% for e in page %}<tr>
+  <td class="text-nowrap">{{ e.created_at|date:"d/m/Y H:i" }}</td>
+  <td>{{ e.username|default:_("System") }}</td>
+  <td>{% if e.action == "cancelled" or e.action == "deleted" or e.action == "locked" %}<span class="badge text-bg-danger badge-status">{{ e.get_action_display }}</span>{% elif e.action == "created" %}<span class="badge text-bg-success badge-status">{{ e.get_action_display }}</span>{% elif e.action == "changed" %}<span class="badge text-bg-primary badge-status">{{ e.get_action_display }}</span>{% else %}<span class="badge text-bg-light border badge-status">{{ e.get_action_display }}</span>{% endif %}</td>
+  <td>{% if e.type_label %}<span class="small text-muted">{{ e.type_label|capfirst }}</span><br>{% endif %}{{ e.object_repr }}</td>
+  <td class="small">{% for label, old, new in e.rows %}<div><span class="text-muted">{{ label|capfirst }}:</span> {% if new is None %}{{ old }}{% else %}{{ old }} <i class="bi bi-arrow-right"></i> <strong>{{ new }}</strong>{% endif %}</div>{% endfor %}</td>
+</tr>{% empty %}<tr><td colspan="5" class="text-muted p-3">{% translate "Nothing recorded yet." %}</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% include "partials/pagination.html" %}
+{% endblock %}
