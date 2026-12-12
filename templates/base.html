@@ -68,6 +68,7 @@
   {% if user_is_admin %}
   <div class="section">{% translate "Administration" %}</div>
   <a href="{% url 'company_settings' %}" class="{% if url == 'company_settings' %}active{% endif %}"><span class="ico ico-gray"><i class="bi bi-sliders"></i></span>{% translate "Company settings" %}</a>
+  <a href="{% url 'activity_log' %}" class="{% if url == 'activity_log' %}active{% endif %}"><span class="ico ico-indigo"><i class="bi bi-clock-history"></i></span>{% translate "Activity log" %}</a>
   <a href="{% url 'admin:auth_user_changelist' %}"><span class="ico ico-teal"><i class="bi bi-people-fill"></i></span>{% translate "Users" %}</a>
   {% endif %}
 </nav>

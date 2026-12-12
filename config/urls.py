@@ -4,6 +4,7 @@ from django.urls import path
 
 from catalogue import views as cat
 from core import views as core
+from core.forms import LoginForm
 from production import views as prd
 from analytics import views as ana
 from purchasing import views as pur
@@ -13,7 +14,7 @@ from stock import views as stk
 
 urlpatterns = [
     path("", core.dashboard, name="dashboard"),
-    path("login/", auth_views.LoginView.as_view(), name="login"),
+    path("login/", auth_views.LoginView.as_view(authentication_form=LoginForm), name="login"),
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("password/", auth_views.PasswordChangeView.as_view(success_url="/"), name="password_change"),
     path("language/", core.set_language, name="set_language"),
@@ -106,4 +107,6 @@ urlpatterns = [
     path("logo/", core.company_logo, name="company_logo"),
     path("healthz/", core.healthz, name="healthz"),
     path("settings/backup/", core.download_backup, name="download_backup"),
+    path("settings/activity/", core.activity_log, name="activity_log"),
+    path("settings/activity/unlock/<int:pk>/", core.unlock_login, name="unlock_login"),
 ]

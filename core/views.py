@@ -148,3 +148,52 @@ def search_q(qs, q, fields):
     for f in fields:
         cond |= Q(**{f"{f}__icontains": q})
     return qs.filter(cond)
+
+
+@admin_required
+def activity_log(request):
+    """Who created, changed or cancelled what — administrators only."""
+    from django.contrib.auth import get_user_model
+    from django.core.paginator import Paginator
+
+    from .audit import TRACKED_MODELS, describe_changes, type_name
+    from .models import AuditEntry, LoginLock
+
+    qs = AuditEntry.objects.all()
+    q = request.GET.get("q", "").strip()
+    if q:
+        qs = qs.filter(Q(object_repr__icontains=q) | Q(username__icontains=q))
+    who = request.GET.get("user", "")
+    if who:
+        qs = qs.filter(username=who)
+    action = request.GET.get("action", "")
+    if action:
+        qs = qs.filter(action=action)
+    kind = request.GET.get("type", "")
+    if kind:
+        qs = qs.filter(object_type=kind)
+    page = Paginator(qs, 50).get_page(request.GET.get("page"))
+    for e in page:
+        e.type_label = type_name(e.object_type) if e.object_type else ""
+        e.rows = describe_changes(e)
+    types = sorted({t.lower() for t in TRACKED_MODELS} | {"core.loginlock"}, key=lambda t: type_name(t).lower())
+    return render(request, "core/activity_log.html", {
+        "page": page, "q": q, "who": who, "action": action, "kind": kind,
+        "actions": AuditEntry.ACTION_CHOICES,
+        "types": [(t, type_name(t)) for t in types],
+        "users": get_user_model().objects.order_by("username").values_list("username", flat=True),
+        "locks": [lock for lock in LoginLock.objects.exclude(locked_until=None) if lock.is_locked],
+    })
+
+
+@admin_required
+@require_POST
+def unlock_login(request, pk):
+    from django.shortcuts import get_object_or_404
+
+    from . import lockout
+    from .models import LoginLock
+    lock = get_object_or_404(LoginLock, pk=pk)
+    lockout.unlock(lock, request.user)
+    messages.success(request, _("The username %(name)s can log in again.") % {"name": lock.username})
+    return redirect("activity_log")

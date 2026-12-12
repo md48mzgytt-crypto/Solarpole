@@ -8,4 +8,5 @@ class CoreConfig(AppConfig):
     verbose_name = _("Settings")
 
     def ready(self):
-        from . import signals  # noqa: F401
+        from . import audit, signals  # noqa: F401
+        audit.connect()
