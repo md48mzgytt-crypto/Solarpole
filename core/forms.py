@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.auth.forms import AuthenticationForm
 from django.utils.translation import gettext_lazy as _
 
 from .models import CompanySettings
@@ -47,3 +48,29 @@ class CompanySettingsForm(forms.ModelForm):
 class DateRangeForm(forms.Form):
     date_from = forms.DateField(label=_("From"), required=False, widget=DateInput())
     date_to = forms.DateField(label=_("To"), required=False, widget=DateInput())
+
+
+class LoginForm(AuthenticationForm):
+    """Login form that explains when a username is locked after too many wrong passwords."""
+
+    locked_minutes = 0
+
+    def clean(self):
+        from . import lockout
+        username = self.cleaned_data.get("username")
+        if username and lockout.minutes_left(username):
+            self.locked_minutes = lockout.minutes_left(username)
+            raise self._locked_error()
+        try:
+            return super().clean()
+        except forms.ValidationError:
+            if username and lockout.minutes_left(username):
+                self.locked_minutes = lockout.minutes_left(username)
+                raise self._locked_error()
+            raise
+
+    def _locked_error(self):
+        return forms.ValidationError(
+            _("Too many wrong passwords. This username is locked for %(minutes)s minutes."),
+            code="locked", params={"minutes": self.locked_minutes},
+        )
