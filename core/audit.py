@@ -15,7 +15,7 @@ _local = threading.local()
 # Records followed by the activity log (app_label.ModelName).
 TRACKED_MODELS = [
     "stock.StockMovement", "stock.InventoryCount", "stock.Location",
-    "purchasing.Supplier", "purchasing.PurchaseOrder", "purchasing.Receipt",
+    "purchasing.Supplier", "purchasing.PurchaseOrder", "purchasing.Receipt", "purchasing.PoleImport",
     "purchasing.SupplierInvoice", "purchasing.SupplierPayment",
     "production.ProductionOrder", "production.FinishedPole", "production.CostSettings",
     "sales.Customer", "sales.SalesOrder", "sales.Delivery", "sales.CustomerPayment",

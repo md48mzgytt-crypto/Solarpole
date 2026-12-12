@@ -6,7 +6,7 @@ from django.db.models import Sum
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from catalogue.models import Item
+from catalogue.models import Item, PoleModel
 from stock.models import Location
 
 ZERO = Decimal("0")
@@ -17,6 +17,7 @@ class Currency(models.TextChoices):
     EUR = "EUR", "EUR"
     USD = "USD", "USD"
     CNY = "CNY", "CNY"
+    USDT = "USDT", "USDT"
 
 
 class Supplier(models.Model):
@@ -25,7 +26,7 @@ class Supplier(models.Model):
     phone = models.CharField(_("phone"), max_length=50, blank=True)
     email = models.EmailField(_("email"), blank=True)
     country = models.CharField(_("country"), max_length=60, blank=True, default="Cameroun")
-    currency = models.CharField(_("currency"), max_length=3, choices=Currency.choices, default=Currency.XAF)
+    currency = models.CharField(_("currency"), max_length=4, choices=Currency.choices, default=Currency.XAF)
     payment_terms_days = models.PositiveIntegerField(_("payment terms (days)"), default=30)
     lead_time_days = models.PositiveIntegerField(_("lead time (days)"), default=0)
     niu = models.CharField(_("tax ID (NIU)"), max_length=50, blank=True)
@@ -63,7 +64,7 @@ class PurchaseOrder(models.Model):
     supplier = models.ForeignKey(Supplier, verbose_name=_("supplier"), on_delete=models.PROTECT, related_name="orders")
     date = models.DateField(_("order date"), default=timezone.localdate)
     expected_date = models.DateField(_("expected date"), null=True, blank=True)
-    currency = models.CharField(_("currency"), max_length=3, choices=Currency.choices, default=Currency.XAF)
+    currency = models.CharField(_("currency"), max_length=4, choices=Currency.choices, default=Currency.XAF)
     exchange_rate = models.DecimalField(
         _("exchange rate (FCFA per unit)"), max_digits=12, decimal_places=4, default=Decimal("1"),
     )
@@ -243,3 +244,78 @@ class SupplierPayment(models.Model):
         verbose_name = _("supplier payment")
         verbose_name_plural = _("supplier payments")
         ordering = ["-date", "-id"]
+
+
+class PoleImport(models.Model):
+    """Finished poles bought abroad (e.g. conical poles from China), received straight into pole stock.
+
+    Each pole received becomes a finished pole with its own serial number, ready to sell, at the
+    purchase price converted to FCFA. Freight and customs are not added to the pole cost."""
+
+    DRAFT = "draft"
+    RECEIVED = "received"
+    CANCELLED = "cancelled"
+    STATUS_CHOICES = [(DRAFT, _("Draft")), (RECEIVED, _("Received")), (CANCELLED, _("Cancelled"))]
+
+    number = models.CharField(_("number"), max_length=30, unique=True)
+    supplier = models.ForeignKey(Supplier, verbose_name=_("supplier"), on_delete=models.PROTECT,
+                                 related_name="pole_imports")
+    date = models.DateField(_("order date"), default=timezone.localdate)
+    container_ref = models.CharField(_("container or batch"), max_length=100, blank=True)
+    currency = models.CharField(_("currency"), max_length=4, choices=Currency.choices, default=Currency.USDT)
+    exchange_rate = models.DecimalField(
+        _("exchange rate (FCFA per unit)"), max_digits=12, decimal_places=4, default=Decimal("1"),
+    )
+    location = models.ForeignKey(Location, verbose_name=_("put poles in"), on_delete=models.PROTECT, related_name="+")
+    status = models.CharField(_("status"), max_length=10, choices=STATUS_CHOICES, default=DRAFT)
+    received_on = models.DateField(_("received on"), null=True, blank=True)
+    notes = models.TextField(_("notes"), blank=True)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("pole import")
+        verbose_name_plural = _("pole imports")
+        ordering = ["-date", "-id"]
+
+    def __str__(self):
+        return self.number
+
+    @property
+    def is_editable(self):
+        return self.status == self.DRAFT
+
+    @property
+    def total(self):
+        return sum((line.amount for line in self.lines.all()), ZERO)
+
+    @property
+    def total_xaf(self):
+        return self.total * self.exchange_rate
+
+    @property
+    def pole_count(self):
+        return sum((line.quantity for line in self.lines.all()), 0)
+
+
+class PoleImportLine(models.Model):
+    pole_import = models.ForeignKey(PoleImport, on_delete=models.CASCADE, related_name="lines")
+    pole_model = models.ForeignKey(PoleModel, verbose_name=_("pole model"), on_delete=models.PROTECT,
+                                   related_name="import_lines")
+    quantity = models.PositiveIntegerField(_("number of poles"))
+    unit_price = models.DecimalField(_("unit price"), max_digits=16, decimal_places=4, default=0)
+
+    class Meta:
+        verbose_name = _("pole import line")
+        verbose_name_plural = _("pole import lines")
+        ordering = ["id"]
+
+    @property
+    def amount(self):
+        return self.quantity * self.unit_price
+
+    @property
+    def unit_cost_xaf(self):
+        """Cost of one pole in FCFA, whole francs."""
+        from decimal import ROUND_HALF_UP
+        return (self.unit_price * self.pole_import.exchange_rate).quantize(Decimal("1"), ROUND_HALF_UP)

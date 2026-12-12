@@ -179,7 +179,10 @@ class FinishedPole(models.Model):
 
     serial_no = models.CharField(_("serial number"), max_length=50, unique=True)
     pole_model = models.ForeignKey(PoleModel, verbose_name=_("pole model"), on_delete=models.PROTECT, related_name="poles")
-    order = models.ForeignKey(ProductionOrder, verbose_name=_("production order"), on_delete=models.PROTECT, related_name="poles")
+    order = models.ForeignKey(ProductionOrder, verbose_name=_("production order"), on_delete=models.PROTECT,
+                              related_name="poles", null=True, blank=True)
+    pole_import = models.ForeignKey("purchasing.PoleImport", verbose_name=_("pole import"), on_delete=models.PROTECT,
+                                    related_name="poles", null=True, blank=True)
     produced_on = models.DateField(_("produced on"))
     unit_cost = models.DecimalField(_("cost"), max_digits=14, decimal_places=0)
     location = models.ForeignKey(Location, verbose_name=_("location"), on_delete=models.PROTECT, related_name="+")
@@ -194,6 +197,10 @@ class FinishedPole(models.Model):
 
     def __str__(self):
         return self.serial_no
+
+    @property
+    def is_imported(self):
+        return self.pole_import_id is not None
 
     @property
     def paint_litres(self):
