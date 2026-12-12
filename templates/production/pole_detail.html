@@ -5,18 +5,19 @@
 {% block content %}
 <div class="row g-3">
 <div class="col-md-5"><div class="card"><table class="table table-sm mb-0">
-  <tr><td>{% translate "Produced on" %}</td><td class="num">{{ pole.produced_on|date:"d/m/Y" }}</td></tr>
-  <tr><td>{% translate "Production order" %}</td><td class="num"><a href="{% url 'production_detail' pole.order_id %}">{{ pole.order.number }}</a></td></tr>
+  <tr><td>{% if pole.pole_import_id %}{% translate "Received on" %}{% else %}{% translate "Produced on" %}{% endif %}</td><td class="num">{{ pole.produced_on|date:"d/m/Y" }}</td></tr>
+  {% if pole.order_id %}<tr><td>{% translate "Production order" %}</td><td class="num"><a href="{% url 'production_detail' pole.order_id %}">{{ pole.order.number }}</a></td></tr>{% endif %}
+  {% if pole.pole_import_id %}<tr><td>{% translate "Imported" %}</td><td class="num"><a href="{% url 'pole_import_detail' pole.pole_import_id %}">{{ pole.pole_import.number }}</a> · {{ pole.pole_import.supplier }}{% if pole.pole_import.container_ref %} · {{ pole.pole_import.container_ref }}{% endif %}</td></tr>{% endif %}
   <tr><td>{% translate "Location" %}</td><td class="num">{{ pole.location }}</td></tr>
   {% if show_costs %}<tr><td>{% translate "Actual cost" %}</td><td class="num fw-semibold">{{ pole.unit_cost|fcfa }} {{ currency }}</td></tr>{% endif %}
   {% for dl in pole.delivery_lines.all %}{% if dl.delivery.status == "validated" %}<tr><td>{% translate "Delivered to" %}</td><td class="num"><a href="{% url 'customer_detail' dl.delivery.order.customer_id %}">{{ dl.delivery.order.customer }}</a> · <a href="{% url 'delivery_detail' dl.delivery_id %}">{{ dl.delivery.number }}</a> · {{ dl.delivery.date|date:"d/m/Y" }}</td></tr>{% endif %}{% endfor %}
   <tr><td>{% translate "Quality check" %}</td><td class="num">{% if pole.qc_passed %}<span class="badge text-bg-success">{% translate "Passed" %}</span>{% else %}<span class="badge text-bg-danger">{% translate "Failed" %}</span>{% endif %}</td></tr>
 </table></div></div>
-<div class="col-md-7"><div class="card"><div class="card-header"><span class="ico ico-purple me-2" style="width:24px;height:24px;font-size:.8rem"><i class="bi bi-palette-fill"></i></span>{% translate "Paint used on this pole" %}</div>
+{% if not pole.pole_import_id %}<div class="col-md-7"><div class="card"><div class="card-header"><span class="ico ico-purple me-2" style="width:24px;height:24px;font-size:.8rem"><i class="bi bi-palette-fill"></i></span>{% translate "Paint used on this pole" %}</div>
 <table class="table table-sm mb-0"><thead><tr><th>{% translate "Coat" %}</th><th>{% translate "Colour" %}</th><th>{% translate "Product" %}</th><th class="num">{% translate "Litres" %}</th>{% if show_costs %}<th class="num">{% translate "Cost" %}</th>{% endif %}</tr></thead><tbody>
 {% for u in usage %}<tr><td>{{ u.coat }}</td><td><span class="swatch" style="background:{{ u.color_hex }}"></span> {{ u.color_label }}</td><td>{{ u.item.code|default:"—" }}</td><td class="num fw-semibold">{{ u.litres|qty }} L</td>{% if show_costs %}<td class="num">{{ u.cost|fcfa }}</td>{% endif %}</tr>
 {% empty %}<tr><td colspan="5" class="text-muted">{% translate "Galvanised, no paint" %}</td></tr>{% endfor %}
 {% if usage %}<tr class="table-light fw-semibold"><td colspan="3">{% translate "Total" %}</td><td class="num">{{ pole.paint_litres|qty }} L</td>{% if show_costs %}<td></td>{% endif %}</tr>{% endif %}
-</tbody></table></div></div>
+</tbody></table></div></div>{% endif %}
 </div>
 {% endblock %}

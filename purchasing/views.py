@@ -8,14 +8,15 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
-from core.models import DocumentSequence, is_admin
+from core.models import DocumentSequence, can_see_costs, is_admin
 from core.permissions import costs_required
 from core.views import search_q
 from stock.services import StockError
 
-from .forms import (POLineFormSet, PurchaseOrderForm, ReceiptForm, ReceiptLineFormSet, ReceiveForm, SupplierForm,
+from .forms import (PoleImportForm, PoleImportLineFormSet, POLineFormSet, PurchaseOrderForm, ReceiptForm, ReceiptLineFormSet, ReceiveForm, SupplierForm,
                     SupplierInvoiceForm, SupplierPaymentForm)
-from .models import PurchaseOrder, Receipt, Supplier, SupplierInvoice
+from .models import PoleImport, PurchaseOrder, Receipt, Supplier, SupplierInvoice
+from .pole_imports import cancel_pole_import, receive_pole_import
 from .services import compute_landed_costs, create_receipt_from_order, validate_receipt
 
 ZERO = Decimal("0")
@@ -240,3 +241,79 @@ def invoice_detail(request, pk):
     return render(request, "purchasing/invoice_detail.html", {
         "inv": inv, "payments": inv.payments.all(), "form": form,
     })
+
+
+# --- Imported poles -------------------------------------------------------
+
+def pole_import_list(request):
+    qs = PoleImport.objects.select_related("supplier", "location").prefetch_related("lines")
+    q = request.GET.get("q", "").strip()
+    qs = search_q(qs, q, ["number", "supplier__name", "container_ref"])
+    page = Paginator(qs, 30).get_page(request.GET.get("page"))
+    return render(request, "purchasing/pole_import_list.html", {"page": page, "q": q})
+
+
+def pole_import_edit(request, pk=None):
+    imp = get_object_or_404(PoleImport, pk=pk) if pk else None
+    if imp and not imp.is_editable:
+        messages.error(request, _("Only a draft pole import can be changed."))
+        return redirect("pole_import_detail", pk=imp.pk)
+    from catalogue.models import PoleModel
+    from stock.models import Location
+    show = can_see_costs(request.user)
+    initial = {"date": timezone.localdate()}
+    supplier = Supplier.objects.filter(pk=request.GET.get("supplier") or 0).first()
+    if supplier:
+        initial.update({"supplier": supplier, "currency": supplier.currency})
+    store = (Location.objects.filter(is_active=True, kind=Location.FINISHED).first()
+             or Location.objects.filter(is_active=True).first())
+    if store:
+        initial["location"] = store
+    form = PoleImportForm(request.POST or None, instance=imp, initial=initial, show_costs=show)
+    formset = PoleImportLineFormSet(request.POST or None, instance=imp or PoleImport(), show_costs=show)
+    if request.method == "POST" and form.is_valid() and formset.is_valid():
+        with transaction.atomic():
+            imp = form.save(commit=False)
+            if not imp.pk:
+                imp.number = DocumentSequence.next_number("IMP", imp.date)
+                imp.created_by = request.user
+            imp.save()
+            formset.instance = imp
+            formset.save()
+        messages.success(request, _("Pole import %(n)s saved.") % {"n": imp.number})
+        return redirect("pole_import_detail", pk=imp.pk)
+    return render(request, "purchasing/pole_import_form.html", {
+        "form": form, "formset": formset, "imp": imp,
+        "pole_models": PoleModel.objects.filter(is_active=True).order_by("code"),
+        "no_suppliers": not Supplier.objects.filter(is_active=True).exists(),
+    })
+
+
+def pole_import_detail(request, pk):
+    imp = get_object_or_404(PoleImport.objects.select_related("supplier", "location", "created_by"), pk=pk)
+    return render(request, "purchasing/pole_import_detail.html", {
+        "imp": imp, "lines": imp.lines.select_related("pole_model"),
+        "poles": imp.poles.select_related("pole_model", "location"),
+    })
+
+
+@require_POST
+def pole_import_action(request, pk, action):
+    imp = get_object_or_404(PoleImport, pk=pk)
+    try:
+        if action == "receive":
+            if not can_see_costs(request.user):
+                messages.error(request, _("Receiving sets the cost of the poles: ask an administrator to do it."))
+            else:
+                poles = receive_pole_import(imp, request.user)
+                messages.success(request, _("%(n)s poles added to the finished pole stock, ready to sell.")
+                                 % {"n": len(poles)})
+        elif action == "cancel":
+            if not is_admin(request.user):
+                messages.error(request, _("This action is reserved for administrators."))
+            else:
+                cancel_pole_import(imp)
+                messages.success(request, _("Pole import cancelled. It is kept for the record."))
+    except StockError as exc:
+        messages.error(request, str(exc))
+    return redirect("pole_import_detail", pk=pk)

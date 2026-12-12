@@ -109,3 +109,118 @@ class ReceiptCancelTests(ReceiptTests):
         # The goods can still be received on a new receipt.
         r2 = create_receipt_from_order(self.po, self.user, self.loc)
         self.assertEqual(r2.lines.get(item=self.panel).quantity, 10)
+
+
+class PoleImportTests(TestCase):
+    """Imported poles are bought finished and received straight into the finished pole stock."""
+
+    def setUp(self):
+        from catalogue.models import PoleModel
+        from core.models import UserProfile
+        User = get_user_model()
+        self.boss = User.objects.create_user("boss", password="x")
+        self.boss.profile.role = UserProfile.ADMIN
+        self.boss.profile.save()
+        self.operator = User.objects.create_user("op", password="x")
+        self.store = Location.objects.create(code="PF", name="Produits finis", kind=Location.FINISHED)
+        self.supplier = Supplier.objects.create(name="Yangzhou Poles", currency="USDT")
+        self.conical = PoleModel.objects.create(code="CONIQUE-9M", name_fr="Conique 9 m",
+                                                construction=PoleModel.IMPORTED)
+
+    def _import(self, qty=3, price=D("180.50"), rate=D("610"), number="IMP-TEST-1"):
+        from .models import PoleImport
+        imp = PoleImport.objects.create(number=number, supplier=self.supplier, currency="USDT",
+                                        exchange_rate=rate, location=self.store, created_by=self.boss,
+                                        container_ref="MSCU1234567")
+        imp.lines.create(pole_model=self.conical, quantity=qty, unit_price=price)
+        return imp
+
+    def test_receiving_creates_sellable_poles_at_converted_cost(self):
+        from production.models import FinishedPole
+        from sales.services import available_poles
+
+        from .models import PoleImport
+        from .pole_imports import receive_pole_import
+        imp = self._import()
+        poles = receive_pole_import(imp, self.boss)
+        self.assertEqual(len(poles), 3)
+        self.assertEqual(len({p.serial_no for p in poles}), 3)
+        p = FinishedPole.objects.get(pk=poles[0].pk)
+        # 180.50 USDT x 610 = 110 105 FCFA
+        self.assertEqual(p.unit_cost, D("110105"))
+        self.assertEqual(p.location, self.store)
+        self.assertIsNone(p.order)
+        self.assertTrue(p.is_imported)
+        self.assertEqual(available_poles(self.conical).count(), 3)
+        imp.refresh_from_db()
+        self.assertEqual(imp.status, PoleImport.RECEIVED)
+
+    def test_cannot_receive_twice_or_after_cancel(self):
+        from .pole_imports import cancel_pole_import, receive_pole_import
+        imp = self._import()
+        receive_pole_import(imp, self.boss)
+        with self.assertRaises(StockError):
+            receive_pole_import(imp, self.boss)
+        with self.assertRaises(StockError):
+            cancel_pole_import(imp)
+        other = self._import_other()
+        cancel_pole_import(other)
+        with self.assertRaises(StockError):
+            receive_pole_import(other, self.boss)
+
+    def _import_other(self):
+        from .models import PoleImport
+        imp = PoleImport.objects.create(number="IMP-TEST-2", supplier=self.supplier, currency="XAF",
+                                        location=self.store, created_by=self.boss)
+        imp.lines.create(pole_model=self.conical, quantity=1, unit_price=D("90000"))
+        return imp
+
+    def test_screen_typed_new_model_and_receive(self):
+        from catalogue.models import PoleModel
+        from core.models import AuditEntry
+        from production.models import FinishedPole
+
+        from .models import PoleImport
+        self.client.force_login(self.boss)
+        r = self.client.post("/purchasing/pole-imports/new/", {
+            "supplier": self.supplier.pk, "date": "2026-12-12", "container_ref": "TGHU7654321",
+            "location": self.store.pk, "currency": "USDT", "exchange_rate": "600", "notes": "",
+            "lines-TOTAL_FORMS": "2", "lines-INITIAL_FORMS": "0", "lines-MIN_NUM_FORMS": "0",
+            "lines-MAX_NUM_FORMS": "1000",
+            "lines-0-pole_model": "Cylindrique 7 m", "lines-0-quantity": "2", "lines-0-unit_price": "100",
+            "lines-1-pole_model": "", "lines-1-quantity": "", "lines-1-unit_price": "0",  # an unused row
+        })
+        imp = PoleImport.objects.get()
+        self.assertRedirects(r, f"/purchasing/pole-imports/{imp.pk}/", fetch_redirect_response=False)
+        new_model = PoleModel.objects.get(name_fr="Cylindrique 7 m")
+        self.assertEqual(new_model.construction, PoleModel.IMPORTED)
+        self.client.post(f"/purchasing/pole-imports/{imp.pk}/receive/")
+        self.assertEqual(FinishedPole.objects.filter(pole_model=new_model, unit_cost=60000).count(), 2)
+        self.assertTrue(AuditEntry.objects.filter(object_type="purchasing.poleimport", username="boss").exists())
+        # The pole list and the pole page show where the pole came from.
+        pole = FinishedPole.objects.first()
+        self.assertContains(self.client.get("/production/poles/"), imp.number)
+        self.assertContains(self.client.get(f"/production/poles/{pole.pk}/"), "TGHU7654321")
+
+    def test_operator_sees_no_prices_and_cannot_receive(self):
+        from .models import PoleImport
+        imp = self._import()
+        self.client.force_login(self.operator)
+        page = self.client.get(f"/purchasing/pole-imports/{imp.pk}/")
+        self.assertEqual(page.status_code, 200)
+        self.assertNotContains(page, "110")
+        self.assertNotContains(self.client.get("/purchasing/pole-imports/new/"), "exchange_rate")
+        self.client.post(f"/purchasing/pole-imports/{imp.pk}/receive/")
+        imp.refresh_from_db()
+        self.assertEqual(imp.status, PoleImport.DRAFT)
+
+    def test_missing_price_or_rate_blocks_receiving(self):
+        from production.models import FinishedPole
+
+        from .pole_imports import receive_pole_import
+        with self.assertRaises(StockError):
+            receive_pole_import(self._import(price=D("0")), self.boss)
+        imp = self._import(rate=D("1"), number="IMP-TEST-3")
+        with self.assertRaises(StockError):
+            receive_pole_import(imp, self.boss)
+        self.assertFalse(FinishedPole.objects.exists())

@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load i18n sp %}
+{% block title %}{{ imp.number }}{% endblock %}
+{% block heading %}{% translate "Pole import" %} {{ imp.number }}{% endblock %}
+{% block subheading %}<div class="small text-muted"><a href="{% url 'supplier_detail' imp.supplier_id %}">{{ imp.supplier }}</a> · {{ imp.date|date:"d/m/Y" }}{% if imp.container_ref %} · {% translate "Container" %} {{ imp.container_ref }}{% endif %} · {% include "partials/status.html" with status=imp.status label=imp.get_status_display %}</div>{% endblock %}
+{% block actions %}
+{% if imp.is_editable %}
+  <a href="{% url 'pole_import_edit' imp.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> {% translate "Edit" %}</a>
+  {% if user_is_admin %}<form method="post" action="{% url 'pole_import_action' imp.pk 'cancel' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" data-confirm="{% translate "Cancel this pole import? It is kept for the record." %}" onclick="return confirm(this.dataset.confirm)">{% translate "Cancel import" %}</button></form>{% endif %}
+{% endif %}
+{% endblock %}
+{% block content %}
+{% if imp.is_editable %}
+<div class="card mb-3 border-success"><div class="card-body">
+{% if show_costs %}
+<form method="post" action="{% url 'pole_import_action' imp.pk 'receive' %}" class="d-flex flex-wrap align-items-center gap-2">{% csrf_token %}
+  <i class="bi bi-truck text-success fs-4"></i><span>{% blocktranslate with n=imp.pole_count loc=imp.location %}Poles arrived? Receiving adds {{ n }} poles to the finished pole stock at {{ loc }}, each with its own serial number.{% endblocktranslate %}</span>
+  <button class="btn btn-success" data-confirm="{% translate "Receive these poles into stock? This cannot be undone." %}" onclick="return confirm(this.dataset.confirm)"><i class="bi bi-box-arrow-in-down"></i> {% translate "Receive poles into stock" %}</button>
+</form>
+{% else %}<i class="bi bi-info-circle"></i> {% translate "When the poles arrive, an administrator checks the prices and receives them into stock." %}{% endif %}
+</div></div>
+{% endif %}
+<div class="card mb-3"><div class="table-responsive"><table class="table table-sm mb-0"><thead><tr><th>{% translate "Pole model" %}</th><th class="num">{% translate "Poles" %}</th>{% if show_costs %}<th class="num">{% translate "Price of one pole" %}</th><th class="num">{% translate "Amount" %}</th><th class="num">{% translate "Cost per pole (FCFA)" %}</th>{% endif %}</tr></thead><tbody>
+{% for l in lines %}<tr><td><a href="{% url 'pole_model_edit' l.pole_model_id %}">{{ l.pole_model.code }}</a> <span class="text-muted">{{ l.pole_model.name }}</span></td><td class="num">{{ l.quantity }}</td>
+{% if show_costs %}<td class="num">{% if imp.currency == "XAF" %}{{ l.unit_price|fcfa }}{% else %}{{ l.unit_price|floatformat:2 }}{% endif %}</td><td class="num">{% if imp.currency == "XAF" %}{{ l.amount|fcfa }}{% else %}{{ l.amount|floatformat:2 }}{% endif %}</td><td class="num">{{ l.unit_cost_xaf|fcfa }}</td>{% endif %}</tr>{% endfor %}
+<tr class="table-light fw-semibold"><td>{% translate "Total" %}</td><td class="num">{{ imp.pole_count }}</td>{% if show_costs %}<td></td><td class="num">{% if imp.currency == "XAF" %}{{ imp.total|fcfa }}{% else %}{{ imp.total|floatformat:2 }}{% endif %} {{ imp.currency }}</td><td class="num">{% if imp.currency != "XAF" %}{{ imp.total_xaf|fcfa }} FCFA{% endif %}</td>{% endif %}</tr>
+</tbody></table></div>
+{% if show_costs and imp.currency != "XAF" %}<div class="card-body py-2 small text-muted">{% blocktranslate with r=imp.exchange_rate|floatformat:2 c=imp.currency %}Rate: 1 {{ c }} = {{ r }} FCFA. Freight and customs are not included.{% endblocktranslate %}</div>{% endif %}
+</div>
+{% if imp.notes %}<div class="card card-body mb-3 small">{{ imp.notes|linebreaksbr }}</div>{% endif %}
+{% if poles %}
+<div class="card"><div class="card-header bg-white fw-semibold">{% translate "Poles received" %} <span class="text-muted fw-normal small">— {{ imp.received_on|date:"d/m/Y" }} · {{ imp.location }}</span></div>
+<div class="table-responsive"><table class="table table-sm mb-0"><thead><tr><th>{% translate "Serial number" %}</th><th>{% translate "Model" %}</th><th>{% translate "Status" %}</th>{% if show_costs %}<th class="num">{% translate "Cost" %}</th>{% endif %}</tr></thead><tbody>
+{% for p in poles %}<tr><td><a href="{% url 'pole_detail' p.pk %}">{{ p.serial_no }}</a></td><td>{{ p.pole_model.code }}</td><td>{{ p.get_status_display }}</td>{% if show_costs %}<td class="num">{{ p.unit_cost|fcfa }}</td>{% endif %}</tr>{% endfor %}
+</tbody></table></div></div>
+{% endif %}
+{% endblock %}
