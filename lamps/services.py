@@ -1,5 +1,4 @@
 """Loading the RoadSmart ranges and storing lamp photos (resized, kept in the database)."""
-import io
 import logging
 import threading
 import urllib.request
@@ -7,13 +6,12 @@ import urllib.request
 from django.conf import settings
 from django.core.cache import cache
 from django.db import close_old_connections, connection, transaction
-from PIL import Image, UnidentifiedImageError
+
+from core.images import PhotoError, normalise
 
 from .models import LampPhoto, LampSeries, LampVariant
 from .roadsmart import SERIES
 
-MAX_SIDE = 1600
-MAX_UPLOAD = 15 * 1024 * 1024
 # A usual browser identity and the manufacturer's own site as referrer: some image servers refuse other requests.
 USER_AGENT = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) "
               "Version/18.0 Safari/605.1.15")
@@ -21,10 +19,6 @@ REFERER = "https://www.roadsmartsolar.com/"
 FETCH_RUNNING_KEY = "lamps:photo-fetch-running"
 AUTO_FETCH_KEY = "lamps:photo-auto-fetch"
 log = logging.getLogger(__name__)
-
-
-class PhotoError(Exception):
-    pass
 
 
 LAMP_CATEGORY = "LAMP"
@@ -95,30 +89,8 @@ def _load_catalogue(data=SERIES):
     return n_series, n_variants
 
 
-def _normalise(raw):
-    """Any common image (JPEG, PNG, WebP, HEIC is not supported) -> JPEG, longest side <= 1600 px."""
-    if len(raw) > MAX_UPLOAD:
-        raise PhotoError("too large")
-    try:
-        img = Image.open(io.BytesIO(raw))
-        img.load()
-    except (UnidentifiedImageError, OSError) as exc:
-        raise PhotoError("not an image") from exc
-    if img.mode in ("RGBA", "LA", "P"):
-        img = img.convert("RGBA")
-        bg = Image.new("RGB", img.size, (255, 255, 255))
-        bg.paste(img, mask=img.split()[-1])
-        img = bg
-    else:
-        img = img.convert("RGB")
-    img.thumbnail((MAX_SIDE, MAX_SIDE))
-    out = io.BytesIO()
-    img.save(out, "JPEG", quality=82, optimize=True, progressive=True)
-    return out.getvalue(), img.size
-
-
 def add_photo(series, raw, *, caption="", source_url="", variant=None):
-    data, (w, h) = _normalise(raw)
+    data, (w, h) = normalise(raw)
     last = series.photos.order_by("-position").first()
     return LampPhoto.objects.create(series=series, variant=variant, data=data, content_type="image/jpeg",
                                     width=w, height=h, caption=caption[:200], source_url=source_url,

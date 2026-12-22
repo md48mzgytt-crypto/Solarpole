@@ -7,10 +7,12 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from core.pdf import pdf_response
 from core.models import DocumentSequence
 from core.permissions import admin_required
 from core.views import search_q
 
+from . import documents
 from .forms import InventoryCountForm, InventoryLineFormSet, LocationForm, MovementForm
 from .models import InventoryCount, Location, MovementKind, StockMovement
 from .services import StockError, adjust, post_in, post_out, prepare_inventory, transfer, validate_inventory
@@ -153,4 +155,4 @@ def inventory_detail(request, pk):
 
 def inventory_print(request, pk):
     count = get_object_or_404(InventoryCount.objects.select_related("location"), pk=pk)
-    return render(request, "stock/inventory_print.html", {"count": count, "lines": count.lines.select_related("item")})
+    return pdf_response(documents.count_sheet, count)

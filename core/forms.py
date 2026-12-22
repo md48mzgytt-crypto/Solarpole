@@ -2,6 +2,7 @@ from django import forms
 from django.contrib.auth.forms import AuthenticationForm
 from django.utils.translation import gettext_lazy as _
 
+from .images import PhotoError, normalise
 from .models import CompanySettings
 
 
@@ -17,12 +18,18 @@ class CompanySettingsForm(forms.ModelForm):
     logo = forms.ImageField(label=_("Logo"), required=False,
                             help_text=_("PNG or JPG, at most 500 KB. Shown on printed documents."))
     remove_logo = forms.BooleanField(label=_("Remove the logo"), required=False)
+    stamp = forms.ImageField(label=_("Company stamp"), required=False,
+                             help_text=_("Photo or scan of the stamp on white paper. Printed at the bottom of every invoice."))
+    remove_stamp = forms.BooleanField(label=_("Remove the stamp (to stamp invoices by hand)"), required=False)
 
     class Meta:
         model = CompanySettings
-        fields = ["company_name", "address", "phone", "email", "niu", "rccm", "allow_negative_stock",
-                  "operators_see_costs"]
-        widgets = {"address": forms.Textarea(attrs={"rows": 3})}
+        fields = ["company_name", "address", "phone", "email", "contact_name", "niu", "rccm",
+                  "activity", "city", "invoice_start",
+                  "payment_terms", "quote_validity", "payment_method", "transport_mode", "origin_country",
+                  "bank_name", "bank_swift", "bank_code", "bank_account", "bank_account_name", "bank_iban",
+                  "allow_negative_stock", "operators_see_costs"]
+        widgets = {"address": forms.Textarea(attrs={"rows": 3}), "activity": forms.Textarea(attrs={"rows": 3})}
 
     def clean_logo(self):
         f = self.cleaned_data.get("logo")
@@ -30,8 +37,21 @@ class CompanySettingsForm(forms.ModelForm):
             raise forms.ValidationError(_("The logo is too large (500 KB maximum)."))
         return f
 
+    def clean_stamp(self):
+        f = self.cleaned_data.get("stamp")
+        if not f:
+            return None
+        try:
+            return normalise(f.read(), max_side=800, whiten=True)[0]
+        except PhotoError:
+            raise forms.ValidationError(_("Choose a photo (JPG or PNG, 15 MB maximum)."))
+
     def save(self, commit=True):
         obj = super().save(commit=False)
+        if self.cleaned_data.get("remove_stamp"):
+            obj.stamp_data = None
+        elif self.cleaned_data.get("stamp"):
+            obj.stamp_data = self.cleaned_data["stamp"]
         f = self.cleaned_data.get("logo")
         if self.cleaned_data.get("remove_logo"):
             obj.logo_data, obj.logo_type = None, ""

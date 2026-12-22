@@ -66,6 +66,9 @@ class SalesOrder(models.Model):
     delivery_address = models.TextField(_("delivery address / site"), blank=True)
     status = models.CharField(_("status"), max_length=10, choices=STATUS_CHOICES, default=DRAFT)
     notes = models.TextField(_("notes"), blank=True)
+    # Given once, when the invoice is created; never changed afterwards.
+    invoice_number = models.CharField(_("invoice number"), max_length=30, blank=True, editable=False)
+    invoice_date = models.DateField(_("invoice date"), null=True, blank=True, editable=False)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -111,11 +114,23 @@ class SalesOrder(models.Model):
     def can_deliver(self):
         return self.status in (self.CONFIRMED, self.PARTIAL)
 
+    @property
+    def can_cancel(self):
+        """Nothing has left the stock yet. (An order of services only is 'delivered' as soon as it is confirmed.)"""
+        return (self.status in (self.DRAFT, self.CONFIRMED)
+                or (self.status == self.DELIVERED
+                    and not self.deliveries.filter(status=Delivery.VALIDATED).exists()))
+
+    @property
+    def can_invoice(self):
+        return not self.invoice_number and self.status in (self.CONFIRMED, self.PARTIAL, self.DELIVERED)
+
     def refresh_status(self):
+        """Services (installation, transport…) are not delivered from stock: only the goods count."""
         if self.status in (self.CANCELLED, self.CLOSED, self.DRAFT):
             return
-        lines = list(self.lines.all())
-        if lines and all(line.delivered_qty >= line.quantity for line in lines):
+        lines = [line for line in self.lines.all() if not line.is_service]
+        if all(line.delivered_qty >= line.quantity for line in lines):
             self.status = self.DELIVERED
         elif any(line.delivered_qty > 0 for line in lines):
             self.status = self.PARTIAL
@@ -130,6 +145,7 @@ class SalesOrderLine(models.Model):
                                    null=True, blank=True, related_name="+")
     item = models.ForeignKey(Item, verbose_name=_("item (lamp, panel, kit…)"), on_delete=models.PROTECT,
                              null=True, blank=True, related_name="+")
+    service = models.CharField(_("service (installation, transport…)"), max_length=200, blank=True)
     quantity = models.DecimalField(_("quantity"), max_digits=12, decimal_places=3)
     unit_price = models.DecimalField(_("unit price (FCFA)"), max_digits=14, decimal_places=0)
 
@@ -139,11 +155,16 @@ class SalesOrderLine(models.Model):
         ordering = ["id"]
 
     def __str__(self):
-        return self.product_code
+        return self.product_code or self.service
 
     @property
     def is_pole(self):
         return self.pole_model_id is not None
+
+    @property
+    def is_service(self):
+        """Work or transport that is invoiced but never leaves the stock."""
+        return self.pole_model_id is None and self.item_id is None
 
     @property
     def product(self):
@@ -155,11 +176,17 @@ class SalesOrderLine(models.Model):
         return p.code if p else ""
 
     @property
+    def product_name(self):
+        return self.service if self.is_service else self.product.name
+
+    @property
     def amount(self):
         return self.quantity * self.unit_price
 
     @property
     def delivered_qty(self):
+        if self.is_service:
+            return self.quantity if self.order.status == SalesOrder.DELIVERED else ZERO
         return (self.delivery_lines.filter(delivery__status=Delivery.VALIDATED)
                 .aggregate(t=Sum("quantity"))["t"] or ZERO)
 

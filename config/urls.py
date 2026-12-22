@@ -34,6 +34,9 @@ urlpatterns = [
     path("pole-models/<int:pk>/", cat.pole_model_edit, name="pole_model_edit"),
     path("pole-models/<int:pk>/copy/", cat.pole_model_copy, name="pole_model_copy"),
 
+    path("pole-models/<int:pk>/photo/", cat.pole_photo, name="pole_photo"),
+    path("pole-models/<int:pk>/photo/upload/", cat.pole_photo_upload, name="pole_photo_upload"),
+
     path("lamps/", lmp.lamp_catalogue, name="lamp_catalogue"),
     path("lamps/new/", lmp.lamp_edit, name="lamp_new"),
     path("lamps/load-roadsmart/", lmp.lamp_load_catalogue, name="lamp_load_catalogue"),
@@ -104,12 +107,15 @@ urlpatterns = [
     path("sales/<int:pk>/", sal.sale_detail, name="sale_detail"),
     path("sales/<int:pk>/edit/", sal.sale_edit, name="sale_edit"),
     path("sales/<int:pk>/print/", sal.sale_print, name="sale_print"),
+    path("sales/<int:pk>/proforma/", sal.sale_proforma, name="sale_proforma"),
+    path("sales/<int:pk>/invoice/", sal.sale_invoice, name="sale_invoice"),
     path("sales/<int:pk>/<str:action>/", sal.sale_action, name="sale_action"),
     path("sales/deliveries/", sal.delivery_list, name="delivery_list"),
     path("sales/deliveries/<int:pk>/", sal.delivery_detail, name="delivery_detail"),
     path("sales/deliveries/<int:pk>/print/", sal.delivery_print, name="delivery_print"),
 
     path("logo/", core.company_logo, name="company_logo"),
+    path("settings/stamp/", core.company_stamp, name="company_stamp"),
     path("healthz/", core.healthz, name="healthz"),
     path("settings/backup/", core.download_backup, name="download_backup"),
     path("settings/activity/", core.activity_log, name="activity_log"),

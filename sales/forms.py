@@ -116,7 +116,7 @@ class SalesOrderLineForm(forms.ModelForm):
 
     class Meta:
         model = SalesOrderLine
-        fields = ["pole_model", "item", "quantity", "unit_price"]
+        fields = ["pole_model", "item", "service", "quantity", "unit_price"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -152,10 +152,11 @@ class SalesOrderLineForm(forms.ModelForm):
         if self.cleaned_data.get("DELETE"):
             return data
         pole, item = data.get("pole_model"), data.get("item")
-        if pole and item:
-            raise forms.ValidationError(_("Choose either a pole model or an item on each line, not both."))
-        if not pole and not item and not self.errors.get("item") and (data.get("quantity") or data.get("unit_price")):
-            raise forms.ValidationError(_("Choose a pole model or an item."))
+        service = data["service"] = " ".join((data.get("service") or "").split())
+        if sum(bool(x) for x in (pole, item, service)) > 1:
+            raise forms.ValidationError(_("Fill in only one box on each line: a pole model, an item or a service."))
+        if not pole and not item and not service and not self.errors.get("item") and (data.get("quantity") or data.get("unit_price")):
+            raise forms.ValidationError(_("Enter a pole model, an item or a service."))
         qty = data.get("quantity")
         if qty is not None and qty <= 0:
             self.add_error("quantity", _("Quantity must be greater than zero."))
