@@ -1,6 +1,6 @@
 """
 The company's invoice: logo and activity at the top, "DOIT" with the customer's name, a table with blue
-headings, NET A PAYER, the amount in words, room for the stamp, and the company's details at the foot.
+headings, NET A PAYER, the amount in words, the stamp, and the company's details at the foot.
 """
 import io
 from dataclasses import dataclass
@@ -141,6 +141,15 @@ def _table(doc):
         ("TOPPADDING", (0, 1), (-1, -1), 6), ("BOTTOMPADDING", (0, 1), (-1, -1), 8)])
 
 
+def _stamp(doc, company):
+    """The company stamp, bottom right; an empty space without one, or on a cancelled invoice."""
+    image = picture(company.stamp_data, 42 * mm, 42 * mm, pixels=800) if company.stamp_data and not doc.stamp else None
+    if image is None:
+        return Spacer(1, 42 * mm)
+    image.hAlign = "RIGHT"
+    return image
+
+
 def render_invoice(doc):
     """The invoice as PDF bytes."""
     company = CompanySettings.get()
@@ -168,10 +177,10 @@ def render_invoice(doc):
                  style=[("LINEABOVE", (0, 0), (-1, 0), 1.2, PURPLE), ("LINEBELOW", (0, 0), (-1, 0), 1.2, ORANGE)])
     story = [
         _letterhead(company), Spacer(1, 4 * mm), rule, Spacer(1, 8 * mm), *_customer(doc), _table(doc),
-        # The empty space keeps the stamp and signature on the same page as the amount.
+        # The stamp, or the empty space to stamp by hand, stays on the same page as the amount.
         KeepTogether([Spacer(1, 8 * mm),
                       Paragraph(f"Arrêté la présente facture à la somme de <b>{words}</b>", text_style(FONT, SIZE)),
-                      Spacer(1, 45 * mm)]),
+                      Spacer(1, 4 * mm), _stamp(doc, company)]),
     ]
     out = io.BytesIO()
     template = BaseDocTemplate(out, pagesize=A4, title=clean(f"{doc.title} {doc.number}"),

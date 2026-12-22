@@ -11,8 +11,9 @@ class PhotoError(Exception):
     pass
 
 
-def normalise(raw, max_side=MAX_SIDE):
-    """Any common image (JPEG, PNG, WebP; HEIC is not supported) -> (JPEG bytes, (width, height))."""
+def normalise(raw, max_side=MAX_SIDE, whiten=False):
+    """Any common image (JPEG, PNG, WebP; HEIC is not supported) -> (JPEG bytes, (width, height)).
+    `whiten` turns the almost white paper of a scan into pure white."""
     if len(raw) > MAX_UPLOAD:
         raise PhotoError("too large")
     try:
@@ -28,6 +29,8 @@ def normalise(raw, max_side=MAX_SIDE):
     else:
         img = img.convert("RGB")
     img.thumbnail((max_side, max_side))
+    if whiten:
+        img = img.point(lambda v: min(255, round(v * 255 / 235)))
     out = io.BytesIO()
     img.save(out, "JPEG", quality=82, optimize=True, progressive=True)
     return out.getvalue(), img.size

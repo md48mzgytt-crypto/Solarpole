@@ -90,7 +90,7 @@ msgstr "Ajustement : retirer une quantité"
 msgid "Administration"
 msgstr "Administration"
 
-#: core/models.py:89
+#: core/models.py:90
 msgid "Administrator"
 msgstr "Administrateur"
 
@@ -206,7 +206,7 @@ msgstr "Annuler la commande"
 msgid "Cancel this order?"
 msgstr "Annuler cette commande ?"
 
-#: core/models.py:187 production/models.py:75 purchasing/models.py:143
+#: core/models.py:188 production/models.py:75 purchasing/models.py:143
 #: purchasing/models.py:258 purchasing/models.py:60 sales/models.py:204
 #: sales/models.py:58
 msgid "Cancelled"
@@ -271,7 +271,7 @@ msgstr "Soldée"
 msgid "Code"
 msgstr "Code"
 
-#: core/models.py:74 templates/base.html:71 templates/core/settings.html:2
+#: core/models.py:75 templates/base.html:71 templates/core/settings.html:2
 #: templates/core/settings.html:3
 msgid "Company settings"
 msgstr "Paramètres société"
@@ -454,7 +454,7 @@ msgstr "Fret"
 msgid "French"
 msgstr "Français"
 
-#: core/forms.py:52
+#: core/forms.py:69
 msgid "From"
 msgstr "Du"
 
@@ -581,7 +581,7 @@ msgstr "Derniers mouvements"
 msgid "Lead time (days)"
 msgstr "Délai (jours)"
 
-#: core/models.py:62
+#: core/models.py:63
 msgid "Leave off: an issue larger than the stock available is refused."
 msgstr ""
 "Laisser désactivé : une sortie supérieure au stock disponible est refusée."
@@ -864,7 +864,7 @@ msgstr "Stock initial (avec coût unitaire)"
 msgid "Opening stock needs a unit cost."
 msgstr "Le stock initial nécessite un coût unitaire."
 
-#: core/models.py:89
+#: core/models.py:90
 msgid "Operator"
 msgstr "Opérateur"
 
@@ -1124,7 +1124,7 @@ msgid "Return to supplier"
 msgstr "Retour fournisseur"
 
 #: templates/catalogue/item_form.html:18
-#: templates/catalogue/pole_designer.html:11 templates/core/settings.html:10
+#: templates/catalogue/pole_designer.html:11 templates/core/settings.html:11
 #: templates/lamps/form.html:32 templates/lamps/photos.html:20
 #: templates/production/bom.html:26
 #: templates/purchasing/pole_import_form.html:30
@@ -1310,7 +1310,7 @@ msgstr "Cette commande ne peut pas être réceptionnée dans son statut actuel."
 msgid "This receipt is already validated."
 msgstr "Cette réception est déjà validée."
 
-#: core/forms.py:53
+#: core/forms.py:70
 msgid "To"
 msgstr "Au"
 
@@ -1465,7 +1465,7 @@ msgstr "actif"
 msgid "address"
 msgstr "adresse"
 
-#: core/models.py:61
+#: core/models.py:62
 msgid "allow negative stock"
 msgstr "autoriser le stock négatif"
 
@@ -1499,7 +1499,7 @@ msgstr "code"
 msgid "company name"
 msgstr "raison sociale"
 
-#: core/models.py:70 core/models.py:71
+#: core/models.py:71 core/models.py:72
 msgid "company settings"
 msgstr "paramètres société"
 
@@ -1527,7 +1527,7 @@ msgstr "devise"
 msgid "customs duties (FCFA)"
 msgstr "droits de douane (FCFA)"
 
-#: core/models.py:191 stock/models.py:53
+#: core/models.py:192 stock/models.py:53
 msgid "date"
 msgstr "date"
 
@@ -1630,7 +1630,7 @@ msgstr "kilogramme"
 msgid "landed unit cost (FCFA)"
 msgstr "coût de revient unitaire (FCFA)"
 
-#: core/models.py:93
+#: core/models.py:94
 msgid "language"
 msgstr "langue"
 
@@ -1805,7 +1805,7 @@ msgstr "référence"
 msgid "reorder quantity"
 msgstr "quantité de réapprovisionnement"
 
-#: core/models.py:92
+#: core/models.py:93
 msgid "role"
 msgstr "rôle"
 
@@ -1908,15 +1908,15 @@ msgstr "prix unitaire"
 msgid "unit price (order currency)"
 msgstr "prix unitaire (devise de la commande)"
 
-#: core/models.py:192 core/models.py:194 stock/models.py:64
+#: core/models.py:193 core/models.py:195 stock/models.py:64
 msgid "user"
 msgstr "utilisateur"
 
-#: core/models.py:96
+#: core/models.py:97
 msgid "user profile"
 msgstr "profil utilisateur"
 
-#: core/models.py:97
+#: core/models.py:98
 msgid "user profiles"
 msgstr "profils utilisateurs"
 
@@ -3488,11 +3488,11 @@ msgstr "6 mois"
 msgid "no stock item"
 msgstr "hors stock"
 
-#: templates/core/settings.html:16
+#: templates/core/settings.html:17
 msgid "Download"
 msgstr "Télécharger"
 
-#: templates/core/settings.html:15
+#: templates/core/settings.html:16
 msgid ""
 "Downloads a complete copy of all records (items, stock, purchases, "
 "production, poles, users). Keep one copy a week outside the server, e.g. on "
@@ -3503,19 +3503,19 @@ msgstr ""
 "hors du serveur, par exemple sur une clé USB ou dans un espace de stockage "
 "en ligne."
 
-#: templates/core/settings.html:14
+#: templates/core/settings.html:15
 msgid "Full backup of the data"
 msgstr "Sauvegarde complète des données"
 
-#: core/forms.py:17
+#: core/forms.py:18
 msgid "Logo"
 msgstr "Logo"
 
-#: core/forms.py:18
+#: core/forms.py:19
 msgid "PNG or JPG, at most 500 KB. Shown on printed documents."
 msgstr "PNG ou JPG, 500 Ko maximum. Affiché sur les documents imprimés."
 
-#: core/forms.py:19
+#: core/forms.py:20
 msgid "Remove the logo"
 msgstr "Supprimer le logo"
 
@@ -3526,7 +3526,7 @@ msgstr ""
 "COPIE DE TEST — données de démonstration, remises à zéro à chaque mise à "
 "jour. Ne saisissez pas de vraies données ici."
 
-#: core/forms.py:33
+#: core/forms.py:37
 msgid "The logo is too large (500 KB maximum)."
 msgstr "Le logo est trop lourd (500 Ko maximum)."
 
@@ -4495,7 +4495,7 @@ msgstr ""
 msgid "Total value of finished poles ready to sell"
 msgstr "Valeur totale des poteaux finis prêts à vendre"
 
-#: core/models.py:65
+#: core/models.py:66
 msgid "operators can see costs and amounts"
 msgstr "les opérateurs peuvent voir les coûts et montants"
 
@@ -4503,7 +4503,7 @@ msgstr "les opérateurs peuvent voir les coûts et montants"
 msgid "ready to sell"
 msgstr "prêts à vendre"
 
-#: core/models.py:66
+#: core/models.py:67
 msgid ""
 "Leave off: only administrators see costs, stock values, margins, supplier "
 "invoices and analytics."
@@ -4668,15 +4668,15 @@ msgstr "Tous les types"
 msgid "All users"
 msgstr "Tous les utilisateurs"
 
-#: core/models.py:187
+#: core/models.py:188
 msgid "Changed"
 msgstr "Modifié"
 
-#: core/models.py:187
+#: core/models.py:188
 msgid "Created"
 msgstr "Créé"
 
-#: core/models.py:187
+#: core/models.py:188
 msgid "Deleted"
 msgstr "Supprimé"
 
@@ -4706,15 +4706,15 @@ msgstr ""
 msgid "Locked usernames"
 msgstr "Identifiants bloqués"
 
-#: core/models.py:188
+#: core/models.py:189
 msgid "Logged in"
 msgstr "Connexion"
 
-#: core/models.py:188
+#: core/models.py:189
 msgid "Login locked"
 msgstr "Connexion bloquée"
 
-#: core/models.py:188
+#: core/models.py:189
 msgid "Login unlocked"
 msgstr "Connexion débloquée"
 
@@ -4734,12 +4734,12 @@ msgstr "Élément ou utilisateur"
 msgid "System"
 msgstr "Système"
 
-#: core/views.py:198
+#: core/views.py:210
 #, python-format
 msgid "The username %(name)s can log in again."
 msgstr "L'identifiant %(name)s peut de nouveau se connecter."
 
-#: core/forms.py:77
+#: core/forms.py:94
 #, python-format
 msgid ""
 "Too many wrong passwords. This username is locked for %(minutes)s minutes."
@@ -4765,47 +4765,47 @@ msgstr "Débloquer"
 msgid "Yes"
 msgstr "Oui"
 
-#: core/models.py:195
+#: core/models.py:196
 msgid "action"
 msgstr "action"
 
-#: core/models.py:203
+#: core/models.py:204
 msgid "activity log"
 msgstr "journal d'activité"
 
-#: core/models.py:202
+#: core/models.py:203
 msgid "activity log entry"
 msgstr "ligne du journal d'activité"
 
-#: core/models.py:199
+#: core/models.py:200
 msgid "changes"
 msgstr "modifications"
 
-#: core/models.py:161
+#: core/models.py:162
 msgid "last address"
 msgstr "dernière adresse"
 
-#: core/models.py:159
+#: core/models.py:160
 msgid "last wrong password"
 msgstr "dernier mot de passe erroné"
 
-#: core/models.py:160
+#: core/models.py:161
 msgid "locked until"
 msgstr "bloqué jusqu'au"
 
-#: core/models.py:164
+#: core/models.py:165
 msgid "login lock"
 msgstr "blocage de connexion"
 
-#: core/models.py:165
+#: core/models.py:166
 msgid "login locks"
 msgstr "blocages de connexion"
 
-#: core/models.py:198
+#: core/models.py:199
 msgid "record"
 msgstr "élément"
 
-#: core/models.py:196
+#: core/models.py:197
 msgid "record type"
 msgstr "type d'élément"
 
@@ -4814,11 +4814,11 @@ msgstr "type d'élément"
 msgid "until %(until)s · address %(ip)s"
 msgstr "jusqu'au %(until)s · adresse %(ip)s"
 
-#: core/models.py:156
+#: core/models.py:157
 msgid "username"
 msgstr "identifiant"
 
-#: core/models.py:157
+#: core/models.py:158
 msgid "wrong passwords"
 msgstr "mots de passe erronés"
 
@@ -5106,7 +5106,7 @@ msgstr "Code banque"
 msgid "CANCELLED"
 msgstr "ANNULÉE"
 
-#: catalogue/views.py:178
+#: catalogue/views.py:178 core/forms.py:47
 msgid "Choose a photo (JPG or PNG, 15 MB maximum)."
 msgstr "Choisissez une photo (JPG ou PNG, 15 Mo maximum)."
 
@@ -5369,6 +5369,25 @@ msgid ""
 msgstr ""
 "Pour continuer votre propre numérotation : si votre dernière facture est la "
 "120, mettez 121. Un numéro n'est jamais utilisé deux fois."
+
+#: core/forms.py:21 templates/core/settings.html:10
+msgid "Company stamp"
+msgstr "Cachet de la société"
+
+#: core/forms.py:22
+msgid ""
+"Photo or scan of the stamp on white paper. Printed at the bottom of every "
+"invoice."
+msgstr ""
+"Photo ou scan du cachet sur papier blanc. Imprimé au bas de chaque facture."
+
+#: core/forms.py:23
+msgid "Remove the stamp (to stamp invoices by hand)"
+msgstr "Retirer le cachet (pour tamponner les factures à la main)"
+
+#: core/models.py:60
+msgid "company stamp"
+msgstr "cachet de la société"
 
 #~ msgid "INVOICE No."
 #~ msgstr "FACTURE N°"

@@ -141,6 +141,18 @@ def company_logo(request):
     return resp
 
 
+@admin_required
+def company_stamp(request):
+    """Only shown to administrators, on the settings page."""
+    from django.http import Http404, HttpResponse
+    obj = CompanySettings.get()
+    if not obj.stamp_data:
+        raise Http404
+    resp = HttpResponse(bytes(obj.stamp_data), content_type="image/jpeg")
+    resp["Cache-Control"] = "private, no-store"
+    return resp
+
+
 def search_q(qs, q, fields):
     if not q:
         return qs

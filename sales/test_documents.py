@@ -19,9 +19,9 @@ from .models import SalesOrder
 from .tests import SalesTestBase
 
 
-def png():
+def png(colour="blue"):
     out = io.BytesIO()
-    Image.new("RGB", (40, 60), "blue").save(out, "PNG")
+    Image.new("RGB", (40, 60), colour).save(out, "PNG")
     return out.getvalue()
 
 
@@ -77,6 +77,29 @@ class DocumentTests(DocumentTestBase):
         self.assertEqual(doc.customer, self.customer.name)
         self.assertEqual(doc.rows[0], ["Tête LED 30 W", "5", "60\xa0000", "300\xa0000"])
         self.assertEqual(doc.total, 350000)
+
+    def test_stamp_printed_on_valid_invoices_only(self):
+        def images(order):
+            return documents.invoice(order).render().count(b"/Subtype /Image")
+        so = services.create_invoice(self.make_order(poles=0))
+        self.assertEqual(images(so), 1)  # the logo
+        CompanySettings.objects.update(stamp_data=png("red"))  # a PDF stores two identical pictures only once
+        self.assertEqual(images(so), 2)
+        self.assertEqual(images(services.cancel(so)), 1)
+
+    def test_stamp_added_and_removed_in_company_settings(self):
+        url, page = reverse("company_stamp"), reverse("company_settings")
+        data = {"company_name": "Société Exemple", "invoice_start": 1}
+        UserProfile.objects.update_or_create(user=self.user, defaults={"role": UserProfile.ADMIN})
+        self.client.post(page, {**data, "stamp": SimpleUploadedFile("s.png", png(), "image/png")})
+        self.assertEqual(self.client.get(url)["Content-Type"], "image/jpeg")
+        self.client.post(page, data)  # saving other details keeps the stamp
+        self.assertTrue(CompanySettings.get().stamp_data)
+        UserProfile.objects.filter(user=self.user).update(role=UserProfile.OPERATOR)
+        self.assertNotEqual(self.client.get(url).status_code, 200)
+        UserProfile.objects.filter(user=self.user).update(role=UserProfile.ADMIN)
+        self.client.post(page, {**data, "remove_stamp": "on"})
+        self.assertFalse(CompanySettings.get().stamp_data)
 
     def test_amount_in_words(self):
         for amount, words in [

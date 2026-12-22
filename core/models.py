@@ -57,6 +57,7 @@ class CompanySettings(models.Model):
     logo_data = models.BinaryField(_("logo"), blank=True, null=True, editable=False)
     logo_type = models.CharField(max_length=50, blank=True, editable=False)
     logo_version = models.PositiveIntegerField(default=0, editable=False)
+    stamp_data = models.BinaryField(_("company stamp"), blank=True, null=True, editable=False)  # JPEG
     allow_negative_stock = models.BooleanField(
         _("allow negative stock"), default=False,
         help_text=_("Leave off: an issue larger than the stock available is refused."),

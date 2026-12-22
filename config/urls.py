@@ -115,6 +115,7 @@ urlpatterns = [
     path("sales/deliveries/<int:pk>/print/", sal.delivery_print, name="delivery_print"),
 
     path("logo/", core.company_logo, name="company_logo"),
+    path("settings/stamp/", core.company_stamp, name="company_stamp"),
     path("healthz/", core.healthz, name="healthz"),
     path("settings/backup/", core.download_backup, name="download_backup"),
     path("settings/activity/", core.activity_log, name="activity_log"),
