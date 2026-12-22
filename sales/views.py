@@ -11,11 +11,12 @@ from django.views.decorators.http import require_POST
 
 from catalogue.models import Item, PoleModel
 from core.models import DocumentSequence, is_admin
+from core.pdf import pdf_response
 from core.views import search_q
 from production.models import FinishedPole
 from stock.services import StockError
 
-from . import services
+from . import documents, services
 from .forms import CustomerForm, CustomerPaymentForm, DeliverForm, DeliveryForm, SalesOrderForm, SOLineFormSet
 from .models import Customer, Delivery, SalesOrder
 
@@ -114,7 +115,7 @@ def sale_detail(request, pk):
     order = get_object_or_404(SalesOrder.objects.select_related("customer", "created_by"), pk=pk)
     lines = list(order.lines.select_related("pole_model", "item"))
     for line in lines:
-        line.in_stock = (services.available_poles(line.pole_model).count() if line.is_pole
+        line.in_stock = None if line.is_service else (services.available_poles(line.pole_model).count() if line.is_pole
                          else line.item.stock_qty())
     return render(request, "sales/sale_detail.html", {
         "order": order, "lines": lines, "deliveries": order.deliveries.select_related("location"),
@@ -140,6 +141,9 @@ def sale_action(request, pk, action):
         elif action == "close":
             services.close(order)
             messages.success(request, _("Order closed; the remaining quantities will not be delivered."))
+        elif action == "create-invoice":
+            order = services.create_invoice(order)
+            messages.success(request, _("Invoice %(n)s created.") % {"n": order.invoice_number})
         elif action == "deliver":
             form = DeliverForm(request.POST)
             if form.is_valid():
@@ -164,11 +168,24 @@ def sale_action(request, pk, action):
     return redirect("sale_detail", pk=pk)
 
 
+def _order_for_document(pk):
+    return get_object_or_404(SalesOrder.objects.select_related("customer"), pk=pk)
+
+
 def sale_print(request, pk):
-    order = get_object_or_404(SalesOrder.objects.select_related("customer"), pk=pk)
-    return render(request, "sales/sale_print.html", {
-        "order": order, "lines": order.lines.select_related("pole_model", "item"),
-    })
+    return pdf_response(documents.confirmation, _order_for_document(pk))
+
+
+def sale_proforma(request, pk):
+    return pdf_response(documents.proforma, _order_for_document(pk))
+
+
+def sale_invoice(request, pk):
+    order = _order_for_document(pk)
+    if not order.invoice_number:
+        messages.error(request, _("This order has no invoice yet."))
+        return redirect("sale_detail", pk=pk)
+    return pdf_response(documents.invoice, order)
 
 
 # --- Delivery notes ----------------------------------------------------------
@@ -255,5 +272,4 @@ def delivery_detail(request, pk):
 
 def delivery_print(request, pk):
     delivery = get_object_or_404(Delivery.objects.select_related("order__customer", "location"), pk=pk)
-    lines = delivery.lines.select_related("so_line__pole_model", "so_line__item").prefetch_related("poles")
-    return render(request, "sales/delivery_print.html", {"delivery": delivery, "lines": lines})
+    return pdf_response(documents.delivery_note, delivery)

@@ -3,13 +3,16 @@
 {% block heading %}{% translate "Sales order" %} {{ order.number }}{% endblock %}
 {% block subheading %}<div class="small text-muted"><a href="{% url 'customer_detail' order.customer_id %}">{{ order.customer }}</a> · {{ order.date|date:"d/m/Y" }} · {% include "partials/status.html" with status=order.status label=order.get_status_display %}</div>{% endblock %}
 {% block actions %}
-<a href="{% url 'sale_print' order.pk %}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer"></i> {% translate "Print" %}</a>
+<a href="{% url 'sale_proforma' order.pk %}" target="_blank" class="btn btn-sm btn-outline-primary no-prefetch"><i class="bi bi-file-earmark-pdf"></i> {% translate "Pro forma" %}</a>
+{% if order.invoice_number %}<a href="{% url 'sale_invoice' order.pk %}" target="_blank" class="btn btn-sm btn-outline-primary no-prefetch"><i class="bi bi-file-earmark-pdf"></i> {% translate "Invoice" %} {{ order.invoice_number }}</a>
+{% elif order.can_invoice %}<form method="post" action="{% url 'sale_action' order.pk 'create-invoice' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-primary"><i class="bi bi-receipt"></i> {% translate "Create the invoice" %}</button></form>{% endif %}
+{% if order.status != "draft" %}<a href="{% url 'sale_print' order.pk %}" target="_blank" class="btn btn-sm btn-outline-secondary no-prefetch"><i class="bi bi-file-earmark-pdf"></i> {% translate "Order confirmation" %}</a>{% endif %}
 {% if order.is_editable %}
   <a href="{% url 'sale_edit' order.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> {% translate "Edit" %}</a>
   <form method="post" action="{% url 'sale_action' order.pk 'confirm' %}">{% csrf_token %}<button class="btn btn-sm btn-primary"><i class="bi bi-check2-circle"></i> {% translate "Confirm order" %}</button></form>
 {% endif %}
 {% if order.status == "partial" %}<form method="post" action="{% url 'sale_action' order.pk 'close' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-warning" data-confirm="{% translate "Close this order? The remaining quantities will not be delivered." %}" onclick="return confirm(this.dataset.confirm)">{% translate "Close order" %}</button></form>{% endif %}
-{% if user_is_admin and order.status == "draft" or user_is_admin and order.status == "confirmed" %}<form method="post" action="{% url 'sale_action' order.pk 'cancel' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" data-confirm="{% translate "Cancel this order?" %}" onclick="return confirm(this.dataset.confirm)">{% translate "Cancel order" %}</button></form>{% endif %}
+{% if user_is_admin and order.can_cancel %}<form method="post" action="{% url 'sale_action' order.pk 'cancel' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" data-confirm="{% translate "Cancel this order?" %}" onclick="return confirm(this.dataset.confirm)">{% translate "Cancel order" %}</button></form>{% endif %}
 {% endblock %}
 {% block content %}
 {% if order.can_deliver and open_delivery %}
@@ -35,9 +38,9 @@
 </div>
 
 <div class="card mb-3"><div class="table-responsive"><table class="table table-sm mb-0"><thead><tr><th>{% translate "Product" %}</th><th class="num">{% translate "Ordered" %}</th><th class="num">{% translate "Delivered" %}</th><th class="num">{% translate "Remaining" %}</th><th class="num">{% translate "Available now" %}</th><th class="num">{% translate "Unit price" %}</th><th class="num">{% translate "Amount" %}</th></tr></thead><tbody>
-{% for l in lines %}<tr><td>{% if l.is_pole %}<i class="bi bi-lamp text-warning" title="{% translate 'Pole' %}"></i>{% else %}<i class="bi bi-lightbulb text-primary" title="{% translate 'Item' %}"></i>{% endif %} {{ l.product_code }} <span class="text-muted">{{ l.product.name }}</span></td>
+{% for l in lines %}<tr><td>{% if l.is_pole %}<i class="bi bi-lamp text-warning" title="{% translate 'Pole' %}"></i>{% elif l.is_service %}<i class="bi bi-tools text-secondary" title="{% translate 'Service' %}"></i>{% else %}<i class="bi bi-lightbulb text-primary" title="{% translate 'Item' %}"></i>{% endif %} {{ l.product_code }} <span class="text-muted">{{ l.product_name }}</span></td>
 <td class="num">{{ l.quantity|qty }}</td><td class="num">{{ l.delivered_qty|qty }}</td><td class="num">{{ l.remaining_qty|qty }}</td>
-<td class="num {% if l.in_stock < l.remaining_qty %}text-danger{% endif %}">{{ l.in_stock|qty }}</td>
+<td class="num {% if not l.is_service and l.in_stock < l.remaining_qty %}text-danger{% endif %}">{{ l.in_stock|qty }}</td>
 <td class="num">{{ l.unit_price|fcfa }}</td><td class="num">{{ l.amount|fcfa }}</td></tr>{% endfor %}
 <tr class="table-light fw-semibold"><td colspan="6">{% translate "Total" %} (FCFA)</td><td class="num">{{ order.total|fcfa }}</td></tr>
 </tbody></table></div></div>

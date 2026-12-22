@@ -3,7 +3,7 @@
 {% block heading %}{% translate "Purchase order" %} {{ order.number }}{% endblock %}
 {% block subheading %}<div class="small text-muted"><a href="{% url 'supplier_detail' order.supplier_id %}">{{ order.supplier }}</a> · {{ order.date|date:"d/m/Y" }} · {% include "partials/status.html" with status=order.status label=order.get_status_display %}</div>{% endblock %}
 {% block actions %}
-<a href="{% url 'order_print' order.pk %}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer"></i> {% translate "Print" %}</a>
+<a href="{% url 'order_print' order.pk %}" target="_blank" class="btn btn-sm btn-outline-secondary no-prefetch"><i class="bi bi-file-earmark-pdf"></i> PDF</a>
 {% if order.is_editable %}
   <a href="{% url 'order_edit' order.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> {% translate "Edit" %}</a>
   <form method="post" action="{% url 'order_action' order.pk 'send' %}">{% csrf_token %}<button class="btn btn-sm btn-primary"><i class="bi bi-send"></i> {% translate "Mark as sent" %}</button></form>

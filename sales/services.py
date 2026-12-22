@@ -47,13 +47,28 @@ def confirm(order):
         raise StockError(_("Add at least one line before confirming."))
     order.status = SalesOrder.CONFIRMED
     order.save(update_fields=["status"])
+    order.refresh_status()  # an order of services only has nothing to deliver
+    return order
+
+
+@transaction.atomic
+def create_invoice(order):
+    """Gives the order its invoice number (FA-year-number), once."""
+    order = SalesOrder.objects.select_for_update().get(pk=order.pk)
+    if order.invoice_number:
+        return order
+    if not order.can_invoice:
+        raise StockError(_("Confirm the order before creating its invoice. A closed or cancelled order cannot be invoiced."))
+    order.invoice_date = timezone.localdate()
+    order.invoice_number = DocumentSequence.next_number("FA", order.invoice_date)
+    order.save(update_fields=["invoice_number", "invoice_date"])
     return order
 
 
 @transaction.atomic
 def cancel(order):
     order = SalesOrder.objects.select_for_update().get(pk=order.pk)
-    if order.status not in (SalesOrder.DRAFT, SalesOrder.CONFIRMED):
+    if not order.can_cancel:
         raise StockError(_("An order that has been delivered, even partly, cannot be cancelled. Close it instead."))
     for d in order.deliveries.filter(status=Delivery.DRAFT):
         d.status = Delivery.CANCELLED
@@ -86,7 +101,7 @@ def create_delivery(order, user, location):
     )
     for so_line in order.lines.select_related("pole_model", "item"):
         remaining = so_line.remaining_qty
-        if remaining <= 0:
+        if so_line.is_service or remaining <= 0:
             continue
         if so_line.is_pole:
             poles = list(available_poles(so_line.pole_model, exclude_delivery=delivery)[: int(remaining)])

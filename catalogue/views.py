@@ -5,10 +5,13 @@ from django.db import transaction
 from django.db.models import Q
 from django.core.paginator import Paginator
 from django.db.models import F
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
+from django.views.decorators.http import require_POST
 
 from core.forms import DateRangeForm
+from core.images import PhotoError, normalise
 from core.models import is_admin
 from core.permissions import admin_required
 from core.views import items_with_stock, search_q
@@ -17,7 +20,7 @@ from stock.services import stock_by_location, stock_card
 
 from .design import DesignError, parse as parse_design, save as save_design
 from .forms import CategoryForm, ItemForm, PoleModelForm
-from .models import Category, Item, PoleModel, PoleSection
+from .models import Category, Item, PoleModel, PolePhoto, PoleSection
 
 
 def item_list(request):
@@ -152,6 +155,34 @@ def pole_model_edit(request, pk=None):
         "form": form, "pole": pole, "design": design, "tubes": tubes, "paints": paints,
         "labels": designer_labels(), "read_only": read_only, "summary": summary,
     })
+
+
+def pole_photo(request, pk):
+    photo = get_object_or_404(PolePhoto, pole_model_id=pk)
+    response = HttpResponse(bytes(photo.data), content_type="image/jpeg")
+    response["Cache-Control"] = "private, max-age=31536000, immutable"  # the address changes with each new photo
+    return response
+
+
+@admin_required
+@require_POST
+def pole_photo_upload(request, pk):
+    """Photo of the pole model printed on quotes and invoices."""
+    pole = get_object_or_404(PoleModel, pk=pk)
+    upload = request.FILES.get("photo")
+    try:
+        if upload is None:
+            raise PhotoError("no file")
+        data, _size = normalise(upload.read())
+    except PhotoError:
+        messages.error(request, _("Choose a photo (JPG or PNG, 15 MB maximum)."))
+    else:
+        photo = PolePhoto.objects.filter(pole_model=pole).first() or PolePhoto(pole_model=pole, version=0)
+        photo.data = data
+        photo.version += 1
+        photo.save()
+        messages.success(request, _("Photo saved. It will appear on quotes and invoices."))
+    return redirect("pole_model_edit", pk=pk)
 
 
 @admin_required

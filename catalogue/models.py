@@ -175,6 +175,21 @@ class PoleModel(BilingualNameMixin):
         }
 
 
+class PolePhoto(models.Model):
+    """Photo of a pole model, shown on quotes and invoices. Kept in the database so it survives redeploys."""
+
+    pole_model = models.OneToOneField(PoleModel, on_delete=models.CASCADE, related_name="photo")
+    data = models.BinaryField(editable=False)
+    version = models.PositiveIntegerField(default=1, editable=False)
+
+    class Meta:
+        verbose_name = _("pole photo")
+        verbose_name_plural = _("pole photos")
+
+    def __str__(self):
+        return self.pole_model.code
+
+
 class BOMVersion(models.Model):
     """Bill of materials of a pole model. A change creates a new version."""
 

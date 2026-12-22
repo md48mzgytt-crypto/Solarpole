@@ -9,10 +9,12 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from core.models import DocumentSequence, can_see_costs, is_admin
+from core.pdf import pdf_response
 from core.permissions import costs_required
 from core.views import search_q
 from stock.services import StockError
 
+from . import documents
 from .forms import (PoleImportForm, PoleImportLineFormSet, POLineFormSet, PurchaseOrderForm, ReceiptForm, ReceiptLineFormSet, ReceiveForm, SupplierForm,
                     SupplierInvoiceForm, SupplierPaymentForm)
 from .models import PoleImport, PurchaseOrder, Receipt, Supplier, SupplierInvoice
@@ -131,8 +133,8 @@ def order_action(request, pk, action):
 
 
 def order_print(request, pk):
-    order = get_object_or_404(PurchaseOrder.objects.select_related("supplier"), pk=pk)
-    return render(request, "purchasing/order_print.html", {"order": order, "lines": order.lines.select_related("item")})
+    order = get_object_or_404(PurchaseOrder.objects.select_related("supplier", "created_by"), pk=pk)
+    return pdf_response(documents.purchase_order, order)
 
 
 # --- Receipts -------------------------------------------------------------
