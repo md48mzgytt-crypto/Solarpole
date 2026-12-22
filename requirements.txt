@@ -4,6 +4,7 @@ gunicorn>=23.0         # server used online (Linux)
 polib>=1.2
 openpyxl>=3.1
 pillow>=10.4           # logo upload
+reportlab>=4.2         # PDF documents (pro forma, invoice, delivery note…)
 whitenoise>=6.7        # serves CSS/JS/fonts
 dj-database-url>=2.2   # reads DATABASE_URL
 psycopg[binary]>=3.2   # PostgreSQL driver (online database)

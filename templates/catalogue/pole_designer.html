@@ -80,5 +80,11 @@
   </div>
 </div>
 </form>
+{% if pole %}<div class="card mt-3 no-print"><div class="card-header bg-white fw-semibold">{% translate "Photo for quotes and invoices" %}</div><div class="card-body d-flex flex-wrap align-items-center gap-3">
+  {% if pole.photo %}<img src="{% url 'pole_photo' pole.pk %}?v={{ pole.photo.version }}" alt="{{ pole.name }}" class="rounded" style="max-height:120px;max-width:200px">{% else %}<span class="text-muted">{% translate "No photo yet." %}</span>{% endif %}
+  {% if not read_only %}<form method="post" enctype="multipart/form-data" action="{% url 'pole_photo_upload' pole.pk %}" class="d-flex flex-wrap gap-2 align-items-center">{% csrf_token %}
+    <input type="file" name="photo" accept="image/*" required class="form-control w-auto" aria-label="{% translate 'Photo for quotes and invoices' %}">
+    <button class="btn btn-outline-primary"><i class="bi bi-upload"></i> {% translate "Save the photo" %}</button></form>{% endif %}
+</div></div>{% endif %}
 {% endblock %}
 {% block scripts %}<script src="{% static 'js/pole_designer.js' %}"></script><script src="{% static 'js/pole_editor.js' %}"></script>{% endblock %}

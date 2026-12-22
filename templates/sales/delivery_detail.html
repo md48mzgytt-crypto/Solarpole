@@ -2,7 +2,7 @@
 {% block title %}{{ delivery.number }}{% endblock %}
 {% block heading %}{% translate "Delivery note" %} {{ delivery.number }}{% endblock %}
 {% block subheading %}<div class="small text-muted"><a href="{% url 'sale_detail' delivery.order_id %}">{{ delivery.order.number }}</a> · {{ delivery.order.customer }} · {% include "partials/status.html" with status=delivery.status label=delivery.get_status_display %}</div>{% endblock %}
-{% block actions %}<a href="{% url 'delivery_print' delivery.pk %}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-printer"></i> {% translate "Print" %}</a>{% endblock %}
+{% block actions %}<a href="{% url 'delivery_print' delivery.pk %}" target="_blank" class="btn btn-sm btn-outline-secondary no-prefetch"><i class="bi bi-file-earmark-pdf"></i> PDF</a>{% endblock %}
 {% block content %}
 <form method="post">{% csrf_token %}
 {% if editable %}
