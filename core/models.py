@@ -34,6 +34,13 @@ class CompanySettings(models.Model):
     niu = models.CharField(_("tax ID (NIU)"), max_length=50, blank=True)
     rccm = models.CharField(_("trade register (RCCM)"), max_length=50, blank=True)
     contact_name = models.CharField(_("contact person"), max_length=100, blank=True)
+    activity = models.TextField(_("activity line"), blank=True,
+                                help_text=_("Printed under the company name at the top of invoices."))
+    city = models.CharField(_("city"), max_length=60, blank=True, default="Douala",
+                            help_text=_("Written before the date on invoices."))
+    invoice_start = models.PositiveIntegerField(
+        _("next invoice number"), default=1,
+        help_text=_("To continue your own numbering: if your last invoice is 120, enter 121. A number is never used twice."))
     # Terms and bank details printed at the bottom of quotes and invoices; an empty one is not printed.
     payment_terms = models.CharField(_("payment due"), max_length=100, blank=True, default="100% avant expédition")
     quote_validity = models.CharField(_("quote valid for"), max_length=50, blank=True, default="07 jours")
@@ -120,6 +127,15 @@ class DocumentSequence(models.Model):
             seq.last_number += 1
             seq.save(update_fields=["last_number"])
         return f"{prefix}-{year}-{seq.last_number:04d}"
+
+    @classmethod
+    def next_invoice_number(cls):
+        """0121, 0122…: one series that never restarts, beginning at the number given in the company settings."""
+        with transaction.atomic():
+            seq, _created = cls.objects.select_for_update().get_or_create(prefix="FACTURE", year=0)
+            seq.last_number = max(seq.last_number + 1, CompanySettings.get().invoice_start)
+            seq.save(update_fields=["last_number"])
+        return f"{seq.last_number:04d}"
 
 
 def can_see_costs(user):

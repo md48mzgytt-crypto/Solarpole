@@ -3,6 +3,7 @@ from django.utils.translation import gettext as _
 
 from core.models import CompanySettings
 from core.pdf import Column, Document, sales_terms
+from core.pdf_invoice import Invoice
 from core.templatetags.sp import fcfa, qty
 
 from .models import Delivery, SalesOrder
@@ -55,9 +56,12 @@ def proforma(order):
 
 
 def invoice(order):
-    return _priced(order, _("INVOICE"), order.invoice_number, order.invoice_date,
-                   f"{_('INVOICE No.')} {order.invoice_number}  –  {_('Order')} {order.number}",
-                   terms=sales_terms(CompanySettings.get()), totals=_totals(order, payments=True))
+    return Invoice(
+        number=order.invoice_number, date=order.invoice_date, customer=order.customer.name,
+        phone=order.customer.phone, niu=order.customer.niu, total=order.total,
+        rows=[[line.product_name, qty(line.quantity), fcfa(line.unit_price), fcfa(line.amount)]
+              for line in order.lines.select_related("pole_model", "item")],
+        stamp=_("CANCELLED") if order.status == SalesOrder.CANCELLED else "")
 
 
 def confirmation(order):

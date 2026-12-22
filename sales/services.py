@@ -53,14 +53,14 @@ def confirm(order):
 
 @transaction.atomic
 def create_invoice(order):
-    """Gives the order its invoice number (FA-year-number), once."""
+    """Gives the order its invoice number (0121, 0122…), once."""
     order = SalesOrder.objects.select_for_update().get(pk=order.pk)
     if order.invoice_number:
         return order
     if not order.can_invoice:
         raise StockError(_("Confirm the order before creating its invoice. A closed or cancelled order cannot be invoiced."))
     order.invoice_date = timezone.localdate()
-    order.invoice_number = DocumentSequence.next_number("FA", order.invoice_date)
+    order.invoice_number = DocumentSequence.next_invoice_number()
     order.save(update_fields=["invoice_number", "invoice_date"])
     return order
 

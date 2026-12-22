@@ -1,6 +1,6 @@
 """
-The company's document format: one PDF layout shared by every document (pro forma, invoice, order
-confirmation, delivery note, purchase order, count sheet).
+The company's document format: one PDF layout shared by the pro forma, order confirmation, delivery note,
+purchase order and count sheet. The invoice has its own layout: see pdf_invoice.py.
 
 Logo and company name at the top, the document title in a box, the company's details next to the
 customer's or supplier's, a table with grey headings, then the terms, the bank details and the totals,
@@ -61,6 +61,9 @@ class Document:
     signatures: list = field(default_factory=list)
     stamp: str = ""                                 # e.g. "ANNULÉE", printed across the page
 
+    def render(self):
+        return render_pdf(self)
+
 
 def clean(value):
     """Text that the Times fonts can write; a letter they do not have is replaced by the closest one."""
@@ -74,18 +77,18 @@ def clean(value):
     return "".join(out)
 
 
-def _style(font=FONT, size=SIZE, align=0):
+def text_style(font=FONT, size=SIZE, align=0):
     return ParagraphStyle(f"{font}{size}{align}", fontName=font, fontSize=size, leading=size * 1.2, alignment=align)
 
 
-def _p(text, **style):
-    return Paragraph(escape(clean(text)).replace("\n", "<br/>"), _style(**style))
+def paragraph(text, **style):
+    return Paragraph(escape(clean(text)).replace("\n", "<br/>"), text_style(**style))
 
 
-def _labelled(pairs, size=SIZE):
+def labelled(pairs, size=SIZE):
     """'Label : value' lines, without the empty ones."""
     return [Paragraph(f"<b>{escape(clean(label))} :</b> " + escape(clean(value)).replace("\r", "").replace("\n", "<br/>"),
-                      _style(size=size))
+                      text_style(size=size))
             for label, value in pairs if str(value or "").strip()]
 
 
@@ -111,13 +114,13 @@ def picture(data, max_width, max_height, pixels=600):
 
 def _heading(doc, company):
     logo = picture(company.logo_data, 44 * mm, 32 * mm, pixels=900) if company.has_logo else None
-    name = [_p("STE", font=BOLD_ITALIC, size=18, align=TA_CENTER), Spacer(1, 2 * mm),
-            _p(company.company_name, font=BOLD, size=18, align=TA_CENTER)]
-    title = Table([[Paragraph(f"<u>{escape(clean(doc.title))}</u>", _style(BOLD_ITALIC, 15, TA_CENTER))]],
+    name = [paragraph("STE", font=BOLD_ITALIC, size=18, align=TA_CENTER), Spacer(1, 2 * mm),
+            paragraph(company.company_name, font=BOLD, size=18, align=TA_CENTER)]
+    title = Table([[Paragraph(f"<u>{escape(clean(doc.title))}</u>", text_style(BOLD_ITALIC, 15, TA_CENTER))]],
                   colWidths=[54 * mm],
                   style=[("BOX", (0, 0), (-1, -1), 0.6, GREY), ("TOPPADDING", (0, 0), (-1, -1), 5),
                          ("BOTTOMPADDING", (0, 0), (-1, -1), 8)])
-    date = _p(f"{_('Date')} : {doc.date:%d/%m/%Y}", font=BOLD, align=TA_RIGHT)
+    date = paragraph(f"{_('Date')} : {doc.date:%d/%m/%Y}", font=BOLD, align=TA_RIGHT)
     return Table([[logo or "", name, [title, Spacer(1, 9 * mm), date]]],
                  colWidths=[46 * mm, WIDTH - 100 * mm, 54 * mm],
                  style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("VALIGN", (1, 0), (1, 0), "MIDDLE"),
@@ -126,12 +129,12 @@ def _heading(doc, company):
 
 
 def _parties(doc, company):
-    ours = _labelled([
+    ours = labelled([
         (_("Company"), company.company_name), (_("RCCM No."), company.rccm), (_("NIU"), company.niu),
         (_("Address"), company.address), (_("Tel."), company.phone), (_("Email"), company.email),
         (_("Contact"), company.contact_name),
     ])
-    return Table([[ours, _labelled(doc.party)]], colWidths=[WIDTH * 0.56, WIDTH * 0.44],
+    return Table([[ours, labelled(doc.party)]], colWidths=[WIDTH * 0.56, WIDTH * 0.44],
                  style=[("GRID", (0, 0), (-1, -1), LINE, colors.black), ("VALIGN", (0, 0), (-1, -1), "TOP"),
                         ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 8)])
 
@@ -140,7 +143,7 @@ def _lines(doc, filler=0):
     """The table; `filler` adds an empty space at the bottom so the frame goes down to the totals."""
     left = WIDTH - sum(c.width for c in doc.columns) * mm
     widths = [c.width * mm or left for c in doc.columns]
-    data = [[_p(c.title, font=BOLD, align=TA_RIGHT if c.align == "right" else 0) for c in doc.columns]]
+    data = [[paragraph(c.title, font=BOLD, align=TA_RIGHT if c.align == "right" else 0) for c in doc.columns]]
     for row in doc.rows:
         cells = []
         for col, width, value in zip(doc.columns, widths, row):
@@ -149,7 +152,7 @@ def _lines(doc, filler=0):
             elif col.align == "right":
                 cells.append(clean(value))
             else:
-                cells.append(_p(value, font=BOLD if width == left else FONT))
+                cells.append(paragraph(value, font=BOLD if width == left else FONT))
         data.append(cells)
     heights = [None] * len(data)
     if filler:
@@ -172,29 +175,40 @@ def _lines(doc, filler=0):
 def _bottom(doc):
     parts = [Spacer(1, 4 * mm)]
     if doc.totals:
-        rows = [[_p(label, font=BOLD), unit, clean(amount)] for label, unit, amount in doc.totals]
+        rows = [[paragraph(label, font=BOLD), unit, clean(amount)] for label, unit, amount in doc.totals]
         totals = Table(rows, colWidths=[35 * mm, 14 * mm, 33 * mm],
                        style=[("GRID", (0, 0), (-1, -1), LINE, colors.black), ("FONT", (0, 0), (-1, -1), BOLD, SIZE),
                               ("ALIGN", (1, 0), (1, -1), "CENTER"), ("ALIGN", (2, 0), (2, -1), "RIGHT"),
                               ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 4),
                               ("RIGHTPADDING", (0, 0), (-1, -1), 4)])
-        parts.append(Table([[_labelled(doc.terms), totals]], colWidths=[WIDTH - 82 * mm, 82 * mm],
+        parts.append(Table([[labelled(doc.terms), totals]], colWidths=[WIDTH - 82 * mm, 82 * mm],
                            style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
                                   ("RIGHTPADDING", (0, 0), (0, 0), 8), ("RIGHTPADDING", (1, 0), (1, 0), 0),
                                   ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
     else:
-        parts += _labelled(doc.terms)
+        parts += labelled(doc.terms)
     if doc.notes.strip():
-        parts += [Spacer(1, 3 * mm), _p(doc.notes)]
+        parts += [Spacer(1, 3 * mm), paragraph(doc.notes)]
     if doc.signatures:
         n = len(doc.signatures)
         parts += [Spacer(1, 6 * mm),
-                  Table([[_p(s, font=BOLD, align=TA_CENTER) for s in doc.signatures]], colWidths=[WIDTH / n] * n,
+                  Table([[paragraph(s, font=BOLD, align=TA_CENTER) for s in doc.signatures]], colWidths=[WIDTH / n] * n,
                         style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("BOTTOMPADDING", (0, 0), (-1, -1), 24 * mm)])]
     return parts
 
 
-class _NumberedCanvas(Canvas):
+def draw_stamp(canvas, text):
+    if text:
+        canvas.saveState()
+        canvas.setFillColor(colors.Color(0.8, 0, 0, alpha=0.18))
+        canvas.setFont(BOLD, 80)
+        canvas.translate(A4[0] / 2, A4[1] / 2)
+        canvas.rotate(45)
+        canvas.drawCentredString(0, -25, clean(text))
+        canvas.restoreState()
+
+
+class NumberedCanvas(Canvas):
     """Writes 'Page 1 / 3' once the number of pages is known; nothing on a single-page document."""
 
     def __init__(self, *args, **kwargs):
@@ -227,18 +241,13 @@ def render_pdf(doc):
         if canvas.getPageNumber() > 1:
             canvas.setFont(FONT, 10)
             canvas.drawString(MARGIN, 4.5 * mm, clean(f"{doc.title} {doc.number}"))
-        if doc.stamp:
-            canvas.setFillColor(colors.Color(0.8, 0, 0, alpha=0.18))
-            canvas.setFont(BOLD, 80)
-            canvas.translate(A4[0] / 2, A4[1] / 2)
-            canvas.rotate(45)
-            canvas.drawCentredString(0, -25, clean(doc.stamp))
+        draw_stamp(canvas, doc.stamp)
         canvas.restoreState()
 
     height = A4[1] - 2 * (BORDER + 4 * mm)
 
     def story(filler=0, measure=False):
-        ref = [Spacer(1, 4 * mm), _p(doc.reference, font=BOLD), Spacer(1, 1.5 * mm)] if doc.reference else \
+        ref = [Spacer(1, 4 * mm), paragraph(doc.reference, font=BOLD), Spacer(1, 1.5 * mm)] if doc.reference else \
             [Spacer(1, 5 * mm)]
         return [_heading(doc, company), _parties(doc, company), *ref, _lines(doc, filler),
                 *(_bottom(doc) if measure else [KeepTogether(_bottom(doc))])]
@@ -250,7 +259,7 @@ def render_pdf(doc):
                                author=clean(company.company_name))
     template.addPageTemplates(PageTemplate(
         frames=[Frame(MARGIN, BORDER + 4 * mm, WIDTH, height, 0, 0, 0, 0)], onPage=page))
-    template.build(story(free if free > 5 * mm else 0), canvasmaker=_NumberedCanvas)
+    template.build(story(free if free > 5 * mm else 0), canvasmaker=NumberedCanvas)
     return out.getvalue()
 
 
@@ -258,7 +267,7 @@ def pdf_response(build, *args):
     """Builds the document in French and shows it in the browser, ready to print, save or send."""
     with translation.override("fr"):
         doc = build(*args)
-        data = render_pdf(doc)
+        data = doc.render()
     name = "".join(ch if ch.isalnum() else "-" for ch in
                    unicodedata.normalize("NFKD", f"{doc.title}-{doc.number}").encode("ascii", "ignore").decode())
     response = HttpResponse(data, content_type="application/pdf")

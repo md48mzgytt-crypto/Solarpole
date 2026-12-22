@@ -9,12 +9,13 @@ from PIL import Image
 from catalogue.models import PolePhoto
 from core.models import CompanySettings, UserProfile
 from core.pdf import clean, render_pdf
+from core.pdf_invoice import amount_in_words
 from purchasing.models import PurchaseOrder, Supplier
 from stock.models import InventoryCount
 from stock.services import StockError, qty_on_hand
 
 from . import documents, services
-from .models import CustomerPayment, SalesOrder
+from .models import SalesOrder
 from .tests import SalesTestBase
 
 
@@ -68,11 +69,27 @@ class DocumentTests(DocumentTestBase):
         self.assertEqual(doc.rows[-1][1:], ["Installation avec agrégats", "25\xa0000", "2", "50\xa0000"])
         self.assertEqual(doc.totals[-1], ("TOTAL FCFA", "TTC", "1\xa0250\xa0000"))
 
-    def test_invoice_shows_what_is_left_to_pay(self):
-        so = services.create_invoice(self.make_order(poles=0, lamps=5))
-        CustomerPayment.objects.create(order=so, amount=100000, created_by=self.user)
+    def test_invoice_content(self):
+        so = services.create_invoice(self.with_service(self.make_order(poles=0, lamps=5)))
         with translation.override("fr"):
-            self.assertEqual([t[2] for t in documents.invoice(so).totals[-2:]], ["100\xa0000", "200\xa0000"])
+            doc = documents.invoice(so)
+            self.assertGreater(len(doc.render()), 1000)
+        self.assertEqual(doc.customer, self.customer.name)
+        self.assertEqual(doc.rows[0], ["Tête LED 30 W", "5", "60\xa0000", "300\xa0000"])
+        self.assertEqual(doc.total, 350000)
+
+    def test_amount_in_words(self):
+        for amount, words in [
+            (0, "zéro franc CFA"), (1, "un franc CFA"), (71, "soixante et onze francs CFA"),
+            (80, "quatre-vingts francs CFA"), (81, "quatre-vingt-un francs CFA"), (99, "quatre-vingt-dix-neuf francs CFA"),
+            (200, "deux cents francs CFA"), (1121, "mille cent vingt et un francs CFA"),
+            (80000, "quatre-vingt mille francs CFA"), (200000, "deux cent mille francs CFA"),
+            (1000000, "un million de francs CFA"), (200000000, "deux cents millions de francs CFA"),
+            (32300000, "trente-deux millions trois cent mille francs CFA"),
+            (2000000001, "deux milliards un francs CFA"),
+        ]:
+            with self.subTest(amount):
+                self.assertEqual(amount_in_words(amount), words)
 
     def test_long_order_goes_on_several_pages(self):
         so = self.make_order(confirm=False)
@@ -99,11 +116,18 @@ class InvoiceNumberTests(DocumentTestBase):
         self.client.post(url)
         so.refresh_from_db()
         first = so.invoice_number
-        self.assertRegex(first, r"^FA-\d{4}-0001$")
+        self.assertRegex(first, r"^0001$")
         self.client.post(url)
         so.refresh_from_db()
         self.assertEqual(so.invoice_number, first)
         self.assertEqual(services.create_invoice(self.make_order()).invoice_number[-4:], "0002")
+
+    def test_continues_the_company_numbering_without_repeats(self):
+        CompanySettings.objects.update(invoice_start=121)
+        numbers = [services.create_invoice(self.make_order(poles=0)).invoice_number for _i in range(2)]
+        CompanySettings.objects.update(invoice_start=5)  # a lower number never brings back a used one
+        numbers.append(services.create_invoice(self.make_order(poles=0)).invoice_number)
+        self.assertEqual(numbers, ["0121", "0122", "0123"])
 
     def test_draft_or_cancelled_order_has_no_invoice(self):
         so = self.make_order(confirm=False)
